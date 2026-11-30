@@ -31,6 +31,8 @@ export type Vraag = {
 // Eén hoofdstuk van een case, met de vragen die erbij horen
 export type Hoofdstuk = {
   nummer: number
+  code: string
+  titel: string
   vragen: Vraag[]
 }
 
@@ -48,6 +50,8 @@ export const huidigeCase: Case = {
   hoofdstukken: [
     {
       nummer: 1,
+      code: 'CR-01',
+      titel: 'THE CHOPPED-UP INFLUENCER',
       vragen: [
         {
           id: 'influencer',
@@ -76,6 +80,8 @@ export const huidigeCase: Case = {
     },
     {
       nummer: 2,
+      code: 'CR-02',
+      titel: "Faulty Dm's",
       vragen: [
         {
           id: 'instagram-account',
