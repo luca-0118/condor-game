@@ -11,7 +11,6 @@ import TerugKnop from '../components/TerugKnop'
 */
 function CaseIntro() {
   return (
-    // menu links = sidebar (Challenges.tsx)
     <section className="ch-inhoud">
       <div className="ch-pagina">
         <TerugKnop naar="/challenge/kies">Back to mode selection</TerugKnop>

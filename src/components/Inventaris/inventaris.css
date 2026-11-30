@@ -223,13 +223,11 @@
 
 /* item groot open */
 
-/* heel scherm, anders is een rapport niet te lezen */
 .inv-groot {
   position: fixed;
   inset: 0;
   z-index: 1;
   display: grid;
-  /* vaste cel, anders valt het plaatje eruit */
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   padding: 56px 24px 24px;

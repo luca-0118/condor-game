@@ -25,7 +25,6 @@ function GameLayout() {
 function App() {
   return (
     <BrowserRouter>
-      {/* om alles heen, anders kwijt bij switchen */}
       <SessieProvider>
         <InventarisProvider>
           <Routes>
