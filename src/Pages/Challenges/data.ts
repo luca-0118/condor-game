@@ -87,7 +87,7 @@ export const huidigeCase: Case = {
           id: 'instagram-account',
           vraag: 'Van welk Instagram-account ontving Sofia het verdachte bestand?',
           hint: 'Controleer het account waar het verdachte bestand vandaan kwam.',
-          antwoorden: ['NoobMasters69', 'NoobMasters 69', 'Noob Masters 69'],
+          antwoorden: ['NoobMaster69', 'NoobMaster 69', 'Noob Master 69'],
           punten: 10,
         },
         {
