@@ -1,13 +1,15 @@
 import SendOutlinedIcon from '@mui/icons-material/SendOutlined'
+import { Link } from 'react-router-dom'
 import type { Conversation } from './dm-conversations'
 
 function DMConversation({ conversation }: { conversation: Conversation }) {
+  const profileUrl = `/sandbox/instagram/profile/${conversation.username}`
   return (
     <main className="dm-chat">
       <header className="dm-chat-header">
         <div className="dm-avatar">{conversation.initials}</div>
         <div>
-          <strong>{conversation.name}</strong>
+          <Link to={profileUrl}><strong>{conversation.name}</strong></Link>
           <p>@{conversation.username}</p>
         </div>
       </header>
@@ -15,7 +17,7 @@ function DMConversation({ conversation }: { conversation: Conversation }) {
       <section className="dm-messages" aria-label={`Conversation with ${conversation.name}`}>
         <div className="dm-profile">
           <div className="dm-avatar">{conversation.initials}</div>
-          <strong>{conversation.name}</strong>
+          <Link to={profileUrl}><strong>{conversation.name}</strong></Link>
           <p>@{conversation.username} · Instagram</p>
         </div>
 
