@@ -1,0 +1,286 @@
+/* inventory scherm */
+
+.inv-achtergrond {
+  --inv-rood: #ff383c;
+  --inv-rood-donker: #6e0c0e;
+  --inv-tekst: #e6e7eb;
+  --inv-tekst-zacht: #9a9a9a;
+  --inv-lijn: #1f1f1f;
+
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.7);
+  font-family: 'Sometype Mono', ui-monospace, monospace;
+  animation: inv-in 0.2s ease both;
+}
+
+@keyframes inv-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.inv {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(880px, 100%);
+  height: min(600px, 100%);
+  border: 1px solid var(--inv-rood-donker);
+  background: #0a0a0a;
+  color: var(--inv-tekst);
+}
+
+.inv :focus-visible {
+  outline: 2px solid #eeb65d;
+  outline-offset: 2px;
+}
+
+/* kop */
+
+.inv-kop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 16px 16px 24px;
+  border-bottom: 1px solid var(--inv-lijn);
+}
+
+.inv-kop h2 {
+  margin: 0;
+  font-family: 'Archivo Black', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.inv-aantal {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--inv-tekst-zacht);
+}
+
+.inv-icoonknop {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--inv-tekst);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.inv-icoonknop:hover {
+  border-color: var(--inv-rood);
+  color: var(--inv-rood);
+}
+
+/* lijst en details */
+
+.inv-inhoud {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  min-height: 0;
+}
+
+.inv-lijst {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  align-content: start;
+  gap: 12px;
+  margin: 0;
+  padding: 24px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.inv-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--inv-lijn);
+  background: #141414;
+  color: var(--inv-tekst);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.inv-item:hover {
+  border-color: var(--inv-rood-donker);
+  background: #1d0d0d;
+}
+
+.inv-item[aria-pressed='true'] {
+  border-color: var(--inv-rood);
+  background: #1d0d0d;
+}
+
+.inv-voorbeeld {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #000;
+  color: var(--inv-tekst-zacht);
+}
+
+.inv-voorbeeld img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.inv-voorbeeld svg {
+  font-size: 40px;
+}
+
+.inv-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  overflow-y: auto;
+  border-left: 1px solid var(--inv-lijn);
+}
+
+.inv-details h3 {
+  margin: 4px 0 0;
+  font-size: 16px;
+}
+
+.inv-details p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.inv-details .inv-bron {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--inv-rood);
+}
+
+.inv-hint,
+.inv-leeg {
+  color: var(--inv-tekst-zacht);
+}
+
+.inv-leeg {
+  margin: auto;
+  padding: 24px;
+  text-align: center;
+}
+
+.inv-knoppen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.inv-knop {
+  padding: 10px 16px;
+  border: 1px solid var(--inv-rood-donker);
+  background: #141414;
+  color: var(--inv-tekst);
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.inv-knop:hover {
+  border-color: var(--inv-rood);
+  background: #1d0d0d;
+}
+
+.inv-knop-rood,
+.inv-knop-rood:hover {
+  border-color: var(--inv-rood);
+  background: var(--inv-rood);
+  color: #000;
+}
+
+.inv-knop-rood:hover {
+  background: #ff5a5d;
+}
+
+/* item groot open */
+
+/* heel scherm, anders is een rapport niet te lezen */
+.inv-groot {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  /* vaste cel, anders valt het plaatje eruit */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: 56px 24px 24px;
+  background: #000;
+}
+
+.inv-groot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.inv-groot-sluit {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.inv-groot-tekst {
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+/* kleine schermen: details onder de lijst */
+
+@media (max-width: 700px) {
+  .inv-achtergrond {
+    padding: 0;
+  }
+
+  .inv {
+    height: 100%;
+    border: 0;
+  }
+
+  .inv-inhoud {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .inv-details {
+    max-height: 45vh;
+    border-top: 1px solid var(--inv-lijn);
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inv-achtergrond,
+  .inv-achtergrond * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
