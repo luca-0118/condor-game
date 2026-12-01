@@ -85,29 +85,29 @@ export const huidigeCase: Case = {
       vragen: [
         {
           id: 'instagram-account',
-          vraag: 'Van welk Instagram-account ontving Sofia het verdachte bestand?',
-          hint: 'Controleer het account waar het verdachte bestand vandaan kwam.',
+          vraag: 'Which Instagram account did Sofia receive the suspicious file from?',
+          hint: 'Check the account the suspicious file came from.',
           antwoorden: ['NoobMaster69', 'NoobMaster 69', 'Noob Master 69'],
           punten: 10,
         },
         {
           id: 'ontvangstdatum',
-          vraag: 'Op welke datum ontving Sofia het bestand?',
-          hint: 'Zoek de datum in het gesprek of het rapport.',
-          antwoorden: ['[nullen]'],
+          vraag: 'On what date did Sofia receive the file?',
+          hint: 'Look for the date in the conversation or the report.',
+          antwoorden: ['15 october 2026', '15/10/2026', '15-10-2026', '15.10.2026', '15.10.26', '15-10-26', '15/10/26', '10/15/2026', '10-15-2026', '10.15.2026', '10/15/26', '10-15-26', '10.15.26', 'October 15 2026'],
           punten: 10,
         },
         {
           id: 'verdachte-naam',
-          vraag: 'Hoe noemt de verdachte zichzelf in de gesprektekst?',
-          hint: 'Let op de naam die aan het einde van het gesprek wordt genoemd.',
+          vraag: 'What name does the suspect use in the conversation?',
+          hint: 'Pay attention to the name mentioned at the end of the conversation.',
           antwoorden: ['Jamie Cole'],
           punten: 10,
         },
         {
           id: 'dreigende-uitspraak',
-          vraag: 'Welke bedreigende uitspraak doet Jamie wanneer iemand zijn identiteit zou trekken?',
-          hint: 'Zoek in het gesprek naar de uitdrukking met "Jamie".',
+          vraag: 'What threatening statement does Jamie make when someone threatens to reveal his identity?',
+          hint: 'Look in the conversation for the phrase containing "Jamie".',
           antwoorden: [
             'I’m Jamie fucking Cole',
             "I'm Jamie fucking Cole",
