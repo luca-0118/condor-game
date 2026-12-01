@@ -112,12 +112,25 @@ export const huidigeCase: Case = {
             'I’m Jamie fucking Cole',
             "I'm Jamie fucking Cole",
             'Jamie fucking Cole',
-            'I am Jamie fucking Cole',
-          ],
+            'I am Jamie fucking Cole',],
           punten: 10,
         },
       ]
     },
+    {
+      nummer: 3, 
+      code: 'CR-03',
+      titel: 'The Hidden Trail',
+      vragen: [
+        {
+          id: 'PayPal-account',
+          vraag: 'What is the PayPal account used for the webshop?',
+          hint: 'Check the webshop and the police report.',
+          antwoorden: ['Bertha Cole', 'Bertha Cole'],
+          punten: 10,
+        },
+      ]
+    }
   ],
 }
 
