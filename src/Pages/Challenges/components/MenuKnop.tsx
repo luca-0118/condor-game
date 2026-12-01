@@ -27,7 +27,7 @@ function MenuKnop({ icoonNaam, children, naar, opvallend = false, bijKlik }: Pro
 
   if (!naar) {
     return (
-      <button type="button" className={klasse} disabled title="Komt nog">
+      <button type="button" className={klasse} disabled title="Coming soon">
         {inhoud}
       </button>
     )

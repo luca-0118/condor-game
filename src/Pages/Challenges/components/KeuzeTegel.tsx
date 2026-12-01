@@ -5,7 +5,7 @@ import { icoon } from '../hulp'
   Grote vierkante keuzeknop op het keuzescherm: nummer, icoon, titel, korte uitleg en een pijl.
   - naar:    pagina waar de tegel heen gaat
   - bijKlik: extra actie vóór het navigeren, bijvoorbeeld de sessie starten
-  Gebruik: <KeuzeTegel nummer="01" icoonNaam="dossier" titel="CASE EN VRAGEN" uitleg="..." naar="/challenge/case" />
+  Gebruik: <KeuzeTegel nummer="01" icoonNaam="dossier" titel="CASE AND QUESTIONS" uitleg="..." naar="/challenge/case" />
 */
 type Props = {
   nummer: string
