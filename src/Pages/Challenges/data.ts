@@ -26,6 +26,8 @@ export type Vraag = {
   antwoorden: string[]
   // Punten als je hem goed hebt
   punten: number
+  // Datumveld: je typt alleen cijfers, de streepjes (DD-MM-YYYY) komen er vanzelf bij
+  datum?: boolean
 }
 
 // Eén hoofdstuk van een case, met de vragen die erbij horen
@@ -94,8 +96,9 @@ export const huidigeCase: Case = {
           id: 'ontvangstdatum',
           vraag: 'On what date did Sofia receive the file?',
           hint: 'Look for the date in the conversation or the report.',
-          antwoorden: ['15 october 2026', '15/10/2026', '15-10-2026', '15.10.2026', '15.10.26', '15-10-26', '15/10/26', '10/15/2026', '10-15-2026', '10.15.2026', '10/15/26', '10-15-26', '10.15.26', 'October 15 2026'],
+          antwoorden: ['15-10-2026', '15-10-26', '10-15-2026', '10-15-26'],
           punten: 10,
+          datum: true,
         },
         {
           id: 'verdachte-naam',
