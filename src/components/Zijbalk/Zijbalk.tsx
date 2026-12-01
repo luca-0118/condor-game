@@ -10,9 +10,7 @@ import Inventaris from '../Inventaris/Inventaris'
 import { useInventaris } from '../Inventaris/inventarisContext'
 import './zijbalk.css'
 
-// sidebar: switch, opties en inventory knop
-
-// zonder naar = nog niet klaar (grijs)
+// component sidebar
 type Optie = { tekst: string; naar?: string; precies?: boolean }
 
 const challengeOpties: Optie[][] = [
@@ -31,7 +29,6 @@ const sandboxOpties: Optie[][] = [
   ],
 ]
 
-// laatste pagina per kant
 const laatstePlek = {
   challenge: '/challenge/case',
   sandbox: '/sandbox',
@@ -50,7 +47,6 @@ function Zijbalk({ children }: { children: ReactNode }) {
     else laatstePlek.challenge = pathname + search
   }, [inSandbox, pathname, search])
 
-  // onthoudt in/uitgeschoven
   useEffect(() => {
     localStorage.setItem('zijbalk', dicht ? 'dicht' : 'open')
   }, [dicht])
@@ -58,7 +54,7 @@ function Zijbalk({ children }: { children: ReactNode }) {
   return (
     <div className={inSandbox ? 'zb-layout zb-sandbox' : 'zb-layout'}>
       <nav className={dicht ? 'zb zb-dicht' : 'zb'} aria-label="Game menu">
-        {/* logo, alleen in de sandbox */}
+        {/* logo */}
         {inSandbox && (
           <Link to="/challenge" className="zb-logo" aria-label="Back to the start screen">
             <img src={plaatje('logo.png')} alt="" />
@@ -69,7 +65,6 @@ function Zijbalk({ children }: { children: ReactNode }) {
           </Link>
         )}
 
-        {/* in/uitschuiven */}
         <button
           type="button"
           className="zb-uitschuif"
@@ -83,7 +78,7 @@ function Zijbalk({ children }: { children: ReactNode }) {
         </button>
 
         <div id="zb-menu" className="zb-menu">
-          {/* challenge / sandbox switch */}
+          {/* switch */}
           <div className="zb-switch">
             <Link
               to={laatstePlek.challenge}

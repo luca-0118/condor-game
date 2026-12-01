@@ -4,8 +4,7 @@ import { plaatje } from '../../Pages/Challenges/hulp'
 import { InventarisContext } from './inventarisContext'
 import type { BewijsStuk } from './inventarisContext'
 
-// houdt de inventory bij
-// toevoegen: const { voegToe } = useInventaris()
+// provider inventaris
 
 const startItems: BewijsStuk[] = [
   {
@@ -21,7 +20,6 @@ const startItems: BewijsStuk[] = [
 function InventarisProvider({ children }: { children: ReactNode }) {
   const [items, zetItems] = useState<BewijsStuk[]>(startItems)
 
-  // geen dubbele items
   const voegToe = useCallback((item: BewijsStuk) => {
     zetItems((oud) => (oud.some((i) => i.id === item.id) ? oud : [...oud, item]))
   }, [])

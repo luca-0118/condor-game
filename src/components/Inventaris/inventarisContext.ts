@@ -1,13 +1,12 @@
 import { createContext, useContext } from 'react'
 
-// iets wat je gevonden hebt
+// context inventaris
 export type BewijsStuk = {
   id: string
   naam: string
   bron: string
   uitleg: string
   plaatje?: string
-  // pagina waar het vandaan komt
   link?: string
 }
 

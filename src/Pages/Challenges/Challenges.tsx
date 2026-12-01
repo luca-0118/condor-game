@@ -9,8 +9,6 @@ import './challenges.css'
 
 /*
   Ingang van de challenges, te vinden op /challenge.
-  De SessieProvider staat in App.tsx om alles heen, zodat score, voortgang en timer blijven staan
-  als je tussen de schermen of naar de sandbox wisselt.
 
   Schermen (naam in Figma tussen haakjes):
     /challenge          Startscherm (MacBook Air - 1)
@@ -19,7 +17,7 @@ import './challenges.css'
     /challenge/vragen   Politierapport en vragen (MacBook Air - 5)
 */
 
-// spelschermen: balk bovenaan + sidebar
+// layout spelschermen
 function SpelLayout() {
   return (
     <>

@@ -8,7 +8,7 @@ import InventarisProvider from './components/Inventaris/InventarisProvider'
 import Zijbalk from './components/Zijbalk/Zijbalk'
 import './App.css'
 
-// sandbox: sidebar + nep browser
+// layout sandbox
 function GameLayout() {
   return (
     <Zijbalk>

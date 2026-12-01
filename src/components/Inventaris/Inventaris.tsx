@@ -6,7 +6,7 @@ import { useInventaris } from './inventarisContext'
 import type { BewijsStuk } from './inventarisContext'
 import './inventaris.css'
 
-// inventory scherm: klik = selecteren, dubbelklik of OPEN = groot
+// component inventaris
 function Inventaris({ sluit }: { sluit: () => void }) {
   const { items } = useInventaris()
   const [gekozenId, zetGekozenId] = useState<string | null>(null)
@@ -14,12 +14,10 @@ function Inventaris({ sluit }: { sluit: () => void }) {
   const sluitKnop = useRef<HTMLButtonElement>(null)
   const gekozen = items.find((item) => item.id === gekozenId)
 
-  // focus op sluiten
   useEffect(() => {
     sluitKnop.current?.focus()
   }, [])
 
-  // escape: eerst groot dicht, dan alles
   useEffect(() => {
     const bijToets = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
@@ -31,7 +29,6 @@ function Inventaris({ sluit }: { sluit: () => void }) {
   }, [geopend, sluit])
 
   return (
-    // klik ernaast = dicht
     <div className="inv-achtergrond" onClick={sluit}>
       <section
         className="inv"
@@ -78,7 +75,6 @@ function Inventaris({ sluit }: { sluit: () => void }) {
               ))}
             </ul>
 
-            {/* gekozen item */}
             <div className="inv-details">
               {gekozen ? (
                 <>
@@ -104,7 +100,6 @@ function Inventaris({ sluit }: { sluit: () => void }) {
           </div>
         )}
 
-        {/* groot over het hele scherm */}
         {geopend && gekozen && (
           <div className="inv-groot" role="dialog" aria-label={gekozen.naam}>
             <button
@@ -130,7 +125,7 @@ function Inventaris({ sluit }: { sluit: () => void }) {
   )
 }
 
-// plaatje, of een icoontje als er geen is
+// component voorbeeld
 function Voorbeeld({ item }: { item: BewijsStuk }) {
   return (
     <span className="inv-voorbeeld">

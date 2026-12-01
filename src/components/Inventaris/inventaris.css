@@ -1,4 +1,4 @@
-/* inventory scherm */
+/* inventaris */
 
 .inv-achtergrond {
   --inv-rood: #ff383c;
@@ -221,7 +221,7 @@
   background: #ff5a5d;
 }
 
-/* item groot open */
+/* groot */
 
 .inv-groot {
   position: fixed;
@@ -251,7 +251,7 @@
   line-height: 1.6;
 }
 
-/* kleine schermen: details onder de lijst */
+/* mobiel */
 
 @media (max-width: 700px) {
   .inv-achtergrond {
