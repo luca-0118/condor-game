@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react'
 import SearchBar from '../../../components/SearchBar'
 import type { SocialUser } from '../../../data/socialUser'
 import { loadFacebookUsers } from '../Databases/facebookDatabase'
+import emmaPhoto from '../Insta/assets/emma-de-vries.png'
+import liamPhoto from '../Insta/assets/liam-jansen.png'
+import sofiaPhoto from '../Insta/assets/sofia-vale.png'
+import sofiaTravelPhoto from '../Insta/assets/posts/sofia-portrait.png'
 import FacebookProfiel from './facebook-profiel'
 import FacebookTemporaryProfile from './FacebookTemporaryProfile'
 import FacebookSearch from './facebook-search'
@@ -12,8 +16,11 @@ type Page = 'home' | 'profile' | 'search' | 'search-profile'
 interface PostData {
   id: number
   author: string
+  authorAvatar: string
   time: string
   text: string
+  image: string
+  imageAlt: string
 }
 
 // Placeholder user shown in the left menu and the composer.
@@ -49,13 +56,33 @@ const FEED_TABS: { id: string; label: string }[] = [
   { id: 'following', label: 'Following' },
 ]
 
-// Placeholder posts for the feed.
 const INITIAL_POSTS: PostData[] = [
   {
     id: 1,
-    author: 'Page name',
-    time: '1h',
-    text: 'This is a placeholder post. Replace this text with your own content.',
+    author: 'Sofia Vale',
+    authorAvatar: sofiaPhoto,
+    time: '2h',
+    text: 'Chasing the last light along the Amalfi Coast 📸',
+    image: sofiaTravelPhoto,
+    imageAlt: 'Sofia photographing the sunset over the Amalfi Coast.',
+  },
+  {
+    id: 2,
+    author: 'Liam Jansen',
+    authorAvatar: liamPhoto,
+    time: '4h',
+    text: 'Back on the pitch ⚽',
+    image: liamPhoto,
+    imageAlt: 'Liam in an orange football shirt.',
+  },
+  {
+    id: 3,
+    author: 'Emma de Vries',
+    authorAvatar: emmaPhoto,
+    time: '6h',
+    text: 'A little studio time 🎨',
+    image: emmaPhoto,
+    imageAlt: 'Emma in her art studio.',
   },
 ]
 
@@ -217,7 +244,9 @@ function Post({ post, onDismiss }: { post: PostData; onDismiss: (id: number) => 
   return (
     <article className="card post">
       <header className="post__header">
-        <span className="avatar avatar--md" />
+        <span className="avatar avatar--md post__avatar">
+          <img src={post.authorAvatar} alt="" />
+        </span>
         <div className="post__meta">
           <strong className="post__author">{post.author}</strong>
           <a className="post__follow" href="#">Follow</a>
@@ -233,7 +262,7 @@ function Post({ post, onDismiss }: { post: PostData; onDismiss: (id: number) => 
         </button>
       </header>
       <p className="post__text">{post.text}</p>
-      <div className="post__media" />
+      <img className="post__media post__media--image" src={post.image} alt={post.imageAlt} />
     </article>
   )
 }
