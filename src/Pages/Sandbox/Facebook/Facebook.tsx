@@ -4,9 +4,10 @@ import type { SocialUser } from '../../../data/socialUser'
 import { loadFacebookUsers } from '../Databases/facebookDatabase'
 import FacebookProfiel from './facebook-profiel'
 import FacebookTemporaryProfile from './FacebookTemporaryProfile'
+import FacebookSearch from './facebook-search'
 import './Facebook.css'
 
-type Page = 'home' | 'profile' | 'search-profile'
+type Page = 'home' | 'profile' | 'search' | 'search-profile'
 
 interface PostData {
   id: number
@@ -97,6 +98,7 @@ function TopBar({
   usersLoading,
   databaseError,
   onSelectUser,
+  onSearch,
 }: {
   onNavigate: (page: Page) => void
   searchOpen: boolean
@@ -105,38 +107,52 @@ function TopBar({
   usersLoading: boolean
   databaseError: string | null
   onSelectUser: (user: SocialUser) => void
+  onSearch: (query: string) => void
 }) {
   const [activeTab, setActiveTab] = useState('home')
 
   return (
     <header className="topbar">
       <div className="topbar__left">
-        <a
-          className="logo"
-          href="#"
-          aria-label="Home"
-          onClick={(e) => {
-            e.preventDefault()
-            onNavigate('home')
+        {!searchOpen && (
+          <a
+            className="logo"
+            href="#"
+            aria-label="Home"
+            onClick={(e) => {
+              e.preventDefault()
+              onNavigate('home')
+            }}
+          >
+            f
+          </a>
+        )}
+        <div
+          className={`facebook-search${searchOpen ? ' facebook-search--open' : ''}`}
+          onClick={() => {
+            if (!searchOpen) onSearchClick()
           }}
         >
-          f
-        </a>
-        <button
-          className="icon-btn"
-          aria-label="Search"
-          aria-expanded={searchOpen}
-          onClick={onSearchClick}
-        >
-          🔍
-        </button>
-        {searchOpen && (
-          <div className="facebook-search">
-            {usersLoading && <p role="status">Loading search data…</p>}
-            {databaseError && <p role="alert">Could not load search data: {databaseError}</p>}
-            <SearchBar users={users} placeholder="Search Facebook" onSelect={onSelectUser} />
-          </div>
-        )}
+          <SearchBar
+            users={users}
+            placeholder="Search Facebook"
+            onSelect={onSelectUser}
+            onSearch={(query) => {
+              if (document.activeElement instanceof HTMLInputElement) {
+                document.activeElement.blur()
+              }
+              onSearch(query)
+            }}
+          />
+          {searchOpen && usersLoading && (
+            <p className="facebook-search__status" role="status">Loading search data…</p>
+          )}
+          {searchOpen && databaseError && (
+            <p className="facebook-search__status" role="alert">
+              Could not load search data: {databaseError}
+            </p>
+          )}
+        </div>
       </div>
 
       <nav className="topbar__nav" aria-label="Main navigation">
@@ -317,6 +333,7 @@ function Facebook() {
   const [page, setPage] = useState<Page>('home')
   const [searchOpen, setSearchOpen] = useState(false)
   const [selectedUser, setSelectedUser] = useState<SocialUser | null>(null)
+  const [searchQuery, setSearchQuery] = useState('')
   const [users, setUsers] = useState<SocialUser[]>([])
   const [usersLoading, setUsersLoading] = useState(true)
   const [databaseError, setDatabaseError] = useState<string | null>(null)
@@ -345,6 +362,11 @@ function Facebook() {
         users={users}
         usersLoading={usersLoading}
         databaseError={databaseError}
+        onSearch={(query) => {
+          setSearchQuery(query)
+          setPage('search')
+          setSearchOpen(false)
+        }}
         onSelectUser={(user) => {
           setSelectedUser(user)
           setPage('search-profile')
@@ -352,10 +374,15 @@ function Facebook() {
         }}
       />
       {page === 'search-profile' && selectedUser ? (
-        <FacebookTemporaryProfile
-          key={selectedUser.id}
-          user={selectedUser}
-          onBack={() => setPage('home')}
+        <FacebookTemporaryProfile user={selectedUser} onBack={() => setPage('home')} />
+      ) : page === 'search' ? (
+        <FacebookSearch
+          query={searchQuery}
+          users={users}
+          onSelectUser={(user) => {
+            setSelectedUser(user)
+            setPage('search-profile')
+          }}
         />
       ) : page === 'profile' ? (
         <FacebookProfiel />

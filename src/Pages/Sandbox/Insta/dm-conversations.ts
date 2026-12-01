@@ -20,10 +20,10 @@ export type Conversation = {
 
 export const conversations: Conversation[] = [
   {
-    id: 'jamie',
-    name: 'Jamie Cole',
-    username: 'jamie.collins',
-    initials: 'JC',
+    id: 'noobmaster69',
+    name: 'NoobMaster69',
+    username: 'noobmaster69',
+    initials: 'NM',
     preview: 'Okay. Good luck! · Oct 17',
     days: [
       {
