@@ -12,7 +12,7 @@ function Startscherm() {
           START
         </MenuKnop>
         <MenuKnop icoonNaam="instellingen">SETTINGS</MenuKnop>
-        <MenuKnop icoonNaam="vuur">SCOREBORD</MenuKnop>
+        <MenuKnop icoonNaam="vuur">SCOREBOARD</MenuKnop>
       </div>
     </StartLayout>
   )

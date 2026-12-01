@@ -1,0 +1,161 @@
+/* Sidebar of the search results page. Loaded after Facebook.css, so the variables come from there.
+   All rules are scoped under .facebook (CSS nesting) so they don't leak into the rest of the app. */
+.facebook {
+    /* Two columns: the filter sidebar and the results. */
+    .search-layout {
+        display: grid;
+        grid-template-columns: 360px minmax(0, 1fr);
+        width: 100%;
+        min-width: 0;
+    }
+
+    .search-sidebar {
+        position: sticky;
+        top: var(--topbar-h);
+        align-self: start;
+        height: calc(100vh - var(--topbar-h));
+        overflow-y: auto;
+        padding: 16px;
+        background: var(--surface);
+        box-shadow: 1px 0 2px rgba(0, 0, 0, .3);
+    }
+
+    .search-results {
+    min-width: 0;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    }
+
+    .search-results h1 {
+        margin-bottom: 16px;
+        font-size: 22px;
+    }
+
+    .search-results__user {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: min(100%, 680px);
+        margin-bottom: 12px;
+        padding: 12px;
+        border-radius: var(--radius);
+        background: var(--surface);
+        text-align: left;
+    }
+
+    .search-results__user:hover {
+        background: var(--surface-hover);
+    }
+
+    .search-results__avatar {
+        display: grid;
+        flex: none;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        overflow: hidden;
+        border-radius: 50%;
+        background: var(--blue);
+        font-weight: 700;
+    }
+
+    .search-results__avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .search-results__info {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .search-results__info span,
+    .search-results__empty {
+        color: var(--text-muted);
+    }
+
+    .search-sidebar__title {
+        margin-bottom: 16px;
+        padding: 4px 0 12px;
+        border-bottom: 1px solid var(--border);
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .search-sidebar__heading {
+        margin-bottom: 8px;
+        font-size: 17px;
+        font-weight: 600;
+    }
+
+    /* Main filter: round icon on the left, highlighted row when selected. */
+    .search-filter {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 8px;
+        border-radius: var(--radius);
+        font-weight: 500;
+        text-align: left;
+    }
+
+    .search-filter:hover,
+    .search-filter--active {
+        background: var(--surface-hover);
+    }
+
+    .search-filter__icon {
+        flex: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .1);
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+    }
+
+    .search-filter--active .search-filter__icon {
+        background: var(--blue);
+    }
+
+    /* Sub filters, indented under "People". */
+    .search-sub-list {
+        padding: 4px 0;
+    }
+
+    .search-sub {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 14px 12px 14px 56px;
+        border-radius: var(--radius);
+        font-size: 15px;
+    }
+
+    .search-sub:hover {
+        background: var(--surface-hover);
+    }
+
+    .search-sub__arrow {
+        color: var(--text-muted);
+    }
+
+    /* Responsive: container queries follow the width of .facebook, not the window. */
+    @container (max-width: 900px) {
+        .search-layout {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .search-sidebar {
+            position: static;
+            height: auto;
+        }
+    }
+}
