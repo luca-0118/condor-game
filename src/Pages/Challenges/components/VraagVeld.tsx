@@ -57,7 +57,7 @@ function VraagVeld({ vraag, nummer }: { vraag: Vraag; nummer: number }) {
         {hintOpen && <span className="ch-hint">{vraag.hint}</span>}
         {/* aria-live zorgt dat een schermlezer 'goed' of 'fout' voorleest zodra het verschijnt */}
         <span id={`${veldId}-melding`} className="ch-melding" aria-live="polite">
-          {opgelost && <span className="ch-goed">+{vraag.punten} punten</span>}
+          {opgelost && <span className="ch-goed">+{vraag.punten} points</span>}
           {fout && <span className="ch-fout">Are you sure? Try again.</span>}
         </span>
       </div>

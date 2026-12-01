@@ -8,7 +8,8 @@ import { useSessie } from '../sessie/sessieContext'
   Na START kies je wat je gaat doen. Vragen en sandbox zijn bewust twee losse onderdelen:
   in een team kan de een de vragen beantwoorden terwijl de ander in de sandbox zoekt.
   Beide starten dezelfde sessie, zodat de timer meteen loopt.
-  Let op: de sandbox staat nu nog buiten de SessieProvider. Met een backend delen ze de sessie via de server.
+  De sessie staat in App.tsx om allebei heen, dus de timer loopt door als je switcht.
+  Met een backend delen teamgenoten de sessie straks via de server.
 */
 function KiesModus() {
   const { startSessie } = useSessie()
@@ -19,8 +20,8 @@ function KiesModus() {
         <KeuzeTegel
           nummer="01"
           icoonNaam="dossier"
-          titel="CASE EN VRAGEN"
-          uitleg="Lees het dossier en beantwoord de vragen met je team."
+          titel="CASE AND QUESTIONS"
+          uitleg="Read the case file and answer the questions with your team."
           naar="/challenge/case"
           bijKlik={startSessie}
         />
@@ -28,12 +29,12 @@ function KiesModus() {
           nummer="02"
           icoonNaam="zoek"
           titel="SANDBOX"
-          uitleg="Zoek zelf naar sporen op social media en websites."
+          uitleg="Search social media and websites for clues yourself."
           naar="/sandbox"
           bijKlik={startSessie}
         />
       </div>
-      <TerugKnop naar="/challenge">Terug naar het menu</TerugKnop>
+      <TerugKnop naar="/challenge">Back to menu</TerugKnop>
     </StartLayout>
   )
 }
