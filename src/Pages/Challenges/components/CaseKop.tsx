@@ -2,7 +2,7 @@ import { huidigeCase } from '../data'
 import { useSessie } from '../sessie/sessieContext'
 
 /*
-  Kop boven de inhoud: 'CASE CR-01 / ACTIEF', de titel en eventueel de opdracht.
+  Kop boven de inhoud: 'CASE CR-01 / ACTIVE', de titel en eventueel de opdracht.
   Gebruik: <CaseKop /> of <CaseKop metOpdracht />
 */
 function CaseKop({ metOpdracht = false }: { metOpdracht?: boolean }) {

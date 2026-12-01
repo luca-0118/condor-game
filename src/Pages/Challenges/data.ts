@@ -11,7 +11,7 @@ export const SPEL = {
   ondertitel: 'ESCAPE ROOM',
   platform: 'OSINT INVESTIGATION PLATFORM',
   classificatie: 'CLASSIFICATION: FICTIONAL TRAINING EXERCISE',
-  disclaimer: 'FICTIONAL SCENARIO, ALL PERSONS, COMPANIES AND PROFILES ARE FICTIONAL.',
+  disclaimer: 'FICTIONAL SCENARIO. ALL PERSONS, COMPANIES AND PROFILES ARE FICTITIOUS.',
 }
 
 // De hoogste score die je in een sessie kunt halen
@@ -45,8 +45,8 @@ export type Case = {
 
 export const huidigeCase: Case = {
   code: 'CR-01',
-  titel: 'THE CHOPPED-UP INFLUENCER',
-  opdracht: 'An influencer got hacked and used to promote a fraudulent webshop. Map out the whole chain.',
+  titel: 'THE HIJACKED INFLUENCER',
+  opdracht: "An influencer's account was hacked and used to promote a fraudulent webshop. Map out the entire chain.",
   hoofdstukken: [
     {
       nummer: 1,
@@ -64,7 +64,7 @@ export const huidigeCase: Case = {
           // LET OP: nog niet vastgesteld, zie het lijstje open vragen. Dit is een tijdelijk antwoord.
           id: 'webshop',
           vraag: 'Which webshop is the influencer promoting?',
-          hint: 'Read the caption of the latest posts.',
+          hint: 'Read the captions of the latest posts.',
           antwoorden: ['Mona Jewelry', 'Mona'],
           punten: 10,
         },
@@ -72,7 +72,7 @@ export const huidigeCase: Case = {
           // LET OP: ook tijdelijk. Het politierapport noemt elektronica, de webshop verkoopt sieraden.
           id: 'product',
           vraag: 'What is being promoted?',
-          hint: 'The link in bio and in the posts.',
+          hint: 'Check the link in the bio and in the posts.',
           antwoorden: ['sieraden', 'jewelry', 'jewellery'],
           punten: 10,
         },

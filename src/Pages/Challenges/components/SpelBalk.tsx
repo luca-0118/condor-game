@@ -18,7 +18,7 @@ function SpelBalk() {
 
   return (
     <header className="ch-balk-boven">
-      <Link to="/challenge" aria-label="Terug naar het startscherm">
+      <Link to="/challenge" aria-label="Back to the start screen">
         <Logo />
       </Link>
       <div className="ch-case-label">
