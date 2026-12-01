@@ -4,7 +4,7 @@ import { plaatje } from '../../Pages/Challenges/hulp'
 import { InventarisContext } from './inventarisContext'
 import type { BewijsStuk } from './inventarisContext'
 
-// houdt de inventory bij, staat in App zodat hij blijft bij switchen
+// houdt de inventory bij
 // toevoegen: const { voegToe } = useInventaris()
 
 const startItems: BewijsStuk[] = [

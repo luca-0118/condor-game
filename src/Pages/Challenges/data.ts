@@ -43,7 +43,6 @@ export type Case = {
 
 export const huidigeCase: Case = {
   code: 'CR-01',
-  // was chopped-up (= in stukken gehakt)
   titel: 'THE HIJACKED INFLUENCER',
   opdracht: "An influencer's account was hacked and used to promote a fraudulent webshop. Map out the entire chain.",
   hoofdstukken: [

@@ -24,7 +24,6 @@ const challengeOpties: Optie[][] = [
   [{ tekst: 'SCOREBOARD' }],
 ]
 
-// geen insta/facebook, die moet de speler zelf vinden
 const sandboxOpties: Optie[][] = [
   [
     { tekst: 'GOOGLE', naar: '/sandbox', precies: true },
@@ -32,7 +31,7 @@ const sandboxOpties: Optie[][] = [
   ],
 ]
 
-// laatste pagina per kant, voor als je terug switcht
+// laatste pagina per kant
 const laatstePlek = {
   challenge: '/challenge/case',
   sandbox: '/sandbox',

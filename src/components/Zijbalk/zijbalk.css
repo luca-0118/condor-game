@@ -1,4 +1,4 @@
-/* sidebar, kleuren van de challenges (sandbox zit niet in .ch) */
+/* sidebar */
 
 .zb-layout {
   --zb-rood: #ff383c;
@@ -67,7 +67,6 @@
 
 /* logo (alleen in de sandbox) */
 
-/* 64px, zelfde als de browserbalk */
 .zb .zb-logo {
   display: flex;
   flex: 0 0 64px;
@@ -79,7 +78,6 @@
   border-bottom: 1px solid var(--zb-lijn);
 }
 
-/* zelfde maat als het logo bij de challenges */
 .zb-logo img {
   flex: 0 0 auto;
   width: 44px;
