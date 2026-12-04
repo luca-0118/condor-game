@@ -19,7 +19,7 @@ const alsDatum = (tekst: string) => {
   Gebruik: <VraagVeld vraag={vraag} nummer={1} />
 */
 function VraagVeld({ vraag, nummer }: { vraag: Vraag; nummer: number }) {
-  const { goed, vraagGoed } = useSessie()
+  const { goed, vraagGoed, hintGebruikt } = useSessie()
   // Is de vraag al eerder goed beantwoord? Dan begint het veld met dat antwoord uit de sessie.
   const [antwoord, zetAntwoord] = useState(goed[vraag.id] ?? '')
   const [fout, zetFout] = useState(false)
@@ -124,7 +124,11 @@ function VraagVeld({ vraag, nummer }: { vraag: Vraag; nummer: number }) {
         </button>
       </div>
       <div className="ch-vraag-onder">
-        <button type="button" className="ch-hintknop" onClick={() => zetHintOpen((o) => !o)} aria-expanded={hintOpen}>
+        <button type="button" className="ch-hintknop" onClick={() => {
+            // voor het leaderboard
+            if (!hintOpen) hintGebruikt(vraag.id)
+            zetHintOpen((o) => !o)
+          }} aria-expanded={hintOpen}>
           Hint
         </button>
         {hintOpen && <span className="ch-hint">{vraag.hint}</span>}

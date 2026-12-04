@@ -9,11 +9,11 @@ import {
 import { getSearchUrl } from '../../utils/search'
 import './GameOverlay.css'
 
-function GameOverlay() {
-  return <TopBar />
+function GameOverlay({ bijHerladen }: { bijHerladen: () => void }) {
+  return <TopBar bijHerladen={bijHerladen} />
 }
 
-function TopBar() {
+function TopBar({ bijHerladen }: { bijHerladen: () => void }) {
   const navigate = useNavigate()
   const { pathname, search } = useLocation()
   const [editedAddress, setEditedAddress] = useState<{ location: string; value: string } | null>(null)
@@ -131,7 +131,7 @@ function TopBar() {
           className="browser-control"
           aria-label="Reload page"
           title="Reload page"
-          onClick={() => navigate(0)}
+          onClick={bijHerladen} // alleen de sandbox herladen, niet de hele pagina
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20 7v5h-5M4.9 9a7.5 7.5 0 0 1 12.4-2L20 12M4 17v-5h5m10.1 3a7.5 7.5 0 0 1-12.4 2L4 12" />

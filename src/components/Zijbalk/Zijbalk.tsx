@@ -19,7 +19,6 @@ const challengeOpties: Optie[][] = [
     { tekst: 'POLICE REPORT', naar: '/challenge/vragen' },
   ],
   [{ tekst: 'PUZZLES', naar: '/challenge/vragen' }, { tekst: 'HINTS' }],
-  [{ tekst: 'SCOREBOARD' }],
 ]
 
 const sandboxOpties: Optie[][] = [

@@ -99,18 +99,26 @@ function normalizeSearchText(value: string): string {
 //search term value giver lol
 function getTermMatchStrength(value: string, term: string): number {
   const words = value.split(' ')
+  let best = 0
 
-  if (words.includes(term)) {
-    return 1
-  }
-  if (words.some((word) => word.startsWith(term))) {
-    return 0.75
-  }
-  if (term.length >= 4 && words.some((word) => word.includes(term))) {
-    return 0.4
-  }
-  return 0
+  words.forEach((word, index) => {
+    let strength = 0
+    if (word === term) {
+      strength = 1
+    } else if (word.startsWith(term)) {
+      strength = term.length === 1 ? 0.75 : 0.6 + 0.3 * (term.length / word.length)
+    } else if (term.length >= 4 && word.includes(term)) {
+      strength = 0.3
+    }
+    if (strength === 0) return
+
+    const position = index === 0 ? 1 : Math.max(0.5, 0.8 - 0.05 * index)
+    best = Math.max(best, strength * position)
+  })
+  return best
 }
+
+const withoutProtocol = (url: string) => url.replace(/^https?:\/\/(www\.)?/i, '')
 
 function rankGoogleSearchResults(
   rows: unknown[][],
@@ -145,34 +153,41 @@ function rankGoogleSearchResults(
     }
   })
 
-  //search result weighting
+  //meer search result weighting
   return searchableSites
     .map((site) => {
+      const title = normalizeSearchText(site.title)
+      const domain = normalizeSearchText(site.domain)
       const fields = [
-        { value: normalizeSearchText(site.title), weight: 30 },
-        { value: normalizeSearchText(site.domain), weight: 24 },
-        { value: normalizeSearchText(site.displayurl), weight: 24 },
-        { value: normalizeSearchText(site.headline), weight: 8 },
-        { value: normalizeSearchText(site.description), weight: 4 },
-        { value: normalizeSearchText(site.category), weight: 2 },
-        { value: normalizeSearchText(site.content), weight: 1 },
+        { value: title, weight: 30, main: true },
+        { value: domain, weight: 24, main: true },
+        { value: normalizeSearchText(withoutProtocol(site.displayurl)), weight: 24, main: true },
+        { value: normalizeSearchText(site.headline), weight: 8, main: false },
+        { value: normalizeSearchText(site.description), weight: 4, main: false },
+        { value: normalizeSearchText(site.category), weight: 2, main: false },
+        { value: normalizeSearchText(site.content), weight: 1, main: false },
       ]
-      const matchedTerms = terms.filter((term) =>
-        fields.some(({ value }) => getTermMatchStrength(value, term) > 0),
-      )
+      const termStrength = (term: string) =>
+        Math.max(
+          ...fields
+            .filter(({ main }) => main || term.length > 2)
+            .map(({ value, weight }) => weight * getTermMatchStrength(value, term)),
+        )
+      const matchedTerms = terms.filter((term) => termStrength(term) > 0)
 
       if (matchedTerms.length === 0) {
         return undefined
       }
 
-      const relevance = matchedTerms.reduce((score, term) => {
-        const bestFieldWeight = Math.max(
-          ...fields
-            .map(({ value, weight }) => weight * getTermMatchStrength(value, term)),
-        )
-        return score + bestFieldWeight
-      }, 0)
-      const exactTitleMatch = normalizeSearchText(site.title) === normalizedQuery ? 20 : 0
+      const relevance = matchedTerms.reduce((score, term) => score + termStrength(term), 0)
+      const exactTitleMatch = title === normalizedQuery ? 20 : 0
+      const startsWithQuery = title.startsWith(normalizedQuery)
+        ? 25
+        : domain.startsWith(normalizedQuery)
+          ? 20
+          : ` ${title}`.includes(` ${normalizedQuery}`)
+            ? 10
+            : 0
       const coverage = matchedTerms.length / terms.length
       const importance = siteImportance[site.domain.toLocaleLowerCase()] ?? 0
 
@@ -184,7 +199,7 @@ function rankGoogleSearchResults(
           displayurl: site.displayurl,
           description: site.description,
         },
-        score: relevance + coverage * 8 + exactTitleMatch + importance,
+        score: relevance + coverage * 8 + exactTitleMatch + startsWithQuery + importance,
         matchedTerms: matchedTerms.length,
       }
     })
@@ -199,7 +214,7 @@ function rankGoogleSearchResults(
     .map(({ result: site }) => site)
 }
 
-//getting the fake sites,
+//voor the fake sites,
 export function getFakeWebsiteBySlug(slug: string): Promise<MockWebsite | undefined> {
   return withGoogleDatabase((database) => {
     const [result] = database.exec(

@@ -5,4 +5,8 @@ import adminSqlApi from './scripts/adminSqlApi.js'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), adminSqlApi()],
+  // relatieve paden, anders vindt hij de bestanden niet via serve.php
+  base: './',
+  // wolfmind spul map niet watchen, php schrijft daar elke 10 sec het leaderboard
+  server: { watch: { ignored: ['**/wolfmind spul/**'] } },
 })

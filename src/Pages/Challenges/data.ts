@@ -7,7 +7,7 @@
 // Naam bovenaan het startscherm en in de balk. In Figma staat het ene scherm op WOLFMIND en het andere op CONDOR,
 // dat moet het team nog kiezen. Pas het hier aan en het verandert overal.
 export const SPEL = {
-  naam: 'WOLFMIND',
+  naam: 'OSINT SOCIALMEDIA',
   ondertitel: 'ESCAPE ROOM',
   platform: 'OSINT INVESTIGATION PLATFORM',
   classificatie: 'CLASSIFICATION: FICTIONAL TRAINING EXERCISE',

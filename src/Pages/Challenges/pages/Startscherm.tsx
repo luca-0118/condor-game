@@ -2,7 +2,7 @@ import Logo from '../components/Logo'
 import MenuKnop from '../components/MenuKnop'
 import StartLayout from '../components/StartLayout'
 
-/* Figma: MacBook Air - 1. Het eerste scherm. Settings en scorebord bestaan nog niet en staan uit. */
+/* Figma: MacBook Air - 1. Het eerste scherm. */
 function Startscherm() {
   return (
     <StartLayout>
@@ -12,7 +12,6 @@ function Startscherm() {
           START
         </MenuKnop>
         <MenuKnop icoonNaam="instellingen">SETTINGS</MenuKnop>
-        <MenuKnop icoonNaam="vuur">SCOREBOARD</MenuKnop>
       </div>
     </StartLayout>
   )

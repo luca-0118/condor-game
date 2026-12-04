@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Room — leaderboard integration example</title>
+<style>
+  :root{--bg:#0D0D0F;--surface:#161619;--line:rgba(255,255,255,.12);--fg:#F5F5F6;
+        --muted:#A0A0A8;--red:#E5141B;--green:#46c46b;--amber:#e0a516}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;padding:28px}
+  .wrap{max-width:900px;margin:0 auto}
+  h1{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:4px}
+  .lede{color:var(--muted);margin-bottom:24px;max-width:70ch}
+  .panel{border:1px solid var(--line);background:var(--surface);padding:20px;margin-bottom:16px;border-radius:4px}
+  .panel h2{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  label{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:12px 0 5px}
+  label:first-child{margin-top:0}
+  input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--fg);padding:10px 12px;font:inherit;border-radius:3px}
+  input:focus{outline:none;border-color:var(--red)}
+  button{font:inherit;font-weight:600;background:var(--red);color:#fff;border:0;padding:10px 16px;
+         border-radius:3px;cursor:pointer;margin:4px 6px 0 0}
+  button.ghost{background:none;border:1px solid var(--line);color:var(--fg)}
+  button:disabled{opacity:.4;cursor:default}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-bottom:6px}
+  .stat .v{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .stat .l{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  pre{background:#000;border:1px solid var(--line);padding:14px;overflow:auto;border-radius:3px;
+      font:12.5px/1.6 ui-monospace,monospace;color:#9fe0a8;white-space:pre-wrap;word-break:break-all}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:1px}
+  .dot.bad{background:var(--red)}
+  .note{font-size:.84rem;color:var(--muted);margin-top:10px}
+  code{background:#000;padding:1px 5px;border-radius:2px;font-size:.88em}
+  a{color:var(--red)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Demo Room</h1>
+  <p class="lede">A stand-in for your escape room. It does nothing but report progress to the
+     leaderboard, so you can see exactly what a game has to send. Open
+     <code>app/leaderboard.html</code> in a second tab and watch this team appear.
+     The whole integration is the file <code>leaderboard-client.js</code> next to this page.</p>
+
+  <div class="panel">
+    <h2>1 · Who is playing</h2>
+    <label for="team">Team name</label>
+    <input id="team" placeholder="Team Red" autocomplete="off">
+    <p class="note">The access code is injected by <code>app/serve.php</code> as
+       <code>window.WM_CODE</code> when the game is opened through a key.
+       Right now it is: <b id="codeShown">—</b></p>
+    <button id="start">Start the clock</button>
+    <button id="pause" class="ghost">Pause</button>
+  </div>
+
+  <div class="panel">
+    <h2>2 · Play</h2>
+    <div class="grid">
+      <div class="stat"><div class="v" id="vStep">0</div><div class="l">Step</div></div>
+      <div class="stat"><div class="v" id="vSolved">0</div><div class="l">Solved</div></div>
+      <div class="stat"><div class="v" id="vHints">0</div><div class="l">Hints</div></div>
+      <div class="stat"><div class="v" id="vClock">02:00:00</div><div class="l">Remaining</div></div>
+    </div>
+    <button id="solve">Solve a step</button>
+    <button id="hint" class="ghost">Take a hint (−5 min)</button>
+    <button id="finish" class="ghost">Finish the case</button>
+    <button id="reset" class="ghost">Reset this team</button>
+  </div>
+
+  <div class="panel">
+    <h2>3 · What goes over the wire</h2>
+    <p class="note" style="margin:0 0 10px">
+      <span class="dot" id="dot"></span><span id="status">waiting for a team name</span>
+      &nbsp;·&nbsp; posted to <code id="urlShown"></code> every 10 seconds
+    </p>
+    <pre id="payload">{}</pre>
+    <button id="pushNow" class="ghost">Send now</button>
+  </div>
+
+</div>
+
+<script src="leaderboard-client.js"></script>
+<script>
+/* ============================================================
+   Everything below is the demo game. The only part that matters
+   for the integration is the Leaderboard.init() call.
+   ============================================================ */
+const $ = s => document.querySelector(s);
+
+/* Where sync.php lives. Worked out from the current address so the same
+   file runs both ways: opened through app/serve.php/<game>/ behind an
+   access code, or straight from /games/<game>/ while you develop.
+   Hard-code your own absolute URL here if you host the game elsewhere —
+   sync.php sends Access-Control-Allow-Origin: * so cross-origin is fine. */
+const SYNC_URL = (function(){
+  var p = location.pathname, i = p.indexOf('/serve.php/');
+  if (i > -1) return p.slice(0, i) + '/sync.php';   // ... /app/serve.php/<game>/index.html
+  return '../../app/sync.php';                       // ... /games/<game>/index.html
+})();
+
+const TOTAL = 24;                       // how many steps your game has
+const S = { team:'', step:0, solved:0, hints:0, remaining:2*60*60,
+            running:false, done:false, label:'Not started' };
+
+const LABELS = ['Restore power','Decode the message','Find the suitcase','The hearings',
+                'Suspect 1','Suspect 2','Suspect 3','Suspect 4','The autopsy','The arrest',
+                'The interrogation','The pelicase','The ritual'];
+
+$('#codeShown').textContent = window.WM_CODE || 'not set (open through app/play.php to get one)';
+$('#urlShown').textContent  = SYNC_URL;
+
+/* ---------- the integration ---------- */
+Leaderboard.init({
+  url  : SYNC_URL,
+  game : 'demo-room',                   // must match the key in app/config.php
+  every: 10,                            // seconds between check-ins
+  state: () => ({
+    team      : S.team,
+    code      : window.WM_CODE || '',
+    step      : S.step,
+    total     : TOTAL,
+    label     : S.label,
+    solved    : S.solved,
+    hints     : S.hints,
+    remaining : S.remaining,
+    running   : S.running && !S.done,
+    done      : S.done
+  }),
+  onStatus: (ok, fails) => {
+    $('#dot').className = 'dot' + (ok ? '' : ' bad');
+    $('#status').textContent = ok ? 'reporting' : fails + ' failed check-in' + (fails>1?'s':'');
+  }
+});
+
+/* ---------- the demo game itself ---------- */
+const hhmmss = t => [t/3600|0, t%3600/60|0, t%60].map(n=>String(n|0).padStart(2,'0')).join(':');
+
+function paint(){
+  $('#vStep').textContent   = S.step;
+  $('#vSolved').textContent = S.solved + '/' + TOTAL;
+  $('#vHints').textContent  = S.hints;
+  $('#vClock').textContent  = hhmmss(Math.max(0, S.remaining));
+  $('#payload').textContent = JSON.stringify(JSON.parse(Leaderboard.body()), null, 2);
+}
+
+setInterval(() => {
+  if (S.running && !S.done && S.remaining > 0) { S.remaining--; paint(); }
+}, 1000);
+
+$('#team').oninput = e => { S.team = e.target.value.trim(); paint(); };
+$('#start').onclick = () => {
+  if (!S.team) { alert('Give the team a name first.'); return; }
+  S.running = true; S.label = LABELS[0]; paint(); Leaderboard.push();
+};
+$('#pause').onclick  = () => { S.running = false; paint(); Leaderboard.push(); };
+$('#solve').onclick  = () => {
+  if (S.solved >= TOTAL) return;
+  S.solved++; S.step = S.solved;
+  S.label = LABELS[Math.min(LABELS.length-1, S.solved-1)];
+  paint(); Leaderboard.push();
+};
+$('#hint').onclick   = () => { S.hints++; S.remaining = Math.max(0, S.remaining - 300); paint(); Leaderboard.push(); };
+$('#finish').onclick = () => {
+  S.done = true; S.running = false; S.solved = TOTAL; S.step = TOTAL;
+  S.label = 'Case closed'; paint(); Leaderboard.push();
+};
+$('#reset').onclick  = () => {
+  Object.assign(S, { step:0, solved:0, hints:0, remaining:2*60*60,
+                     running:false, done:false, label:'Not started' });
+  paint(); Leaderboard.push();
+};
+
+paint();
+</script>
+</body>
+</html>
