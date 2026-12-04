@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leaderboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ---- dark, the default ---- */
+  --ink:#0B1014; --slate:#131C22; --slate-2:#1B262E; --fog:#7C8F9A; --paper:#ECE6DA;
+  --brass:#D2A83C; --brass-dim:#8A6E24; --thread:#C4373C; --verified:#7FB77E;
+  --line:rgba(236,230,218,.12); --line-soft:rgba(236,230,218,.06);
+  --row:rgba(19,28,34,.72); --row-hi:rgba(19,28,34,.95);
+  --track:rgba(236,230,218,.1);
+  --silver:rgba(236,230,218,.55); --bronze:rgba(196,140,60,.72);
+  --brass-wash:rgba(210,168,60,.09); --brass-soft:rgba(210,168,60,.05);
+  --green-wash:rgba(127,183,126,.08);
+  --field:rgba(11,16,20,.65); --onbrass:#12161a;
+  --alert:#e8878a; --alert-line:rgba(196,55,60,.45);
+  --shadow:rgba(0,0,0,.9);
+  --noise:.05;
+  --display:"Saira Condensed",Impact,sans-serif;
+  --body:"Barlow",system-ui,sans-serif;
+  --util:"Courier Prime","Courier New",monospace;
+}
+/* ---- light: same board, daylight. Readable on a beamer in a lit room
+        and on paper-white screens. Only the colours change. ---- */
+:root[data-theme="light"]{
+  --ink:#F2EFE8; --slate:#FFFFFF; --slate-2:#E7E2D7; --fog:#5E6B74; --paper:#14202A;
+  --brass:#9A7510; --brass-dim:#C2A24A; --thread:#B22A2F; --verified:#3C7F4A;
+  --line:rgba(20,32,42,.16); --line-soft:rgba(20,32,42,.08);
+  --row:#FFFFFF; --row-hi:#FFFFFF;
+  --track:rgba(20,32,42,.12);
+  --silver:rgba(20,32,42,.35); --bronze:rgba(150,96,30,.65);
+  --brass-wash:rgba(154,117,16,.10); --brass-soft:rgba(154,117,16,.06);
+  --green-wash:rgba(60,127,74,.10);
+  --field:#FFFFFF; --onbrass:#FFFFFF;
+  --alert:#A3252A; --alert-line:rgba(178,42,47,.45);
+  --shadow:rgba(20,32,42,.18);
+  --noise:0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--ink);color:var(--paper);font-family:var(--body);
+  min-height:100vh;padding:26px clamp(16px,3vw,40px) 40px;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:-50%;opacity:var(--noise);pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wrap{position:relative;z-index:1;max-width:1500px;margin:0 auto}
+
+header{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hrow.top{padding-bottom:12px}
+.hrow.ctl{padding-top:2px}
+body.lean .hrow.top{padding-bottom:0}
+body.lean .hrow.ctl,body.lean .status,body.lean .setup{display:none}
+body.lean header{margin-bottom:18px}
+.hsep{width:1px;align-self:stretch;background:var(--line);margin:0 6px}
+
+/* Your wordmark. Set as text so it recolours in light and dark.
+   To use an image instead, give .wm a background and a mask:
+   background:var(--paper); mask:url(logo.png) no-repeat left center/contain; */
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:0 0 auto}
+.brand .wm{
+  display:block;font-family:'Archivo',system-ui;font-weight:800;
+  font-size:clamp(.95rem,1.5vw,1.2rem);letter-spacing:.02em;
+  text-transform:uppercase;color:var(--paper);white-space:nowrap;
+}
+.brand .bl{
+  font-family:var(--display);font-weight:700;font-size:10px;letter-spacing:.42em;
+  color:var(--thread);text-transform:uppercase;padding-top:3px;
+}
+.chev{margin-left:auto}
+
+/* het lampje dat altijd zichtbaar blijft, ook ingeklapt */
+.minidot{
+  width:9px;height:9px;border-radius:50%;background:var(--verified);flex:0 0 auto;
+  box-shadow:0 0 0 3px var(--green-wash);
+}
+.minidot.bad{background:var(--thread);box-shadow:0 0 0 3px var(--alert-line);animation:pulse 1.4s infinite}
+header b{
+  font-family:var(--display);font-weight:800;font-size:clamp(20px,2.4vw,27px);
+  letter-spacing:.08em;text-transform:uppercase;line-height:1;
+}
+header .live{
+  font-family:var(--util);font-size:10px;letter-spacing:.22em;color:var(--thread);
+  border:1px solid var(--thread);padding:2px 7px;text-transform:uppercase;
+}
+header .live::before{
+  content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:var(--thread);margin-right:6px;vertical-align:middle;animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+header .sub{font-family:var(--util);font-size:11px;letter-spacing:.14em;color:var(--fog)}
+header .spacer{flex:1}
+.hbtn{
+  font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-size:14px;
+  padding:9px 16px;border:1px solid var(--line);color:var(--fog);background:none;cursor:pointer;transition:.16s;
+}
+.hbtn:hover{color:var(--paper);border-color:var(--paper)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:8px}
+.tab{
+  font-family:var(--display);text-transform:uppercase;letter-spacing:.07em;font-size:13px;
+  padding:7px 11px;border:1px solid var(--line);color:var(--fog);background:none;cursor:pointer;transition:.16s;
+}
+.tab:hover{color:var(--paper);border-color:var(--paper)}
+.tab.on{color:var(--onbrass);background:var(--brass);border-color:var(--brass)}
+.tab .n{
+  font-family:var(--util);font-size:10px;margin-left:8px;opacity:.7;letter-spacing:0;
+}
+.tab.on .n{opacity:.85}
+
+.gtag{
+  font-style:normal;margin-right:9px;padding:1px 7px;
+  border:1px solid var(--brass-dim);color:var(--brass);
+  font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+}
+
+.seg{display:flex}
+.seg .seg-b{border-right:none}
+.seg .seg-b:last-child{border-right:1px solid var(--line)}
+.seg .seg-b.on{color:var(--onbrass);background:var(--brass);border-color:var(--brass)}
+.seg .seg-b.on:hover{color:var(--onbrass)}
+
+/* ---------- ranking view ---------- */
+.rank-head,.rank-row{
+  display:grid;
+  grid-template-columns:80px minmax(230px,1.7fr) minmax(150px,1.9fr) 110px 145px 78px;
+  align-items:center;gap:18px;padding:0 20px;
+}
+.rank-head{
+  font-family:var(--util);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--fog);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px;
+}
+.rank-head .r,.rank-row .r{text-align:center}
+.rank-head .t,.rank-row .t{text-align:right}
+.rank-row{
+  height:82px;background:var(--row);border:1px solid var(--line);
+  border-left:3px solid transparent;margin-bottom:8px;transition:.25s;
+}
+.rank-row:hover{background:var(--row-hi)}
+.rank-row.p1{border-left-color:var(--brass);background:var(--brass-wash)}
+.rank-row.p2{border-left-color:var(--silver)}
+.rank-row.p3{border-left-color:var(--bronze)}
+.rank-row.fin{border-left-color:var(--verified);background:var(--green-wash)}
+.rank-row.crit{border-left-color:var(--thread)}
+.rank-row.stale{opacity:.4}
+
+.rank-row .r{
+  font-family:var(--display);font-weight:800;font-size:38px;line-height:1;color:var(--fog);
+}
+.rank-row.p1 .r{color:var(--brass);font-size:46px}
+.rank-row.p2 .r,.rank-row.p3 .r{color:var(--paper)}
+.rank-row.fin .r{color:var(--verified);font-size:26px;letter-spacing:.08em}
+
+.rname{min-width:0}
+.rname b{
+  display:block;font-family:var(--display);font-weight:700;font-size:24px;text-transform:uppercase;
+  letter-spacing:.04em;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.rname span{
+  display:block;font-family:var(--util);font-size:10px;letter-spacing:.12em;color:var(--fog);
+  margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.rname span em{font-style:normal;color:var(--brass)}
+.rname span i.off{font-style:normal;color:var(--alert);letter-spacing:.12em}
+.rname span.warnc em{color:var(--alert)}
+
+.rprog .pbar{height:8px;background:var(--track);position:relative}
+.rprog .pbar i{position:absolute;inset:0;width:0;background:var(--brass);transition:width .6s ease}
+.rank-row.fin .rprog .pbar i{background:var(--verified)}
+.rprog .plab{
+  font-family:var(--util);font-size:10px;letter-spacing:.12em;color:var(--fog);margin-top:6px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:uppercase;
+}
+.rstep{font-family:var(--display);font-size:26px;font-weight:600;letter-spacing:.04em}
+.rstep small{font-size:14px;color:var(--fog)}
+.rank-row .t{
+  font-family:var(--util);font-weight:700;font-size:26px;font-variant-numeric:tabular-nums;
+}
+.rank-row .t.warn{color:var(--brass)}
+.rank-row .t.crit{color:var(--thread)}
+.rank-row .t.paused{color:var(--fog)}
+.rhints{font-family:var(--util);font-size:12px;color:var(--fog);text-align:center}
+.rhints b{color:var(--paper);font-weight:400;font-size:16px;display:block}
+
+@media (max-width:1100px){
+  .rank-head,.rank-row{grid-template-columns:60px 1.4fr 1fr 90px 120px;gap:12px}
+  .rank-head .h5,.rank-row .rhints{display:none}
+}
+
+.hfind{
+  background:var(--field);border:1px solid var(--line);color:var(--paper);
+  font-family:var(--util);font-size:12px;letter-spacing:.08em;padding:8px 11px;width:150px;
+}
+.hfind::placeholder{color:var(--fog)}
+.hfind:focus{outline:none;border-color:var(--brass)}
+.hbtn.danger:hover{color:var(--alert);border-color:var(--thread)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+
+.card{
+  position:relative;background:var(--row);border:1px solid var(--line);
+  border-top:2px solid var(--brass);padding:20px 22px 18px;
+  box-shadow:0 24px 60px -20px var(--shadow);
+}
+.card.lead{border-top-color:var(--verified)}
+.card.done{border-top-color:var(--verified);background:var(--green-wash)}
+.card.crit{border-top-color:var(--thread)}
+.card.stale{opacity:.42}
+
+.rank{
+  position:absolute;top:14px;right:18px;font-family:var(--util);font-size:11px;
+  letter-spacing:.2em;color:var(--fog);
+}
+.name{
+  font-family:var(--display);font-weight:700;font-size:26px;text-transform:uppercase;
+  letter-spacing:.05em;line-height:1;margin-bottom:4px;padding-right:46px;
+}
+.code{
+  display:inline-flex;align-items:center;gap:9px;margin-bottom:10px;
+  font-family:var(--util);font-size:11px;letter-spacing:.1em;color:var(--fog);
+  border:1px solid var(--line);padding:3px 9px;
+}
+.code b{color:var(--brass);font-weight:400;letter-spacing:.14em}
+.code.unknown{border-color:var(--alert-line);color:var(--alert)}
+.code.unknown b{color:var(--alert)}
+.code.none{border-style:dashed;opacity:.6}
+
+.where{
+  font-family:var(--util);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--brass);margin-bottom:16px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.where span{color:var(--fog)}
+
+.clock{
+  font-family:var(--util);font-weight:700;font-size:40px;letter-spacing:.04em;
+  font-variant-numeric:tabular-nums;line-height:1;
+}
+.clock.warn{color:var(--brass)}
+.clock.crit{color:var(--thread);animation:pulse 1.4s infinite}
+.clock.paused{color:var(--fog)}
+.clockrow{display:flex;align-items:flex-end;gap:12px;margin-bottom:16px}
+.clockrow em{
+  font-style:normal;font-family:var(--util);font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--fog);padding-bottom:5px;
+}
+
+.bar{height:6px;background:var(--track);position:relative;margin-bottom:8px}
+.bar i{position:absolute;inset:0;width:0;background:var(--brass);transition:width .6s ease;display:block}
+.card.done .bar i{background:var(--verified)}
+.pins{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:14px}
+.pin{width:9px;height:9px;background:var(--slate-2);border:1px solid var(--fog)}
+.pin.on{background:var(--brass);border-color:var(--brass)}
+.card.done .pin.on{background:var(--verified);border-color:var(--verified)}
+
+.foot{
+  display:flex;gap:18px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line-soft);
+  font-family:var(--util);font-size:11px;letter-spacing:.1em;color:var(--fog);text-transform:uppercase;
+}
+.foot b{color:var(--paper);font-weight:400}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--verified);display:inline-block;margin-right:6px;vertical-align:1px}
+.dot.old{background:var(--brass)}
+.dot.dead{background:var(--thread)}
+
+.status{
+  display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  font-family:var(--util);font-size:12px;letter-spacing:.08em;
+  border:1px solid var(--line);padding:10px 14px;
+}
+.status .sdot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.status.ok .sdot{background:var(--verified)}
+.status.bad .sdot{background:var(--thread);animation:pulse 1.4s infinite}
+.status.ok{color:var(--fog)}
+.status.bad{color:var(--alert);border-color:var(--alert-line)}
+.status b{color:var(--paper);font-weight:400}
+
+.setup{border:1px solid var(--brass-dim);background:var(--brass-soft);padding:18px 20px;margin-bottom:20px}
+.setup[hidden]{display:none}
+.slabel{font-family:var(--util);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:10px}
+.srow{display:flex;gap:10px;flex-wrap:wrap}
+.sinp{
+  flex:1 1 420px;background:var(--field);border:1px solid var(--line);color:var(--paper);
+  font-family:var(--util);font-size:13px;padding:11px 13px;
+}
+.sinp:focus{outline:none;border-color:var(--brass)}
+.shelp{margin-top:12px;font-size:13px;color:var(--fog);line-height:1.6;max-width:70ch}
+.shelp b{color:var(--paper)}
+.slog{
+  margin-top:12px;font-family:var(--util);font-size:12px;color:var(--fog);
+  white-space:pre-wrap;line-height:1.7;
+}
+.slog .good{color:var(--verified)}
+.slog .bad{color:var(--alert)}
+
+/* ---------- één team van het bord halen ---------- */
+.rank-row,.card,.wrow{position:relative}
+.drop{
+  position:absolute;top:6px;right:7px;z-index:4;
+  width:24px;height:24px;line-height:1;padding:0;
+  background:none;border:1px solid var(--line);color:var(--fog);
+  font-family:var(--display);font-size:16px;cursor:pointer;
+  opacity:0;transition:opacity .15s,color .15s,border-color .15s;
+}
+.card .drop{top:auto;bottom:10px;right:10px}
+.rank-row:hover .drop,.card:hover .drop,.wrow:hover .drop,.drop:focus{opacity:1}
+.drop:hover{color:var(--thread);border-color:var(--thread)}
+.drop:disabled{opacity:.3;cursor:default}
+/* op een muurscherm niets om per ongeluk aan te tikken */
+body.lean .drop{display:none}
+@media (hover:none){ .drop{opacity:.55} }
+
+/* ---------- Wall ---------- */
+.wall{display:grid;gap:10px}
+.wrow{
+  display:grid;grid-template-columns:clamp(70px,6vw,118px) minmax(0,1fr) clamp(96px,8vw,150px) clamp(150px,13vw,260px);
+  align-items:center;gap:clamp(12px,1.6vw,30px);
+  background:var(--row);border:1px solid var(--line);border-left:4px solid transparent;
+  padding:clamp(12px,1.5vw,24px) clamp(14px,1.8vw,30px);
+}
+.wrow.w1{border-left-color:var(--brass);background:var(--brass-wash)}
+.wrow.w2{border-left-color:var(--silver)}
+.wrow.w3{border-left-color:var(--bronze)}
+.wrow.done{border-left-color:var(--verified);background:var(--green-wash)}
+.wrow.off{opacity:.45}
+.wr{
+  font-family:var(--display);font-weight:800;font-size:clamp(34px,4.4vw,80px);line-height:.9;
+  color:var(--fog);text-align:center;font-variant-numeric:tabular-nums;
+}
+.wrow.w1 .wr{color:var(--brass)}
+.wrow.w2 .wr,.wrow.w3 .wr{color:var(--paper)}
+.wrow.done .wr{color:var(--verified)}
+.wmain{min-width:0}
+.wname{
+  font-family:var(--display);font-weight:700;font-size:clamp(22px,2.6vw,46px);line-height:1.05;
+  text-transform:uppercase;letter-spacing:.03em;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.wsub{
+  font-family:var(--util);font-size:clamp(10px,.86vw,15px);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--fog);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.wsub i.off{font-style:normal;color:var(--alert)}
+.wbar{height:clamp(7px,.7vw,12px);background:var(--track);margin-top:clamp(8px,.9vw,14px);position:relative}
+.wbar i{position:absolute;inset:0;width:0;background:var(--brass);transition:width .6s ease;display:block}
+.wrow.done .wbar i{background:var(--verified)}
+.wnum{font-family:var(--display);text-align:right;line-height:1;color:var(--fog)}
+.wnum b{font-weight:800;font-size:clamp(24px,2.6vw,46px);color:var(--paper);font-variant-numeric:tabular-nums}
+.wnum span{font-size:clamp(12px,1.1vw,20px)}
+.wclock{
+  font-family:var(--util);font-weight:700;font-size:clamp(24px,2.9vw,54px);text-align:right;
+  font-variant-numeric:tabular-nums;line-height:1;
+}
+.wclock.warn{color:var(--brass)}
+.wclock.crit{color:var(--thread);animation:pulse 1.4s infinite}
+.wclock.fin{color:var(--verified)}
+.wclock.paused{color:var(--fog)}
+@media (max-width:760px){
+  .wrow{grid-template-columns:52px minmax(0,1fr) 110px;gap:12px}
+  .wnum{display:none}
+}
+
+.empty{
+  border:1px dashed var(--line);padding:60px 30px;text-align:center;color:var(--fog);
+  font-family:var(--util);font-size:13px;letter-spacing:.14em;line-height:2;
+}
+.empty b{display:block;color:var(--paper);font-family:var(--display);font-size:22px;
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.err{color:var(--thread)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header id="head">
+    <div class="hrow top">
+      <a class="brand" href="/" title="Home">
+        <span class="wm">Escape</span><span class="bl">Rooms</span>
+      </a>
+      <span class="hsep"></span>
+      <b id="gname">Leaderboard</b><span class="live">Live</span>
+      <span class="minidot" id="minidot" title="Leaderboard connection"></span>
+      <span class="sub" id="stamp"></span>
+      <span class="spacer"></span>
+      <button class="hbtn chev" id="chrome" title="Show or hide the controls">Hide controls</button>
+    </div>
+    <div class="hrow ctl">
+      <input class="hfind" id="find" placeholder="filter by team or code" autocomplete="off">
+      <div class="tabs" id="tabs"></div>
+      <span class="spacer"></span>
+      <div class="seg" id="viewseg">
+        <button class="hbtn seg-b" data-view="rank">Ranking</button>
+        <button class="hbtn seg-b" data-view="cards">Cards</button>
+        <button class="hbtn seg-b" data-view="wall">Wall</button>
+      </div>
+      <button class="hbtn" id="theme">Light</button>
+      <button class="hbtn" id="setup">Setup</button>
+      <button class="hbtn" id="full">Fullscreen</button>
+      <button class="hbtn danger" id="reset">Clear board</button>
+    </div>
+  </header>
+  <div class="status" id="status"></div>
+
+  <div class="setup" id="setupbox" hidden>
+    <div class="slabel">Where is sync.php?</div>
+    <div class="srow">
+      <input class="sinp" id="syncurl" spellcheck="false" autocomplete="off">
+      <button class="hbtn" id="savesync">Save</button>
+      <button class="hbtn" id="testteam">Send test team</button>
+      <button class="hbtn" id="unblock">Bring removed teams back</button>
+    </div>
+    <p class="shelp"><b>Build 2026-11-02</b> &mdash; if this is not what you expect, the browser is showing
+      a cached copy: reload with Ctrl+F5.<br>
+      Paste the full address and press Save — it is remembered on this computer, so you never
+      have to edit the file. <b>Send test team</b> puts a fake team on the board: if that works, the board and
+      the server are fine and the problem is on the game side.</p>
+    <div class="slog" id="slog"></div>
+  </div>
+
+  <div id="board"></div>
+</div>
+
+<script>
+/* ============================================================
+   Point this at the same sync.php the game posts to.
+   ============================================================ */
+/* ============================================================
+   The rooms this board knows about. The key is what the game
+   posts in its "game" field; the value is what you want to read
+   on screen. A room that reports in without being listed here
+   still shows up — it just uses its own key as the label.
+   ============================================================ */
+const GAMES = {
+  'demo-room' : 'Demo Room',
+  'osint-social-media' : 'Social media OSINT',
+};
+
+/* Where a row lands when a game reports no "game" field at all.
+   Keep this the same as DEFAULT_GAME in sync.php. */
+const DEFAULT_GAME = 'demo-room';
+
+/* Rename insurance. If a room's id changes in config.php while the game
+   still reports the old one, you get two tabs for one room. Fold the old
+   name onto the new one here and they merge again. */
+const ALIAS = { /* 'old-id' : 'new-id' */ };
+const normGame = g => ALIAS[g] || g || DEFAULT_GAME;
+
+let GAME = new URLSearchParams(location.search).get('game')
+        || localStorage.getItem('leaderboard.game')
+        || 'all';
+const label = g => GAMES[g] || g;
+
+let SYNC = new URLSearchParams(location.search).get('sync')
+        || localStorage.getItem('leaderboard.sync')
+        || 'sync.php';   // sits next to this file, so this works wherever you install it
+
+/* ============================================================
+   Optional roster. Paste the codes you sold and who bought them.
+   The board then shows that label next to the name the team typed
+   in, and flags any code you did not sell.
+   Leave it empty ({}) and the board just shows the raw code.
+   ============================================================ */
+const ROSTER = {
+  // 'ABCD-1234': 'Team Red',
+  // 'ABCD-5678': 'Team Blue',
+};
+
+const CODE   = 'TEST';   // must match RESET_CODE in sync.php
+const EVERY  = 4000;            // refresh interval in ms
+const WARN   = 20 * 60;         // clock turns brass below this
+const CRIT   = 5 * 60;          // clock turns red below this
+
+let VIEW = localStorage.getItem('leaderboard.view') || 'rank';
+
+const $ = s => document.querySelector(s);
+const prog = t => t.total ? t.solved/t.total : 0;
+const hhmmss = t => [Math.floor(t/3600),Math.floor(t%3600/60),t%60]
+  .map(n=>String(n).padStart(2,'0')).join(':');
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* how long a quiet team has been quiet, in words */
+const ago = s => s < 90 ? s+'s' : s < 5400 ? Math.round(s/60)+'m' : Math.round(s/3600)+'h';
+
+/* ============================================================
+   Teams die je van het bord haalt. Dit gebeurt alleen hier, in de
+   browser van dit scherm — de server weet er niets van en hoeft niet
+   aangepast te worden. Bedoeld voor een testteam of een groep die
+   is afgehaakt: die checken toch niet meer in.
+   LET OP: een team waarvan het scherm nog wél draait, blijft
+   verborgen op DIT scherm, maar staat gewoon op een ander scherm dat
+   hetzelfde bord opent. De lijst wordt hier onthouden.
+   ============================================================ */
+let HIDDEN = (()=>{ try{ return new Set(JSON.parse(localStorage.getItem('leaderboard.hidden')||'[]')); }
+                    catch(e){ return new Set(); } })();
+const saveHidden = () => localStorage.setItem('leaderboard.hidden', JSON.stringify([...HIDDEN]));
+/* dezelfde sleutel als de server gebruikt, zodat een team dat zich
+   hernoemt niet ineens terugkomt */
+const teamKey = t => (t.game||'') + '|' +
+  (t.code ? 'c:' + String(t.code).toLowerCase().trim() : 't:' + String(t.team||'').toLowerCase());
+
+/* het kruisje waarmee je één team van het bord haalt */
+const dropBtn = t => `<button class="drop" data-drop="${esc(teamKey(t))}"
+  title="Take ${esc(t.team)} off this board">&times;</button>`;
+
+const hasRoster = Object.keys(ROSTER).length > 0;
+function codeTag(code){
+  if(!code) return hasRoster ? '<div class="code none">no code</div>' : '';
+  const known = ROSTER[code] || ROSTER[code.toUpperCase()] || ROSTER[code.toLowerCase()];
+  if(known) return `<div class="code"><b>${esc(code)}</b>${esc(known)}</div>`;
+  return `<div class="code ${hasRoster?'unknown':''}"><b>${esc(code)}</b>${hasRoster?'not on the list':''}</div>`;
+}
+
+function paintTabs(all){
+  const counts={};
+  all.forEach(t=>counts[t.game]=(counts[t.game]||0)+1);
+  const keys=[...new Set([...Object.keys(GAMES), ...Object.keys(counts)])];
+  const html = `<button class="tab ${GAME==='all'?'on':''}" data-game="all">All<span class="n">${all.length}</span></button>`
+    + keys.map(g=>`<button class="tab ${GAME===g?'on':''}" data-game="${esc(g)}">${esc(label(g))}<span class="n">${counts[g]||0}</span></button>`).join('');
+  const box=$('#tabs');
+  if(box.dataset.sig!==html){ box.dataset.sig=html; box.innerHTML=html;
+    box.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+      GAME=b.dataset.game; localStorage.setItem('leaderboard.game',GAME); tick();
+    });
+  }
+}
+
+function row(t){
+  const i = t.rank - 1;
+  const pct = t.total ? (t.solved/t.total*100) : 0;
+  const ck  = t.done ? '' : t.remaining <= CRIT ? 'crit' : t.remaining <= WARN ? 'warn' : '';
+  const cls = ['rank-row',
+    t.done ? 'fin' : '',
+    ['p1','p2','p3'][i] || '',
+    (!t.done && t.remaining <= CRIT) ? 'crit' : '',
+    t.offline ? 'stale' : ''].join(' ');
+
+  const known = t.code ? (ROSTER[t.code] || ROSTER[t.code.toUpperCase()]) : '';
+  const gt = GAME==='all' ? `<i class="gtag">${esc(label(t.game))}</i>` : '';
+  const off = t.offline ? ` &middot; <i class="off">offline ${ago(t.ago)}</i>` : '';
+  const sub = t.code
+    ? `<span class="${hasRoster && !known ? 'warnc' : ''}">${gt}<em>${esc(t.code)}</em>${known ? ' &middot; '+esc(known) : (hasRoster ? ' &middot; not on the list' : '')}${off}</span>`
+    : `<span>${gt}${hasRoster ? 'no code' : '&nbsp;'}${off}</span>`;
+
+  return `<div class="${cls}">
+    ${dropBtn(t)}
+    <div class="r">${t.rank}</div>
+    <div class="rname"><b>${esc(t.team)}</b>${sub}</div>
+    <div class="rprog">
+      <div class="pbar"><i style="width:${pct}%"></i></div>
+      <div class="plab">${t.done ? 'case closed' : esc(t.label||'')}</div>
+    </div>
+    <div class="rstep">${String(t.solved).padStart(2,'0')}<small>/${t.total}</small></div>
+    <div class="t ${t.done ? '' : (t.running ? ck : 'paused')}">${hhmmss(Math.max(0,t.remaining))}</div>
+    <div class="rhints"><b>${t.hints}</b>hints</div>
+  </div>`;
+}
+
+const rankHead = `<div class="rank-head">
+  <div class="r">#</div><div>Team</div><div>Progress</div>
+  <div>Solved</div><div class="t">Time left</div><div class="h5" style="text-align:center">Hints</div>
+</div>`;
+
+function card(t){
+  const i = t.rank - 1, leader = t.rank === 1;
+  const pct = t.total ? (t.solved/t.total*100) : 0;
+  const cls = [
+    'card',
+    t.done ? 'done' : '',
+    (!t.done && leader) ? 'lead' : '',
+    (!t.done && t.remaining <= CRIT) ? 'crit' : '',
+    t.offline ? 'stale' : ''
+  ].join(' ');
+  const ck = t.done ? '' : t.remaining <= CRIT ? 'crit' : t.remaining <= WARN ? 'warn' : '';
+  const dot = !t.offline ? '' : t.ago < 300 ? 'old' : 'dead';
+  let pins = '';
+  for (let n = 1; n <= (t.total||0); n++) pins += `<span class="pin ${n<=t.solved?'on':''}"></span>`;
+
+  return `<div class="${cls}">
+    ${dropBtn(t)}
+    <div class="rank">${t.done ? '#'+t.rank+' &middot; FINISHED' : '#'+t.rank}</div>
+    <div class="name">${esc(t.team)}</div>
+    ${GAME==='all'?`<div class="code" style="border-color:var(--brass-dim);color:var(--brass)"><b>${esc(label(t.game))}</b></div>`:''}
+    ${codeTag(t.code)}
+    <div class="where">${t.done ? 'Case closed' :
+      `Puzzle ${String(t.step||0).padStart(2,'0')} / ${t.total} <span>&middot; ${esc(t.label)}</span>`}</div>
+    <div class="clockrow">
+      <div class="clock ${t.running?ck:'paused'}">${hhmmss(Math.max(0,t.remaining))}</div>
+      <em>${t.done ? 'time left at the finish' : t.running ? 'remaining' : 'paused'}</em>
+    </div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="pins">${pins}</div>
+    <div class="foot">
+      <span><b>${t.solved}</b> / ${t.total} solved</span>
+      <span><b>${t.hints}</b> hint${t.hints===1?'':'s'}</span>
+      <span><span class="dot ${dot}"></span>${t.offline ? 'offline '+ago(t.ago) : 'live'}</span>
+    </div>
+  </div>`;
+}
+
+/* ---------- Wall: voor op de beamer -----------------------------------
+   Grote cijfers, weinig tekst, goud/zilver/brons voor de top drie en een
+   voortgangsbalk die van ver af te lezen is. */
+function wall(list){
+  if(!list.length) return '';
+  const medal = ['w1','w2','w3'];
+  const tile = t => {
+    const pct = Math.round(prog(t)*100);
+    const ck  = t.done ? 'fin' : t.remaining <= CRIT ? 'crit' : t.remaining <= WARN ? 'warn' : '';
+    const cls = ['wrow', medal[t.rank-1]||'', t.done?'done':'', t.offline?'off':''].join(' ');
+    return `<div class="${cls}">
+      ${dropBtn(t)}
+      <div class="wr">${t.rank}</div>
+      <div class="wmain">
+        <div class="wname">${esc(t.team)}</div>
+        <div class="wsub">${GAME==='all' ? esc(label(t.game))+' &middot; ' : ''}${
+          t.done ? 'case closed' : esc(t.label||'')}${
+          t.offline ? ' &middot; <i class="off">offline '+ago(t.ago)+'</i>' : ''}</div>
+        <div class="wbar"><i style="width:${pct}%"></i></div>
+      </div>
+      <div class="wnum"><b>${t.solved}</b><span>/${t.total}</span></div>
+      <div class="wclock ${t.running||t.done?ck:'paused'}">${hhmmss(Math.max(0,t.remaining))}</div>
+    </div>`;
+  };
+  return `<div class="wall">${list.map(tile).join('')}</div>`;
+}
+
+function setStatus(ok,msg){
+  const s=$('#status');
+  s.className='status '+(ok?'ok':'bad');
+  s.innerHTML=`<span class="sdot"></span>${msg}`;
+  /* het lampje in de kopbalk blijft ook zichtbaar als alles is ingeklapt */
+  const m=$('#minidot');
+  if(m){ m.classList.toggle('bad',!ok); m.title = ok ? 'Connected' : 'Not connected'; }
+}
+
+async function tick(){
+  try{
+    const r = await fetch(SYNC + '?t=' + Date.now(),
+      {cache:'no-store', signal:AbortSignal.timeout(7000)});
+    if(!r.ok) throw new Error('the server answered ' + r.status + ' ' + r.statusText);
+    const text = await r.text();
+    let d;
+    try{ d = JSON.parse(text); }
+    catch(e){ throw new Error('that address did not return data. First thing it sent back: '
+      + text.slice(0,90).replace(/\s+/g,' ')); }
+    const all = (d.teams||[]).map(t=>({...t, game:normGame(t.game)}));
+    paintTabs(all);
+    /* Rooms have different step counts (one has 21 steps, another 24), so
+       compare how far along a team is, not the raw number solved. Finished
+       first, then furthest, then most time left. The name is the last
+       tiebreak so the order does not jitter between refreshes. */
+    const teams = all
+      .filter(t => !HIDDEN.has(teamKey(t)))
+      .filter(t => GAME==='all' || t.game===GAME)
+      .sort((a,b)=>
+          (b.done?1:0)-(a.done?1:0)
+       || prog(b)-prog(a)
+       || b.remaining-a.remaining
+       || String(a.team||'').localeCompare(String(b.team||'')));
+    teams.forEach((t,i)=>{ t.rank = i+1; });   // one honest number per team
+
+    const nHidden = all.filter(t => HIDDEN.has(teamKey(t))).length;
+    $('#stamp').textContent = new Date().toLocaleTimeString() + '  ·  ' + teams.length +
+      ' team' + (teams.length===1?'':'s') + ' reporting'
+      + (nHidden ? '  ·  ' + nHidden + ' removed' : '');
+    $('#gname').textContent = GAME==='all' ? 'All rooms' : label(GAME);
+    document.title = (GAME==='all' ? 'All rooms' : label(GAME)) + ' — Leaderboard';
+    setStatus(true, 'Connected');
+
+    const q = ($('#find')?.value||'').trim().toLowerCase();
+    const shown = q ? teams.filter(t =>
+      (t.team||'').toLowerCase().includes(q) || (t.code||'').toLowerCase().includes(q)) : teams;
+
+    $('#board').innerHTML = shown.length
+      ? (VIEW==='rank'  ? rankHead + shown.map(row).join('')
+       :  VIEW==='wall'  ? wall(shown)
+       :  `<div class="grid">${shown.map(card).join('')}</div>`)
+      : `<div class="empty"><b>Nothing reporting yet</b>
+           Open the game on a team screen, give it a team name and press Start game.<br>
+           Each screen checks in every ten seconds.</div>`;
+  }catch(e){
+    const why = (e.name==='TimeoutError' || e.name==='AbortError')
+      ? 'no answer within seven seconds — wrong address, or the folder is blocked'
+      : e.message;
+    $('#stamp').innerHTML = '<span class="err">not connected</span>';
+    setStatus(false, `cannot reach <b>${SYNC}</b> &mdash; ${esc(why)}`);
+    if(!$('.grid')) $('#board').innerHTML = `<div class="empty"><b>No connection</b>
+      Press Setup and check the address. Opening that address straight in a browser tab
+      should show something like <b>{"now":...,"teams":[]}</b>.</div>`;
+    $('#setupbox').hidden = false;
+  }
+}
+
+/* ---------- controls in- en uitklappen ----------
+   Ingeklapt blijven alleen het merk, de roomnaam, de klok en het lampje
+   staan. Bedoeld voor als het bord op een scherm aan de muur hangt. */
+function applyLean(v){
+  document.body.classList.toggle('lean', v);
+  localStorage.setItem('leaderboard.lean', v ? '1' : '0');
+  $('#chrome').textContent = v ? 'Show controls' : 'Hide controls';
+}
+applyLean(localStorage.getItem('leaderboard.lean') === '1');
+$('#chrome').onclick = () => applyLean(!document.body.classList.contains('lean'));
+
+/* ---------- light / dark ----------
+   Same convention as the main site: data-theme on <html>. The choice is
+   remembered per computer, so the beamer machine can stay dark while you
+   work on a light screen. */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  localStorage.setItem('leaderboard.theme', t);
+  $('#theme').textContent = t === 'dark' ? 'Light' : 'Dark';
+}
+applyTheme(localStorage.getItem('leaderboard.theme') || 'dark');
+$('#theme').onclick = () =>
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+
+/* ---------- setup ---------- */
+$('#syncurl').value = SYNC;
+$('#setup').onclick = () => { const b=$('#setupbox'); b.hidden=!b.hidden; };
+$('#savesync').onclick = () => {
+  const v = $('#syncurl').value.trim();
+  if(!v) return;
+  SYNC = v; localStorage.setItem('leaderboard.sync', v);
+  log('saved. checking...');
+  tick();
+};
+function log(msg, cls){
+  const el = $('#slog');
+  const line = document.createElement('div');
+  if(cls) line.className = cls;
+  line.textContent = new Date().toLocaleTimeString() + '  ' + msg;
+  el.prepend(line);
+}
+$('#testteam').onclick = async () => {
+  const body = JSON.stringify({
+    game:(GAME==='all'?DEFAULT_GAME:GAME), team:'TEST TEAM', code:'TEST-0000', step:5, total:24, label:'Connection test',
+    solved:4, hints:1, remaining:7200, running:true, done:false });
+  log('posting a test team to ' + SYNC + ' ...');
+  try{
+    const r = await fetch(SYNC, {method:'POST', headers:{'Content-Type':'text/plain'}, body,
+      signal:AbortSignal.timeout(7000)});
+    const t = await r.text();
+    if(r.ok) log('server said: ' + t.slice(0,120) + '   → it should appear below within 4 seconds', 'good');
+    else log('server answered ' + r.status + ' ' + r.statusText + ' — ' + t.slice(0,120), 'bad');
+  }catch(err){
+    log('could not reach it at all: ' + err.message, 'bad');
+  }
+  setTimeout(tick, 600);
+};
+
+$('#unblock').onclick = () => {
+  if(!HIDDEN.size){ log('nothing removed'); return; }
+  if(!confirm('Put all ' + HIDDEN.size + ' removed team(s) back on the board?')) return;
+  const n = HIDDEN.size;
+  HIDDEN = new Set(); saveHidden();
+  log('put ' + n + ' team(s) back', 'good');
+  tick();
+};
+
+function paintSeg(){
+  document.querySelectorAll('#viewseg .seg-b').forEach(b=>
+    b.classList.toggle('on', b.dataset.view===VIEW));
+}
+document.querySelectorAll('#viewseg .seg-b').forEach(b=>b.onclick=()=>{
+  VIEW=b.dataset.view; localStorage.setItem('leaderboard.view',VIEW); paintSeg(); tick();
+});
+paintSeg();
+
+/* één team van het bord halen */
+$('#board').addEventListener('click', e => {
+  const b = e.target.closest('[data-drop]');
+  if(!b) return;
+  e.stopPropagation();
+  const row  = b.closest('.rank-row,.card,.wrow');
+  const name = row ? (row.querySelector('.rname b,.name,.wname')||{}).textContent.trim() : 'this team';
+  if(!confirm('Take ' + name + ' off the board?\n\n'
+            + 'Only on this screen, and only until you put them back with '
+            + '"Bring removed teams back" under Setup. If their game is still '
+            + 'running it keeps reporting, so they will still show on another screen.')) return;
+  HIDDEN.add(b.dataset.drop); saveHidden();
+  tick();
+});
+
+$('#find').oninput = tick;
+$('#full').onclick = () => {
+  if(document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(()=>{});
+};
+$('#reset').onclick = async () => {
+  const what = GAME==='all' ? 'EVERY room' : label(GAME);
+  if(!confirm('Clear the board for ' + what + '?')) return;
+  const q = GAME==='all' ? '' : '&game=' + encodeURIComponent(GAME);
+  try{ await fetch(SYNC + '?reset=' + encodeURIComponent(CODE) + q); }catch(e){}
+  HIDDEN = new Set(); saveHidden();     /* schone lei, ook voor wat je weghaalde */
+  tick();
+};
+
+setStatus(true, 'Connecting\u2026');
+tick();
+setInterval(tick, EVERY);
+</script>
+</body>
+</html>

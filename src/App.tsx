@@ -1,4 +1,6 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { useState } from 'react'
+import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom'
+import { opPlatform } from './leaderboard/platform'
 import DummyOmgeving from './Pages/Sandbox/dummyOmgeving'
 import GameOverlay from './Pages/Sandbox/GameOverlay'
 import Challenges from './Pages/Challenges/Challenges'
@@ -10,21 +12,26 @@ import './App.css'
 
 // layout sandbox
 function GameLayout() {
+  // reload knop: nieuwe key = sandbox opnieuw opbouwen, zijbalk en de rest blijven staan
+  const [herlaad, zetHerlaad] = useState(0)
   return (
     <Zijbalk>
       <div className="game-layout">
-        <GameOverlay />
+        <GameOverlay bijHerladen={() => zetHerlaad((n) => n + 1)} />
         <main className="game-content">
-          <DummyOmgeving />
+          <DummyOmgeving key={herlaad} />
         </main>
       </div>
     </Zijbalk>
   )
 }
 
+// op het platform HashRouter (#/challenge/case), serve.php kent /challenge/case niet en geeft dan 404 bij refresh
+const Router = opPlatform() ? HashRouter : BrowserRouter
+
 function App() {
   return (
-    <BrowserRouter>
+    <Router>
       <SessieProvider>
         <InventarisProvider>
           <Routes>
@@ -35,7 +42,7 @@ function App() {
           </Routes>
         </InventarisProvider>
       </SessieProvider>
-    </BrowserRouter>
+    </Router>
   )
 }
 
