@@ -7,10 +7,11 @@ type SearchBarProps = {
   placeholder?: string
   // Called when a result is clicked.
   onSelect?: (user: SocialUser) => void
+  onSearch?: (query: string) => void
 }
 
 // Reusable user search bar with a live results dropdown.
-function SearchBar({ users, placeholder = 'Search', onSelect }: SearchBarProps) {
+function SearchBar({ users, placeholder = 'Search', onSelect, onSearch }: SearchBarProps) {
   const [query, setQuery] = useState('')
 
   const results = useMemo(() => {
@@ -41,6 +42,9 @@ function SearchBar({ users, placeholder = 'Search', onSelect }: SearchBarProps) 
         placeholder={placeholder}
         aria-label={placeholder}
         onChange={(e) => setQuery(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && query.trim()) onSearch?.(query.trim())
+        }}
       />
 
       {query.trim() !== '' && (

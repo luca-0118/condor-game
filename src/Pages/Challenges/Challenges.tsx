@@ -1,5 +1,5 @@
 import { Outlet, Route, Routes } from 'react-router-dom'
-import SessieProvider from './sessie/SessieProvider'
+import Zijbalk from '../../components/Zijbalk/Zijbalk'
 import SpelBalk from './components/SpelBalk'
 import Startscherm from './pages/Startscherm'
 import KiesModus from './pages/KiesModus'
@@ -9,8 +9,6 @@ import './challenges.css'
 
 /*
   Ingang van de challenges, te vinden op /challenge.
-  SessieProvider staat om alles heen, zodat score, voortgang en timer blijven staan als je
-  tussen de schermen wisselt.
 
   Schermen (naam in Figma tussen haakjes):
     /challenge          Startscherm (MacBook Air - 1)
@@ -19,30 +17,30 @@ import './challenges.css'
     /challenge/vragen   Politierapport en vragen (MacBook Air - 5)
 */
 
-// Schermen tijdens het spel krijgen de balk met timer en score. <Outlet /> is de plek waar het scherm komt.
+// layout spelschermen
 function SpelLayout() {
   return (
     <>
       <SpelBalk />
-      <Outlet />
+      <Zijbalk>
+        <Outlet />
+      </Zijbalk>
     </>
   )
 }
 
 function Challenges() {
   return (
-    <SessieProvider>
-      <div className="ch">
-        <Routes>
-          <Route index element={<Startscherm />} />
-          <Route path="kies" element={<KiesModus />} />
-          <Route element={<SpelLayout />}>
-            <Route path="case" element={<CaseIntro />} />
-            <Route path="vragen" element={<Vragen />} />
-          </Route>
-        </Routes>
-      </div>
-    </SessieProvider>
+    <div className="ch">
+      <Routes>
+        <Route index element={<Startscherm />} />
+        <Route path="kies" element={<KiesModus />} />
+        <Route element={<SpelLayout />}>
+          <Route path="case" element={<CaseIntro />} />
+          <Route path="vragen" element={<Vragen />} />
+        </Route>
+      </Routes>
+    </div>
   )
 }
 

@@ -18,26 +18,23 @@ function CaseIntro() {
   const titel = hoofdstukData?.titel ?? huidigeCase.titel
 
   return (
-    <div className="ch-met-menu">
-      <ZijMenu />
-      <section className="ch-inhoud">
-        <div className="ch-pagina">
-          <TerugKnop naar="/challenge/kies">Terug naar de keuze</TerugKnop>
-          <CaseKop metOpdracht />
-          <div className="ch-video">
-            <div className="ch-video-titel">
-              <p className="ch-casekop-code">CASE {code} / ACTIEF</p>
-              <p>{titel}</p>
-            </div>
-            <p className="ch-video-leeg">Video volgt</p>
-            <Link to="/challenge/vragen" className="ch-rapportknop">
-              OPEN POLICE REPORT
-              <img src={icoon('pijl')} alt="" />
-            </Link>
+    <section className="ch-inhoud">
+      <div className="ch-pagina">
+        <TerugKnop naar="/challenge/kies">Back to mode selection</TerugKnop>
+        <CaseKop metOpdracht />
+        <div className="ch-video">
+          <div className="ch-video-titel">
+            <p className="ch-casekop-code">CASE {huidigeCase.code} / ACTIVE</p>
+            <p>{huidigeCase.titel}</p>
           </div>
+          <p className="ch-video-leeg">Video coming soon</p>
+          <Link to="/challenge/vragen" className="ch-rapportknop">
+            OPEN POLICE REPORT
+            <img src={icoon('pijl')} alt="" />
+          </Link>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   )
 }
 
