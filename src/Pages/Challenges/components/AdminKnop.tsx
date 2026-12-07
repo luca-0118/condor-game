@@ -75,6 +75,12 @@ function AdminKnop() {
         { Tijdaanpassen(5 * -60, 'Verwijder 5 minuten') }
         { Tijdaanpassen(5 * 60, 'Voeg 5 minuten toe') }
         <p>This is the next dialog content.</p>
+        <button>
+        Chapter 1  
+        </button>
+        <button>
+        Chapter 2  
+        </button>
         <button type="button" onClick={() => nextDialogRef.current?.close()}>
           Close
         </button>
