@@ -334,6 +334,7 @@
 /* ---------- Vragen-scherm: rapport links, vragen rechts ---------- */
 
 .ch-vragen-raster { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+.ch-vragen-raster--zonder-rapport { grid-template-columns: minmax(0, 1fr); }
 .ch-rapport { position: sticky; top: 110px; margin: 0; }
 .ch-rapport img { display: block; width: 100%; height: auto; box-shadow: 0 20px 50px -25px rgba(0, 0, 0, 0.9); transition: outline-color 0.15s; outline: 1px solid transparent; }
 .ch-rapport a:hover img { outline-color: var(--rood); }
@@ -461,6 +462,7 @@
     grid-template-rows: 100%;
     gap: 32px;
   }
+  .ch-past-scherm .ch-vragen-raster--zonder-rapport { grid-template-columns: minmax(0, 1fr); }
   .ch-past-scherm .ch-rapport { position: static; min-height: 0; }
   .ch-past-scherm .ch-rapport img { width: 100%; height: auto; }
   .ch-past-scherm .ch-vragen-kolom { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }

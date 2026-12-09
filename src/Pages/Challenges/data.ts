@@ -35,6 +35,7 @@ export type Hoofdstuk = {
   nummer: number
   code: string
   titel: string
+  toonRapport?: boolean
   vragen: Vraag[]
 }
 
@@ -124,12 +125,27 @@ export const huidigeCase: Case = {
       nummer: 3, 
       code: 'CR-03',
       titel: 'The Hidden Trail',
+      toonRapport: false,
       vragen: [
         {
           id: 'PayPal-account',
           vraag: 'What is the PayPal account used for the webshop?',
           hint: 'Check the webshop and the police report.',
           antwoorden: ['Bertha Cole', 'Bertha Cole'],
+          punten: 10,
+        },
+        {
+          id: 'Relatie-Bertha-Jamie',
+          vraag: 'What is the relationship between Bertha Cole and Jamie Cole?',
+          hint: 'check her photos on her facebook profile',
+          antwoorden: ['grandma', 'grandmother', 'grand-mother', 'grand mother'],
+          punten: 10,
+        },
+        {
+          id: 'Instagram-account-Jamie',
+          vraag: 'What is the name of Jamie Cole\'s real Instagram account?',
+          hint: 'try using reverse image search on the fotos on Bertha Cole\'s facebook profile',
+          antwoorden: [''],
           punten: 10,
         },
       ]
