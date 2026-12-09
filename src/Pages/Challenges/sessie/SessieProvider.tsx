@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { alleVragen } from '../data'
+import { alleVragen, huidigeCase } from '../data'
 import { SessieContext } from './sessieContext'
 import type { Sessie } from './sessieContext'
 import { startLeaderboard } from '../../../leaderboard/leaderboardClient'
@@ -37,7 +37,7 @@ function SessieProvider({ children }: { children: ReactNode }) {
   const [startTijd, zetStartTijd] = useState<number | null>(bewaard.startTijd ?? null)
   const [timerDuur, zetTimerDuur] = useState(bewaard.timerDuur ?? 60*60)
   const [goed, zetGoed] = useState<Record<string, string>>(bewaard.goed ?? {})
-  const [hoofdstuk, zetHoofdstuk] = useState(bewaard.hoofdstuk ?? 1)
+  const [hoofdstuk, zetHoofdstukState] = useState(bewaard.hoofdstuk ?? 1)
   const [teamNaam, zetTeamNaamState] = useState(bewaard.teamNaam ?? '')
   const [hintVragen, zetHintVragen] = useState<string[]>(bewaard.hintVragen ?? [])
 
@@ -73,6 +73,26 @@ function SessieProvider({ children }: { children: ReactNode }) {
   const hintGebruikt = useCallback((vraagId: string) => {
     zetHintVragen((oud) => (oud.includes(vraagId) ? oud : [...oud, vraagId]))
   }, [])
+  
+  const zetHoofdstuk = useCallback((nummer: number) => {
+  const eerdereVragen = huidigeCase.hoofdstukken
+    .filter((h) => h.nummer < nummer)
+    .flatMap((h) => h.vragen)
+
+  zetGoed((oud) => {
+    const bijgewerkt = { ...oud }
+
+    eerdereVragen.forEach((vraag) => {
+      if (!(vraag.id in bijgewerkt)) {
+        bijgewerkt[vraag.id] = vraag.antwoorden[0] ?? ''
+      }
+    })
+
+    return bijgewerkt
+  })
+
+  zetHoofdstukState(nummer)
+}, [])
 
   const waarde = useMemo<Sessie>(() => {
     const aantalGoed = Object.keys(goed).length
