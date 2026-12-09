@@ -75,12 +75,9 @@ function AdminKnop() {
         { Tijdaanpassen(5 * -60, 'Verwijder 5 minuten') }
         { Tijdaanpassen(5 * 60, 'Voeg 5 minuten toe') }
         <p>This is the next dialog content.</p>
-        <button>
-        Chapter 1  
-        </button>
-        <button>
-        Chapter 2  
-        </button>
+        { ZetHoofdstukKnop({ hoofdstukNummer: 1, label: 'Go to Chapter 1' }) }
+        { ZetHoofdstukKnop({ hoofdstukNummer: 2, label: 'Go to Chapter 2' }) }
+
         <button type="button" onClick={() => nextDialogRef.current?.close()}>
           Close
         </button>
@@ -99,6 +96,15 @@ function Tijdaanpassen(tijd: number, label: string) {
   )
 }
 
+function ZetHoofdstukKnop({ hoofdstukNummer, label }: { hoofdstukNummer: number, label: string }) {
+  const { zetHoofdstuk } = useSessie()
+  return (
+    <button
+      type="button" onClick={() => zetHoofdstuk(hoofdstukNummer)}>
+          {label}
+        </button>
+  )
+}
 
 
 export default AdminKnop
