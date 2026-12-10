@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import CloseIcon from '@mui/icons-material/Close'
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined'
+import Vergrootglas from '../Vergrootglas/Vergrootglas'
 import { useInventaris } from './inventarisContext'
 import type { BewijsStuk } from './inventarisContext'
 import './inventaris.css'
@@ -14,12 +15,15 @@ function Inventaris({ sluit }: { sluit: () => void }) {
   const sluitKnop = useRef<HTMLButtonElement>(null)
   const gekozen = items.find((item) => item.id === gekozenId)
 
+  const openGroot = () => zetGeopend(true)
+
   useEffect(() => {
     sluitKnop.current?.focus()
   }, [])
 
   useEffect(() => {
     const bijToets = (e: KeyboardEvent) => {
+
       if (e.key !== 'Escape') return
       if (geopend) zetGeopend(false)
       else sluit()
@@ -65,7 +69,7 @@ function Inventaris({ sluit }: { sluit: () => void }) {
                     onClick={() => zetGekozenId(item.id)}
                     onDoubleClick={() => {
                       zetGekozenId(item.id)
-                      zetGeopend(true)
+                      openGroot()
                     }}
                   >
                     <Voorbeeld item={item} />
@@ -83,7 +87,7 @@ function Inventaris({ sluit }: { sluit: () => void }) {
                   <p className="inv-bron">FOUND: {gekozen.bron}</p>
                   <p>{gekozen.uitleg}</p>
                   <div className="inv-knoppen">
-                    <button type="button" className="inv-knop inv-knop-rood" onClick={() => zetGeopend(true)}>
+                    <button type="button" className="inv-knop inv-knop-rood" onClick={openGroot}>
                       OPEN
                     </button>
                     {gekozen.link && (
@@ -111,7 +115,8 @@ function Inventaris({ sluit }: { sluit: () => void }) {
               <CloseIcon aria-hidden="true" />
             </button>
             {gekozen.plaatje ? (
-              <img src={gekozen.plaatje} alt={gekozen.naam} />
+              // key: elk item opent weer uitgezoomd
+              <Vergrootglas key={gekozen.id} src={gekozen.plaatje} alt={gekozen.naam} className="inv-groot-beeld" />
             ) : (
               <div className="inv-groot-tekst">
                 <h3>{gekozen.naam}</h3>
