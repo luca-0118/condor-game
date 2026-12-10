@@ -394,6 +394,34 @@
 .ch-volgende { height: 40px; padding: 0 24px; border: 0; background: var(--rood); color: #000; font: 18px var(--kop); letter-spacing: 0.04em; }
 .ch-volgende:disabled { opacity: 0.35; }
 
+/* ---------- Teamnaam (keuzescherm) ---------- */
+
+.ch-teamnaam { display: flex; flex-direction: column; gap: 10px; width: min(360px, 100%); }
+.ch-teamnaam label { font-size: 13px; letter-spacing: 0.16em; color: var(--rood); }
+.ch-teamnaam input {
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--rood-donker);
+  background: var(--knop-grijs);
+  color: var(--tekst);
+  font: 18px var(--mono);
+  outline: none;
+}
+.ch-teamnaam input:focus { border-color: var(--rood); }
+.ch-teamnaam button { height: 52px; border: 0; background: var(--rood); color: #000; font: 18px var(--kop); letter-spacing: 0.04em; }
+.ch-teamnaam button:disabled { opacity: 0.35; }
+.ch-teamnaam-code { margin: 4px 0 0; font-size: 12px; letter-spacing: 0.12em; color: var(--bruin); text-align: center; }
+.ch-teamnaam-huidig { margin: 0; font-size: 14px; letter-spacing: 0.1em; color: var(--tekst-zacht); }
+.ch-teamnaam-huidig strong { color: var(--tekst); font-weight: 700; }
+.ch-teamnaam-huidig button {
+  margin-left: 12px;
+  border: 0;
+  background: none;
+  color: var(--bruin);
+  font: 13px var(--mono);
+  text-decoration: underline;
+}
+
 /* ---------- Kleinere schermen ---------- */
 
 @media (max-width: 1000px) {
