@@ -7,17 +7,7 @@ import CaseIntro from './pages/CaseIntro'
 import Vragen from './pages/Vragen'
 import './challenges.css'
 
-/*
-  Ingang van de challenges, te vinden op /challenge.
 
-  Schermen (naam in Figma tussen haakjes):
-    /challenge          Startscherm (MacBook Air - 1)
-    /challenge/kies     Keuze tussen vragen en sandbox (zelfde opbouw als Air - 1)
-    /challenge/case     Uitleg van de case met video (MacBook Air - 2)
-    /challenge/vragen   Politierapport en vragen (MacBook Air - 5)
-*/
-
-// layout spelschermen
 function SpelLayout() {
   return (
     <>
