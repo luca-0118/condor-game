@@ -3,7 +3,7 @@ import type { PointerEvent } from 'react'
 import './vergrootglas.css'
 
 // 1.75 = 175%
-const ZOOM = 1.75
+const ZOOM = 2.25
 
 /*
   Vergrootglas: klik op het plaatje om in te zoomen op de plek van de muis,
