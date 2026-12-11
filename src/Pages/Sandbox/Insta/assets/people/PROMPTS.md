@@ -601,3 +601,187 @@ A Ghanaian-Dutch woman in her 50s with curly black hair, selfie wearing big head
 ```
 A Dutch man in his 30s with brown hair, selfie outdoors on a Dutch city street, soft evening light. Photorealistic smartphone selfie for an Instagram profile picture, square 1:1, 1024x1024, head and shoulders, face clearly visible and looking at the camera, natural skin texture, casual and candid, shallow depth of field. No text, no watermark.
 ```
+
+# Non-selfie & blurry accounts (ids 288-317)
+
+Cars, animals, nature and blurry selfies of older people. The current files are placeholder copies of profile-empty.jpg.
+
+## jordy-bakker.jpg — Jordy Bakker (@gti_jordy)
+
+```
+A lowered white Volkswagen Golf GTI parked in an empty supermarket parking lot at night, wet asphalt reflecting street lights. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## ruben-degraaf.jpg — Ruben de Graaf (@bmw.ruben85)
+
+```
+A dark blue BMW E46 3-series coupe on a Dutch dike road, cloudy sky, shot from a low front three-quarter angle. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## henk-vermeulen.jpg — Henk Vermeulen (@henk.opel)
+
+```
+A shiny orange vintage Opel Manta at a classic car meet on a grassy field, other old cars blurred in the background. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## teun-hofstra.jpg — Teun Hofstra (@tractor_teun)
+
+```
+A big green John Deere-style farm tractor in a muddy Frisian field at sunset, no visible brand logos. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## wesley-koster.jpg — Wesley Koster (@wesley.amg)
+
+```
+The front grille and headlights of a black Mercedes AMG sedan in a dark underground parking garage, moody lighting. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## kim-verhoef.jpg — Kim Verhoef (@kim_fiat500)
+
+```
+A mint green Fiat 500 parked on a narrow Amsterdam canal street with bikes around it, sunny afternoon. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## rinus-ans.jpg — Rinus & Ans (@rinus.camper)
+
+```
+A white old Volkswagen T2 camper van parked at a campsite by a lake in France, folding chairs outside. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## marcel-dijkman.jpg — Marcel Dijkman (@motor_marcel)
+
+```
+A black Harley-style cruiser motorcycle parked on a country road with yellow rapeseed fields, no visible brand logos. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## mien-janssen.jpg — Mien Janssen (@kat.lover.mien)
+
+```
+A fat orange tabby cat sleeping on a crocheted blanket on a sofa, close-up, warm living room light. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## bertus-wolters.jpg — Bertus Wolters (@bertus_hond)
+
+```
+A happy golden retriever with its tongue out sitting in a forest path with autumn leaves. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## nina-postma.jpg — Nina Postma (@paardenmeisje.nina)
+
+```
+Close-up of a brown horse head with a white blaze looking over a stable door, soft daylight. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## gerard-tromp.jpg — Gerard Tromp (@duiven.gerard)
+
+```
+A grey racing pigeon held in a hand in front of a wooden pigeon loft. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## truus-vandam.jpg — Truus van Dam (@kippen_van_truus)
+
+```
+Three brown chickens pecking in a backyard garden next to a small wooden chicken coop. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## sjaak-kooistra.jpg — Sjaak Kooistra (@sjaak.vist)
+
+```
+A large carp fish held up horizontally over a green lake with reeds, face of the angler cropped out of frame. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## wil-hoogendoorn.jpg — Wil Hoogendoorn (@wandel_wil)
+
+```
+A misty Dutch heathland at sunrise with purple heather and a single birch tree. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## jan-brink.jpg — Jan Brink (@zonsondergang_jan)
+
+```
+A bright orange sunset over the Wadden Sea mudflats with a small boat on the horizon. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## anja-visser.jpg — Anja Visser (@tulpen.anja)
+
+```
+A field of red and yellow tulips in rows stretching to the horizon with a windmill far away. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## bart-lammers.jpg — Bart Lammers (@bergen.bart)
+
+```
+A snowy mountain peak in the Austrian Alps under a clear blue sky, taken from a hiking trail. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## frits-bosman.jpg — Frits Bosman (@vogelspotter_frits)
+
+```
+A blurry photo of a heron standing in a ditch, taken with a phone zoomed in too far, grainy. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## rietje-bouma.jpg — Rietje Bouma (@roosjes_rietje)
+
+```
+A close-up of a pink rose in a garden with raindrops on the petals. Photorealistic amateur smartphone photo used as an Instagram profile picture, square 1:1, 1024x1024, no people visible, natural colours, slightly casual composition. No text, no watermark, no readable license plates.
+```
+
+## gijs-dekker.jpg — Gijs Dekker (@opa.gijs)
+
+```
+A Dutch man in his late 70s with thin white hair and big glasses, accidental selfie taken from below the chin, ceiling lamp visible behind him. Low-quality blurry smartphone selfie for an Instagram profile picture, square 1:1, 1024x1024, motion blur and soft focus, awkward framing, bad front-camera quality, photorealistic, candid. No text, no watermark.
+```
+
+## betsie-meulenbelt.jpg — Betsie Meulenbelt (@oma_betsie)
+
+```
+A Dutch woman in her 80s with curly grey permed hair, very close-up selfie with half her face cut off, flowery wallpaper behind her. Low-quality blurry smartphone selfie for an Instagram profile picture, square 1:1, 1024x1024, motion blur and soft focus, awkward framing, bad front-camera quality, photorealistic, candid. No text, no watermark.
+```
+
+## wim-dejong.jpg — Wim de Jong (@wim.dejong1948)
+
+```
+A Dutch man in his 70s with a grey moustache and a flat cap, squinting at the phone screen outdoors, slightly tilted frame. Low-quality blurry smartphone selfie for an Instagram profile picture, square 1:1, 1024x1024, motion blur and soft focus, awkward framing, bad front-camera quality, photorealistic, candid. No text, no watermark.
+```
+
+## tonnie-kuipers.jpg — Tonnie Kuipers (@tonnie.kuipers)
+
+```
+A Dutch woman in her 70s with short white hair, selfie in a kitchen with a coffee pot, the photo is taken with her thumb partially over the lens. Low-quality blurry smartphone selfie for an Instagram profile picture, square 1:1, 1024x1024, motion blur and soft focus, awkward framing, bad front-camera quality, photorealistic, candid. No text, no watermark.
+```
+
+## ger-vandenberg.jpg — Ger van den Berg (@ger.vandenberg)
+
+```
+An elderly Dutch man in his 70s with a bald head and reading glasses on his forehead, selfie on a garden bench, very overexposed sunlight. Low-quality blurry smartphone selfie for an Instagram profile picture, square 1:1, 1024x1024, motion blur and soft focus, awkward framing, bad front-camera quality, photorealistic, candid. No text, no watermark.
+```
+
+## mientje-hoekstra.jpg — Mientje Hoekstra (@mientje1952)
+
+```
+A Dutch woman in her 70s with grey hair in a bob, selfie at a birthday party in a living room, other elderly people blurred in a circle of chairs behind her. Low-quality blurry smartphone selfie for an Instagram profile picture, square 1:1, 1024x1024, motion blur and soft focus, awkward framing, bad front-camera quality, photorealistic, candid. No text, no watermark.
+```
+
+## kees-corrie.jpg — Kees & Corrie (@kees_en_corrie)
+
+```
+An elderly Dutch couple in their 70s squeezed into one selfie on a ferry deck, wind in their hair, both only partially in frame. Low-quality blurry smartphone selfie for an Instagram profile picture, square 1:1, 1024x1024, motion blur and soft focus, awkward framing, bad front-camera quality, photorealistic, candid. No text, no watermark.
+```
+
+## hennie-wolters.jpg — Hennie Wolters (@hennie.wolters)
+
+```
+A Dutch woman in her 80s with white hair, looking at the phone with a confused expression, dim living room lit only by a TV. Low-quality blurry smartphone selfie for an Instagram profile picture, square 1:1, 1024x1024, motion blur and soft focus, awkward framing, bad front-camera quality, photorealistic, candid. No text, no watermark.
+```
+
+## piet-bakker.jpg — Piet Bakker (@piet.bakker.oud)
+
+```
+A Dutch man in his late 70s with grey hair, selfie in a football canteen holding a beer, fluorescent lighting. Low-quality blurry smartphone selfie for an Instagram profile picture, square 1:1, 1024x1024, motion blur and soft focus, awkward framing, bad front-camera quality, photorealistic, candid. No text, no watermark.
+```
+
+## ria-smeets.jpg — Ria Smeets (@ria.smeets)
+
+```
+A tanned Dutch woman in her 70s with blonde-grey hair and big sunglasses, selfie on a Spanish beach boulevard, sun behind her making her face dark. Low-quality blurry smartphone selfie for an Instagram profile picture, square 1:1, 1024x1024, motion blur and soft focus, awkward framing, bad front-camera quality, photorealistic, candid. No text, no watermark.
+```

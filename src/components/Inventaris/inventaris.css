@@ -234,16 +234,29 @@
   background: #000;
 }
 
-.inv-groot img {
+/* vergrootglas vult het hele zwarte vlak; de rest staat in Vergrootglas/vergrootglas.css */
+.inv-groot-beeld {
   width: 100%;
   height: 100%;
-  object-fit: contain;
 }
 
+/* sluitknop in dezelfde stijl als de knoppen OPEN en GO TO SOURCE */
 .inv-groot-sluit {
   position: absolute;
   top: 12px;
   right: 12px;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border-color: var(--inv-rood-donker);
+  background: #141414;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.inv-groot-sluit:hover {
+  border-color: var(--inv-rood);
+  background: var(--inv-rood);
+  color: #000;
 }
 
 .inv-groot-tekst {
