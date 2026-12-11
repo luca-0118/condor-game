@@ -76,7 +76,13 @@ function Instagram() {
   useEffect(() => {
     loadInstagramUsers().then(
       (loadedUsers) => {
-        setUsers(loadedUsers)
+        // Shuffle once per visit so the explore grid mixes selfies, cars, animals and nature.
+        const shuffled = [...loadedUsers]
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1))
+          ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+        }
+        setUsers(shuffled)
         setUsersLoading(false)
       },
       (error: unknown) => {
