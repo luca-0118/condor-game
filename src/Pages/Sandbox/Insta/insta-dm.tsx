@@ -30,6 +30,11 @@ function InstaDM() {
     (a, b) => Number(pinned.includes(b.id)) - Number(pinned.includes(a.id)),
   )
   const [selectedId, setSelectedId] = useState(conversations[0]?.id)
+  const [zoek, setZoek] = useState('')
+  const term = zoek.trim().toLowerCase()
+  const zichtbaar = term
+    ? conversations.filter((c) => c.name.toLowerCase().includes(term) || c.username.toLowerCase().includes(term))
+    : conversations
   const selectedConversation = conversations.find((conversation) => conversation.id === selectedId)
 
   return (
@@ -51,7 +56,13 @@ function InstaDM() {
 
           <div className="dm-search">
             <SearchIcon />
-            <input type="text" placeholder="Search" aria-label="Search messages" />
+            <input
+              type="search"
+              placeholder="Search"
+              aria-label="Search messages"
+              value={zoek}
+              onChange={(e) => setZoek(e.target.value)}
+            />
           </div>
 
           <div className="dm-note">
@@ -66,7 +77,8 @@ function InstaDM() {
           </div>
 
           <div className="dm-conversations">
-            {conversations.map((conversation) => {
+            {term && zichtbaar.length === 0 && <p className="dm-geen">No results.</p>}
+            {zichtbaar.map((conversation) => {
               const selected = conversation.id === selectedId
               const isPinned = pinned.includes(conversation.id)
               return (

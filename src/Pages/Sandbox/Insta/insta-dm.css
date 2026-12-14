@@ -194,6 +194,11 @@
         font-size: 14px;
     }
 
+    .dm-geen {
+        padding: 16px 20px;
+        color: #a8a8a8;
+    }
+
     /* Pin-knop rechts in een gesprek: zichtbaar bij hover/focus, altijd zichtbaar als vastgepind */
     .dm-row {
         position: relative;
