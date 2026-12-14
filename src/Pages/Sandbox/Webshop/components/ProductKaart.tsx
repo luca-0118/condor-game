@@ -6,12 +6,15 @@ import { useWinkel } from '../winkel/winkelContext'
 import Prijs from './Prijs'
 import Score from './Score'
 
-/*
-  Eén product in het raster: foto, merk, naam, score en prijs. Klik je erop, dan ga je naar de
-  productpagina. Zolang de prijzen dicht zitten staat er een knop onder die de popup opent.
-*/
+/* Eén product in het raster. De productlink opent de detailpagina; de knop voegt direct toe aan het mandje. */
 function ProductKaart({ item }: { item: Product }) {
-  const { ontgrendeld, zetPopup } = useWinkel()
+  const { mandje, zetAantal, zetCheckoutOpen } = useWinkel()
+
+  const toevoegen = () => {
+    zetAantal(item.id, (mandje[item.id] ?? 0) + 1)
+    zetCheckoutOpen(true)
+  }
+
   return (
     <article className="ws-kaart">
       <Link to={`/sandbox/monajewelry/product/${item.id}`}>
@@ -21,11 +24,9 @@ function ProductKaart({ item }: { item: Product }) {
         <Score />
         <Prijs item={item} />
       </Link>
-      {!ontgrendeld && (
-        <button type="button" className="ws-ontgrendel" onClick={() => zetPopup(true)}>
-          Unlock the wholesale price <span aria-hidden="true">→</span>
-        </button>
-      )}
+      <button type="button" className="ws-kaart-toevoegen" onClick={toevoegen}>
+        Add to cart <span aria-hidden="true">→</span>
+      </button>
     </article>
   )
 }

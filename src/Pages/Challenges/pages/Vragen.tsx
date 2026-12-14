@@ -7,21 +7,21 @@ import { useSessie } from '../sessie/sessieContext'
 
 /*
   Figma: MacBook Air - 5. Standaard staat het politierapport links en de vragen rechts.
-  Een hoofdstuk kan het rapport verbergen met toonRapport: false.
-  Welke vragen er staan komt uit data.ts, dus voor een nieuw hoofdstuk hoef je hier niets te veranderen.
+  Een pagina kan het rapport verbergen met toonRapport: false.
+  Welke vragen er staan komt uit data.ts, dus voor een nieuwe pagina hoef je hier niets te veranderen.
 */
 function Vragen() {
-  const { hoofdstuk, zetHoofdstuk, goed } = useSessie()
-  const hoofdstukIndex = huidigeCase.hoofdstukken.findIndex((h) => h.nummer === hoofdstuk)
-  const huidigHoofdstuk = huidigeCase.hoofdstukken[hoofdstukIndex]
-  const vragen = huidigHoofdstuk?.vragen ?? []
-  const startNummer = huidigeCase.hoofdstukken
-    .slice(0, hoofdstukIndex)
-    .reduce((totaal, h) => totaal + h.vragen.length, 0)
+  const { paginaNummer, zetPaginaNummer, goed } = useSessie()
+  const paginaIndex = huidigeCase.paginas.findIndex((pagina) => pagina.paginaNummer === paginaNummer)
+  const huidigePagina = huidigeCase.paginas[paginaIndex]
+  const vragen = huidigePagina?.vragen ?? []
+  const startNummer = huidigeCase.paginas
+    .slice(0, paginaIndex)
+    .reduce((totaal, pagina) => totaal + pagina.vragen.length, 0)
   const aantalGoed = vragen.filter((v) => v.id in goed).length
   const allesGoed = aantalGoed === vragen.length
-  const volgendHoofdstuk = huidigeCase.hoofdstukken[hoofdstukIndex + 1]
-  const rapport = huidigHoofdstuk?.toonRapport === false ? null : plaatje('politierapport.webp')
+  const volgendePagina = huidigeCase.paginas[paginaIndex + 1]
+  const rapport = huidigePagina?.toonRapport === false ? null : plaatje('politierapport.webp')
 
   return (
     // ch-past-scherm: op een laptop of groter past deze pagina precies in het scherm, zonder scrollen
@@ -42,20 +42,20 @@ function Vragen() {
           <div className="ch-vragen-kolom">
             <div className="ch-vragen">
               <p className="ch-vragen-teller">
-                CHAPTER {hoofdstuk} · {aantalGoed} OF {vragen.length} SOLVED
+                CHAPTER {huidigePagina?.hoofdstukNummer ?? 1} · {aantalGoed} OF {vragen.length} SOLVED
               </p>
               {vragen.map((v, i) => (
                 <VraagVeld key={v.id} vraag={v} nummer={startNummer + i + 1} />
               ))}
             </div>
             <div className="ch-onderbalk">
-              {allesGoed && volgendHoofdstuk && <p className="ch-goed">All questions solved. The next chapter is coming soon.</p>}
+              {allesGoed && volgendePagina && <p className="ch-goed">All questions on this page solved. Continue to the next page.</p>}
               <button
                 type="button"
                 className="ch-volgende"
-                disabled={!allesGoed || !volgendHoofdstuk}
+                disabled={!allesGoed || !volgendePagina}
                 onClick={() => {
-                  if (volgendHoofdstuk) zetHoofdstuk(volgendHoofdstuk.nummer)
+                  if (volgendePagina) zetPaginaNummer(volgendePagina.paginaNummer)
                 }}
               >
                 NEXT

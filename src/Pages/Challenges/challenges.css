@@ -198,17 +198,23 @@
 .ch-balk-boven {
   position: sticky;
   top: 0;
+  right: 0;
+  left: 0;
   z-index: 2;
-  display: flex;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  flex-wrap: wrap;
-  gap: 16px 40px;
+  gap: 16px 32px;
   min-height: 78px;
+  width: 100%;
   padding: 12px 32px 12px 16px;
   background: rgba(0, 0, 0, 0.92);
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--rood-donker);
 }
+.ch-balk-identiteit { display: flex; align-items: center; min-width: 0; }
+.ch-balk-stats { display: flex; align-items: center; gap: 40px; justify-self: center; }
 .ch-logo { display: flex; align-items: center; gap: 14px; }
 .ch-logo:not(.ch-logo-groot) img { width: 44px; height: 50px; object-fit: contain; }
 .ch-logo:not(.ch-logo-groot) p { margin: 0; font-family: var(--kop); font-size: 16px; line-height: 1.5; }
@@ -227,7 +233,7 @@
 .ch-stat-waarde { font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ch-voortgang { display: flex; align-items: center; gap: 16px; }
 .ch-admin-knop {
-  margin-left: auto;
+  justify-self: end;
   padding: 8px 12px;
   border: 1px solid var(--rood-donker);
   background: var(--knop-grijs);
@@ -428,6 +434,8 @@
 @media (max-width: 1000px) {
   .ch-case-label { margin-left: 0; padding-left: 0; border-left: 0; }
   .ch-hoofdstuk { margin-left: 0; }
+  .ch-balk-boven { column-gap: 16px; }
+  .ch-balk-stats { gap: 20px; }
   .ch-vragen-raster { grid-template-columns: 1fr; }
   .ch-rapport { position: static; max-width: 420px; }
 }
@@ -435,7 +443,10 @@
   .ch-tegels { grid-template-columns: 1fr; width: min(320px, 100%); }
   .ch-tegel { aspect-ratio: auto; min-height: 220px; }
   .ch-inhoud { padding: 20px 16px 32px; }
-  .ch-balk-boven { padding: 12px 16px; gap: 12px 24px; }
+  .ch-balk-boven { padding: 12px 16px; gap: 12px; }
+  .ch-balk-identiteit { grid-column: 1 / 2; }
+  .ch-balk-stats { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  .ch-admin-knop { grid-column: 2 / 3; grid-row: 1; }
   .ch-balk { width: 90px; }
   .ch-vragen { padding: 24px 16px; }
   .ch-vraag-rij { grid-template-columns: 1fr 96px; gap: 10px; }

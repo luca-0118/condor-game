@@ -6,10 +6,10 @@ import { useSessie } from '../sessie/sessieContext'
   Gebruik: <CaseKop /> of <CaseKop metOpdracht />
 */
 function CaseKop({ metOpdracht = false }: { metOpdracht?: boolean }) {
-  const { hoofdstuk } = useSessie()
-  const hoofdstukData = huidigeCase.hoofdstukken.find((h) => h.nummer === hoofdstuk)
-  const code = hoofdstukData?.code ?? huidigeCase.code
-  const titel = hoofdstukData?.titel ?? huidigeCase.titel
+  const { paginaNummer } = useSessie()
+  const huidigePagina = huidigeCase.paginas.find((pagina) => pagina.paginaNummer === paginaNummer)
+  const code = huidigePagina?.caseCode ?? huidigeCase.caseCode
+  const titel = huidigePagina?.titel ?? huidigeCase.titel
 
   return (
     <div className="ch-casekop">
