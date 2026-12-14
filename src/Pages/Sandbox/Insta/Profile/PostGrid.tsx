@@ -1,6 +1,7 @@
 import FavoriteIcon from '@mui/icons-material/Favorite'
 import GridOnIcon from '@mui/icons-material/GridOn'
 import ModeCommentIcon from '@mui/icons-material/ModeComment'
+import PushPinIcon from '@mui/icons-material/PushPin'
 import PersonPinOutlinedIcon from '@mui/icons-material/PersonPinOutlined'
 import SmartDisplayOutlinedIcon from '@mui/icons-material/SmartDisplayOutlined'
 import { Link } from 'react-router-dom'
@@ -21,6 +22,7 @@ function PostTile({ post, username }: { post: SocialPost; username: string }) {
       ) : (
         <div className="post-tile-placeholder" />
       )}
+      {post.pinned && <PushPinIcon className="post-tile-pin" aria-label="Pinned post" />}
       <div className="post-tile-overlay">
         <span>
           <FavoriteIcon aria-hidden="true" /> {post.likeCount.toLocaleString('en-US')}
