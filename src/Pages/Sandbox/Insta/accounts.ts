@@ -1,14 +1,27 @@
+import { conversations, type Conversation } from './dm-conversations'
+import { influencerConversations } from './dm-influencers'
+
+// Nieuwste eerst (datum van de laatste dag in het gesprek). Vastpinnen gebeurt in insta-dm.tsx.
+const laatsteDatum = (c: Conversation) => Date.parse(c.days[c.days.length - 1].date)
+const opDatum = (lijst: Conversation[]) => [...lijst].sort((a, b) => laatsteDatum(b) - laatsteDatum(a))
+
 // Accounts waarmee je op de nep-Instagram kunt inloggen.
 // Account toevoegen = één regel erbij. Gebruikersnaam is niet hoofdlettergevoelig, wachtwoord wel.
-export const ACCOUNTS = [
-  { gebruikersnaam: 'sofia.vale', wachtwoord: 'Sofia2026!' },
-  { gebruikersnaam: 'police', wachtwoord: 'Police2026!' },
+// gebruikersnaam moet ook in Instagram.sql (users) staan, anders werkt het eigen profiel niet.
+export const ACCOUNTS: { gebruikersnaam: string; naam: string; wachtwoord: string; berichten: Conversation[] }[] = [
+  { gebruikersnaam: 'sofia.vale', naam: 'Sofia Vale', wachtwoord: 'Sofia2026!', berichten: opDatum([...conversations, ...influencerConversations]) },
+  { gebruikersnaam: 'police', naam: 'Police', wachtwoord: 'Police2026!', berichten: [] },
 ]
 
 const SLEUTEL = 'insta-ingelogd'
 
+// Het account waarmee je nu bent ingelogd, of undefined.
+export function ingelogdAccount() {
+  return ACCOUNTS.find((a) => a.gebruikersnaam === sessionStorage.getItem(SLEUTEL))
+}
+
 export function isIngelogd() {
-  return sessionStorage.getItem(SLEUTEL) !== null
+  return ingelogdAccount() !== undefined
 }
 
 // Geeft true en onthoudt de login (tot het tabblad sluit) als naam + wachtwoord kloppen.

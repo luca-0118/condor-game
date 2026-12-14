@@ -24,6 +24,8 @@
         grid-template-columns: 80px minmax(470px, 1fr) 350px;
         width: 100%;
         min-height: 100vh;
+        /* kolom groeit mee met de zijbalk in plaats van in één keer te springen */
+        transition: grid-template-columns .3s cubic-bezier(.2, 0, 0, 1);
     }
 
     /* Wider nav column while the sidebar is hovered or focused. */
@@ -51,7 +53,7 @@
         position: sticky;
         top: 0;
         left: 0;
-        transition: width .2s ease;
+        transition: width .3s cubic-bezier(.2, 0, 0, 1);
     }
 
     /* Expanded state: extra padding and a solid background over the feed. */
@@ -94,7 +96,7 @@
         width: 0;
         overflow: hidden;
         opacity: 0;
-        transition: width .2s ease, opacity .15s ease;
+        transition: width .3s cubic-bezier(.2, 0, 0, 1), opacity .25s ease;
     }
 
     .sidebar nav a .nav-label {

@@ -113,7 +113,7 @@ function Instagram() {
             <div className="explore-search">
               <SearchBar
                 users={users}
-                placeholder="Zoeken"
+                placeholder="Search"
                 onSelect={(user) => {
                   void navigate(`/sandbox/instagram/profile/${user.username}`)
                 }}

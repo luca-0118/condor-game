@@ -322,7 +322,8 @@ INSERT INTO "users" (
 	(284, 'joop.smit', 'Joop Smit', 'Wijn 🍷', NULL, NULL, NULL, 'people/joop-smit.jpg', 0, 0, 0, NULL, NULL, NULL, 1000),
 	(285, 'hiro.tanaka', 'Hiro Tanaka', 'Bridge & koffie ☕', NULL, NULL, NULL, 'people/hiro-tanaka.jpg', 0, 0, 0, NULL, NULL, NULL, 400),
 	(286, 'ayesha.khan', 'Ayesha Khan', 'Wereldreiziger op leeftijd 🌍', NULL, NULL, NULL, 'people/ayesha-khan.jpg', 0, 0, 0, NULL, NULL, NULL, 363),
-	(287, 'dirk.peters', 'Dirk Peters', 'Zwemmen 🏊', NULL, NULL, NULL, 'people/dirk-peters.jpg', 0, 0, 0, NULL, NULL, NULL, 78)
+	(287, 'dirk.peters', 'Dirk Peters', 'Zwemmen 🏊', NULL, NULL, NULL, 'people/dirk-peters.jpg', 0, 0, 0, NULL, NULL, NULL, 78),
+	(288, 'police', 'Police', 'Official police account 🚓', NULL, NULL, NULL, NULL, 0, 1, 0, 'Government organization', NULL, NULL, 0)
 ON CONFLICT("username") DO UPDATE SET
 	"id" = excluded."id",
 	"full_name" = excluded."full_name",

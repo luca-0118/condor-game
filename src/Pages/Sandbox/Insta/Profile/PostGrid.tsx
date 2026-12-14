@@ -14,7 +14,7 @@ function PostTile({ post, username }: { post: SocialPost; username: string }) {
     <Link
       className="post-tile post-tile-link"
       to={`/sandbox/instagram/profile/${username}/post/${post.id}`}
-      aria-label={`Bericht openen: ${post.caption}`}
+      aria-label={`Open post: ${post.caption}`}
     >
       {cover ? (
         <img src={cover.url} alt={cover.alt ?? post.caption} />
@@ -23,10 +23,10 @@ function PostTile({ post, username }: { post: SocialPost; username: string }) {
       )}
       <div className="post-tile-overlay">
         <span>
-          <FavoriteIcon aria-hidden="true" /> {post.likeCount.toLocaleString('nl-NL')}
+          <FavoriteIcon aria-hidden="true" /> {post.likeCount.toLocaleString('en-US')}
         </span>
         <span>
-          <ModeCommentIcon aria-hidden="true" /> {post.commentCount.toLocaleString('nl-NL')}
+          <ModeCommentIcon aria-hidden="true" /> {post.commentCount.toLocaleString('en-US')}
         </span>
       </div>
     </Link>
@@ -38,13 +38,13 @@ function PostGrid({ posts, username }: { posts: SocialPost[]; username: string }
   return (
     <section className="profile-posts">
       <div className="profile-tabs">
-        <button type="button" className="active" aria-label="Berichten">
+        <button type="button" className="active" aria-label="Posts">
           <GridOnIcon aria-hidden="true" />
         </button>
         <button type="button" aria-label="Reels">
           <SmartDisplayOutlinedIcon aria-hidden="true" />
         </button>
-        <button type="button" aria-label="Getagd">
+        <button type="button" aria-label="Tagged">
           <PersonPinOutlinedIcon aria-hidden="true" />
         </button>
       </div>
