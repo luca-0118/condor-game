@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import type { SocialPost, SocialProfile } from '../../../data/socialPost'
+import { ingelogdAccount } from './accounts'
 import InstaSidebar from './InstaSidebar'
 import PostDetail from './PostDetail'
 import PostGrid from './Profile/PostGrid'
@@ -9,10 +10,10 @@ import ProfileHighlights from './Profile/ProfileHighlights'
 import { loadInstagramPosts, loadInstagramProfile } from '../Databases/instagramDatabase'
 import './instagram.css'
 
-// Profile page for any Instagram user; defaults to Sofia Vale.
+// Profile page for any Instagram user; defaults to the logged-in account.
 // Reuse it for another user by visiting /sandbox/instagram/profile/<username>.
 function InstagramProfile() {
-  const { username = 'sofia.vale', postId } = useParams()
+  const { username = ingelogdAccount()?.gebruikersnaam ?? 'sofia.vale', postId } = useParams()
   const [profile, setProfile] = useState<SocialProfile | null>(null)
   const [posts, setPosts] = useState<SocialPost[]>([])
   const [loading, setLoading] = useState(true)

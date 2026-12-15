@@ -1,0 +1,255 @@
+/* Scoped onder .insta-login zodat het niet lekt naar de rest van de app. */
+.insta-login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0b1014;
+  color: #f5f5f5;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  .il-main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 640px;
+  }
+
+  /* Linkerkant: logo, kop en collage */
+  .il-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 40px;
+  }
+
+  .il-logo {
+    position: absolute;
+    top: 64px;
+    left: 240px;
+    width: 60px;
+    height: 60px;
+    border: 6px solid transparent;
+    border-radius: 18px;
+    background:
+      linear-gradient(#0b1014, #0b1014) padding-box,
+      linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5) border-box;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 5px solid #d62976;
+      border-radius: 50%;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #962fbf;
+    }
+  }
+
+  h1 {
+    margin-top: 72px;
+    max-width: 560px;
+    text-align: center;
+    font-size: 52px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .il-oranje {
+    background: linear-gradient(90deg, #ff3c7a, #ff7a3c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .il-roze {
+    color: #ff1b8d;
+  }
+
+  .il-collage {
+    position: relative;
+    width: 780px;
+    height: 660px;
+    margin-top: 50px;
+  }
+
+  .il-kaart {
+    position: absolute;
+    object-fit: cover;
+    border-radius: 36px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  }
+
+  .il-midden {
+    left: 200px;
+    top: 0;
+    width: 365px;
+    height: 650px;
+    border-radius: 44px;
+  }
+
+  .il-links {
+    left: 46px;
+    top: 105px;
+    width: 220px;
+    height: 450px;
+    transform: rotate(-4deg);
+  }
+
+  .il-rechts {
+    left: 500px;
+    top: 100px;
+    width: 220px;
+    height: 460px;
+    transform: rotate(4deg);
+  }
+
+  .il-emoji {
+    position: absolute;
+    left: 120px;
+    top: 30px;
+    padding: 10px 22px;
+    border-radius: 30px;
+    background: #fff;
+    font-size: 32px;
+    transform: rotate(-10deg);
+  }
+
+  .il-hart {
+    position: absolute;
+    left: 0;
+    top: 310px;
+    font-size: 110px;
+    line-height: 1;
+    background: linear-gradient(135deg, #ff3c3c, #ff1b8d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transform: rotate(-12deg);
+  }
+
+  .il-ster {
+    position: absolute;
+    left: 680px;
+    top: 175px;
+    padding: 8px 20px;
+    border-radius: 26px;
+    background: #2ec55a;
+    color: #fff;
+    font-size: 28px;
+  }
+
+  .il-rond {
+    position: absolute;
+    left: 655px;
+    top: 360px;
+    width: 116px;
+    height: 116px;
+    padding: 5px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976);
+  }
+
+  /* Rechterkant: formulier */
+  .il-paneel {
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    background: #1e1e1e;
+    border-left: 1px solid #333;
+
+    form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+
+  h2 {
+    margin-bottom: 14px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  input {
+    height: 60px;
+    padding: 0 16px;
+    border: 1px solid #555;
+    border-radius: 14px;
+    background: transparent;
+    color: #f5f5f5;
+    font-size: 15px;
+
+    &:focus {
+      outline: none;
+      border-color: #a8a8a8;
+    }
+  }
+
+  button {
+    height: 44px;
+    border-radius: 22px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .il-aanmelden {
+    margin-top: 12px;
+    border: none;
+    background: #0064e0;
+    color: #fff;
+
+    &:disabled {
+      background: #1d3d6e;
+      color: #8a9ab5;
+      cursor: default;
+    }
+  }
+
+  .il-fout {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 14px;
+    color: #ff6b6b;
+  }
+
+  .il-vergeten {
+    margin: 16px 0 0;
+    text-align: center;
+    color: #f5f5f5;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .il-footer {
+    padding: 28px 0 36px;
+    border-top: 1px solid #333;
+    text-align: center;
+    font-size: 12px;
+    color: #a8a8a8;
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+  }
+}

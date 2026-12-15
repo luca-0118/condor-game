@@ -1,15 +1,15 @@
 import { createContext, useContext } from 'react'
 
 /*
-  Gedeelde staat van de shop: of de prijzen ontgrendeld zijn, of de popup open staat en
-  wat er in het winkelmandje zit. Elke pagina en elk component kan dit lezen met useWinkel().
+  Gedeelde staat van de shop: of de account-popup open staat en wat er in het winkelmandje zit.
+  Elke pagina en elk component kan dit lezen met useWinkel().
   Alles staat alleen in het geheugen, er wordt niets opgeslagen.
 */
 export type Winkel = {
-  ontgrendeld: boolean
-  ontgrendel: () => void
   popupOpen: boolean
   zetPopup: (open: boolean) => void
+  checkoutOpen: boolean
+  zetCheckoutOpen: (open: boolean) => void
   mandje: Record<string, number>
   zetAantal: (id: string, aantal: number) => void
   leegMandje: () => void

@@ -24,7 +24,7 @@ function CaseIntro() {
         <CaseKop metOpdracht />
         <div className="ch-video">
           <div className="ch-video-titel">
-            <p className="ch-casekop-code">CASE {huidigeCase.code} / ACTIVE</p>
+            <p className="ch-casekop-code">CASE {huidigeCase.caseCode} / ACTIVE</p>
             <p>{huidigeCase.titel}</p>
           </div>
           <p className="ch-video-leeg">Video coming soon</p>

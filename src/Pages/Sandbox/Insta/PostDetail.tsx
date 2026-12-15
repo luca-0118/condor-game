@@ -47,17 +47,17 @@ function PostDetail({ post, profile, username }: PostDetailProps) {
 
   return (
     <div className="post-detail-backdrop">
-      <section className="post-detail" role="dialog" aria-modal="true" aria-label="Bericht">
+      <section className="post-detail" role="dialog" aria-modal="true" aria-label="Post">
         <Link
           className="post-detail-close"
           to={`/sandbox/instagram/profile/${username}`}
-          aria-label="Bericht sluiten"
+          aria-label="Close post"
         >
           ×
         </Link>
 
         {!post ? (
-          <p role="alert">Dit bericht bestaat niet.</p>
+          <p role="alert">This post does not exist.</p>
         ) : (
           <>
             <div className="post-detail-media">
@@ -77,7 +77,7 @@ function PostDetail({ post, profile, username }: PostDetailProps) {
                   <Avatar user={profile} />
                   <p><strong>{profile.username}</strong> {post.caption}</p>
                 </div>
-                {loading && <p role="status">Comments laden…</p>}
+                {loading && <p role="status">Loading comments…</p>}
                 {error && <p role="alert">Comments konden niet worden geladen: {error}</p>}
                 {!loading && !error && comments.map((comment) => (
                   <div className="post-detail-comment" key={comment.id}>
@@ -93,9 +93,9 @@ function PostDetail({ post, profile, username }: PostDetailProps) {
               <footer className="post-detail-footer">
                 <div className="post-detail-likes">
                   <FavoriteBorderOutlinedIcon aria-hidden="true" />
-                  <strong>{post.likeCount.toLocaleString('nl-NL')} likes</strong>
+                  <strong>{post.likeCount.toLocaleString('en-US')} likes</strong>
                 </div>
-                <time dateTime={post.postedAt}>{new Date(post.postedAt).toLocaleDateString('nl-NL')}</time>
+                <time dateTime={post.postedAt}>{new Date(post.postedAt).toLocaleDateString('en-US')}</time>
                 {profile.website && (
                   <Link to={getSearchUrl(profile.website)}>Website: {profile.website}</Link>
                 )}

@@ -188,9 +188,7 @@
 .ws-score img { width: 13px; height: 13px; }
 .webshop .ws-prijs { margin: auto 0 0; font-size: 16px; font-weight: 600; }
 .ws-prijs s { margin-left: 4px; color: var(--grijs); font-size: 13px; font-weight: 400; }
-.webshop .ws-prijs-dicht { display: flex; align-items: center; gap: 6px; color: var(--grijs); font-size: 13px; font-weight: 500; }
-
-.ws-ontgrendel {
+.ws-kaart-toevoegen {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -207,7 +205,7 @@
   text-align: left;
   transition: border-color var(--zacht), background var(--zacht);
 }
-.ws-ontgrendel:hover { border-color: var(--inkt); background: var(--beige-licht); }
+.ws-kaart-toevoegen:hover { border-color: var(--inkt); background: var(--beige-licht); }
 
 /* Categorieën */
 .ws-categorieen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-top: 0; }
@@ -260,6 +258,10 @@
 .ws-afrekenen { display: grid; gap: 14px; max-width: 480px; margin-top: 20px; }
 .ws-afrekenen > label { display: grid; gap: 4px; font-size: 14px; font-weight: 500; }
 .ws-afrekenen input:not([type='radio']) { height: 46px; padding: 0 12px; border: 1px solid var(--inkt); background: #ffffff; color: var(--inkt); font: inherit; }
+.ws-afrekenen-acties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ws-afrekenen-acties .ws-knop { max-width: none; margin: 0; }
+.ws-demo-wallet { min-height: 48px; padding: 13px 20px; border: 1px solid var(--bruin); background: var(--beige-licht); color: var(--bruin-donker); font: 500 14px/1.4 var(--tekst); }
+.ws-demo-wallet:hover { background: var(--beige); }
 .ws-afrekenen fieldset { display: grid; gap: 8px; margin: 0; padding: 14px; border: 1px solid var(--lijn); }
 .ws-afrekenen legend { padding: 0 6px; font-size: 14px; font-weight: 500; }
 .ws-afrekenen fieldset label { display: flex; align-items: center; gap: 10px; min-height: 28px; }
@@ -297,6 +299,61 @@
 .ws-sluit { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--inkt); font-size: 26px; line-height: 1; }
 .ws-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; text-decoration: underline; }
 
+/* Generic order summary shown after adding an item to the cart */
+.ws-checkout-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100cqh;
+  padding: 16px;
+  overflow: auto;
+  background: rgba(28, 25, 23, 0.55);
+  animation: ws-vervaag 180ms ease both;
+}
+.ws-checkout-card {
+  position: relative;
+  width: min(100%, 430px);
+  padding: 32px;
+  border: 1px solid var(--lijn);
+  border-radius: 16px;
+  background: #ffffff;
+  color: var(--inkt);
+  box-shadow: 0 16px 48px rgba(28, 25, 23, 0.16);
+  animation: ws-in 220ms ease both;
+}
+.webshop .ws-checkout-merk { margin: 0 0 8px; color: var(--bruin); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-align: center; }
+.webshop .ws-checkout-card h2 { margin-bottom: 22px; text-align: center; }
+.webshop .ws-payment-demo-card h2 { font-family: var(--tekst); font-size: 24px; font-weight: 600; letter-spacing: 0; }
+.ws-checkout-total { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--lijn); border-bottom: 1px solid var(--lijn); }
+.ws-checkout-total > div { display: grid; }
+.ws-checkout-total > div span { color: var(--grijs); font-size: 13px; }
+.ws-checkout-items { display: grid; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.ws-checkout-items li { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; }
+.ws-checkout-items li > strong { flex: none; }
+.ws-checkout-quantity { color: var(--grijs); white-space: nowrap; }
+.webshop .ws-checkout-demo { margin: 18px 0 8px; color: var(--grijs); font-size: 12px; text-align: center; }
+.ws-checkout-primary, .ws-checkout-cancel { width: 100%; min-height: 44px; font: inherit; }
+.ws-checkout-primary { border: 1px solid var(--bruin); background: var(--bruin); color: #ffffff; font-weight: 600; }
+.ws-checkout-primary:hover { border-color: var(--bruin-donker); background: var(--bruin-donker); }
+.ws-checkout-cancel { margin-top: 8px; border: 0; background: transparent; color: var(--bruin-donker); }
+.ws-checkout-cancel:hover { text-decoration: underline; }
+.webshop .ws-payment-demo-label { margin: 0 0 12px; color: var(--rood); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-align: center; }
+.ws-payment-payee { display: grid; gap: 2px; margin-bottom: 16px; }
+.ws-payment-payee span, .ws-payment-method span { color: var(--grijs); font-size: 13px; }
+.ws-payment-method { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--lijn); }
+.webshop .ws-payment-demo-status { margin: 16px 0 8px; color: var(--grijs); font-size: 12px; text-align: center; }
+.ws-payment-demo-card { border-color: #dbeafe; box-shadow: 0 16px 48px rgba(30, 64, 175, 0.16); }
+.ws-payment-demo-card .ws-sluit,
+.webshop .ws-payment-demo-card .ws-checkout-merk,
+.webshop .ws-payment-demo-card .ws-payment-demo-label { color: #1d4ed8; }
+.ws-payment-demo-card .ws-checkout-primary { border-color: #1d4ed8; background: #1d4ed8; }
+.ws-payment-demo-card .ws-checkout-primary:hover { border-color: #1e40af; background: #1e40af; }
+.ws-payment-demo-card .ws-checkout-cancel { color: #1e40af; }
+.ws-payment-screen { display: grid; place-items: center; min-height: 100cqh; padding: 24px; background: #ffffff; }
+
 /* Voet */
 .ws-footer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 40px var(--rand) 24px; background: var(--inkt); color: #e7e5e4; font-size: 14px; }
 .ws-footer strong { color: #ffffff; font-weight: 600; }
@@ -322,6 +379,7 @@
   .ws-hero, .ws-banner { grid-template-rows: auto; height: auto; }
   .ws-hero img { height: 220px; }
   .ws-banner img { height: 160px; }
+  .ws-afrekenen-acties { grid-template-columns: minmax(0, 1fr); }
   .ws-raster, .ws-categorieen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ws-menu { gap: 16px; overflow-x: auto; }
   .ws-zoek { order: 4; flex-basis: 100%; }

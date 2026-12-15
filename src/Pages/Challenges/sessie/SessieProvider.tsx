@@ -20,7 +20,9 @@ type Bewaard = {
   startTijd: number | null
   timerDuur: number
   goed: Record<string, string>
-  hoofdstuk: number
+  paginaNummer: number
+  // Old sessions stored the current page number as 'hoofdstuk'.
+  hoofdstuk?: number
   teamNaam: string
   hintVragen: string[]
 }
@@ -37,14 +39,14 @@ function SessieProvider({ children }: { children: ReactNode }) {
   const [startTijd, zetStartTijd] = useState<number | null>(bewaard.startTijd ?? null)
   const [timerDuur, zetTimerDuur] = useState(bewaard.timerDuur ?? 60*60)
   const [goed, zetGoed] = useState<Record<string, string>>(bewaard.goed ?? {})
-  const [hoofdstuk, zetHoofdstukState] = useState(bewaard.hoofdstuk ?? 1)
+  const [paginaNummer, zetPaginaNummer] = useState(bewaard.paginaNummer ?? bewaard.hoofdstuk ?? 1)
   const [teamNaam, zetTeamNaamState] = useState(bewaard.teamNaam ?? '')
   const [hintVragen, zetHintVragen] = useState<string[]>(bewaard.hintVragen ?? [])
 
   useEffect(() => {
-    const data: Bewaard = { startTijd, timerDuur, goed, hoofdstuk, teamNaam, hintVragen }
+    const data: Bewaard = { startTijd, timerDuur, goed, paginaNummer, teamNaam, hintVragen }
     sessionStorage.setItem(OPSLAG, JSON.stringify(data))
-  }, [startTijd, timerDuur, goed, hoofdstuk, teamNaam, hintVragen])
+  }, [startTijd, timerDuur, goed, paginaNummer, teamNaam, hintVragen])
   const [leaderboardStatus, zetLeaderboardStatus] = useState<Sessie['leaderboardStatus']>(
     () => (syncUrl() ? 'ok' : 'uit'),
   )
@@ -123,13 +125,13 @@ function SessieProvider({ children }: { children: ReactNode }) {
       voegTimerTijdToe,
       score,
       voortgang: Math.round((aantalGoed / alleVragen.length) * 100),
-      hoofdstuk,
-      zetHoofdstuk,
+      paginaNummer,
+      zetPaginaNummer,
       goed,
       startSessie,
       vraagGoed,
     }
-  }, [teamNaam, zetTeamNaam, hintVragen, hintGebruikt, leaderboardStatus, startTijd, timerDuur, voegTimerTijdToe, hoofdstuk, zetHoofdstuk, goed, startSessie, vraagGoed])
+  }, [teamNaam, zetTeamNaam, hintVragen, hintGebruikt, leaderboardStatus, startTijd, timerDuur, voegTimerTijdToe, paginaNummer, goed, startSessie, vraagGoed])
 
   // leaderboard
   // via een ref leest de client altijd de nieuwste sessie, dan hoeft hij maar 1x te starten
@@ -158,7 +160,7 @@ function SessieProvider({ children }: { children: ReactNode }) {
   const aantalGoed = Object.keys(goed).length
   useEffect(() => {
     leaderboard.current?.push()
-  }, [teamNaam, startTijd, aantalGoed, hintVragen.length, hoofdstuk, timerDuur])
+  }, [teamNaam, startTijd, aantalGoed, hintVragen.length, paginaNummer, timerDuur])
 
   return <SessieContext.Provider value={waarde}>{children}</SessieContext.Provider>
 }
@@ -170,12 +172,12 @@ function standVoorLeaderboard(s: Sessie): TeamStand {
   const solved = Object.keys(s.goed).length
   const verstreken = s.startTijd === null ? 0 : Math.floor((Date.now() - s.startTijd) / 1000)
   const remaining = Math.max(0, s.timerDuur - verstreken)
-  const hoofdstukData = huidigeCase.hoofdstukken.find((h) => h.nummer === s.hoofdstuk)
+  const huidigePagina = huidigeCase.paginas.find((pagina) => pagina.paginaNummer === s.paginaNummer)
   const label = s.klaar
     ? 'Case closed'
     : s.startTijd === null
       ? 'Not started'
-      : `CH ${s.hoofdstuk} · ${hoofdstukData?.titel ?? huidigeCase.titel}`
+      : `CH ${huidigePagina?.hoofdstukNummer ?? 1} · ${huidigePagina?.titel ?? huidigeCase.titel}`
   return {
     team: s.teamNaam,
     code: s.toegangsCode,

@@ -14,9 +14,9 @@ function ProfileHighlights({ highlights, showNew = false }: ProfileHighlightsPro
       {showNew && (
         <div className="highlight">
           <div className="highlight-ring new">
-            <AddIcon aria-label="Nieuw" />
+            <AddIcon aria-label="New" />
           </div>
-          <p>Nieuw</p>
+          <p>New</p>
         </div>
       )}
 
