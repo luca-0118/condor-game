@@ -76,14 +76,19 @@ function SessieProvider({ children }: { children: ReactNode }) {
     zetHintVragen((oud) => (oud.includes(vraagId) ? oud : [...oud, vraagId]))
   }, [])
   
+  // Admin: spring naar de eerste pagina van een hoofdstuk. Eerdere vragen worden goed gezet,
+  // en als je teruggaat worden de vragen vanaf dat hoofdstuk weer leeggemaakt.
   const zetHoofdstuk = useCallback((nummer: number) => {
-    const eerdereVragen = huidigeCase.hoofdstukken
-      .filter((h) => h.nummer < nummer)
-      .flatMap((h) => h.vragen)
-    const vragenVanafHoofdstuk = nummer < hoofdstuk
-      ? huidigeCase.hoofdstukken
-        .filter((h) => h.nummer >= nummer)
-        .flatMap((h) => h.vragen)
+    const doelPagina = huidigeCase.paginas.find((p) => p.hoofdstukNummer === nummer)
+    if (!doelPagina) return
+
+    const eerdereVragen = huidigeCase.paginas
+      .filter((p) => p.hoofdstukNummer < nummer)
+      .flatMap((p) => p.vragen)
+    const vragenVanafHoofdstuk = doelPagina.paginaNummer < paginaNummer
+      ? huidigeCase.paginas
+        .filter((p) => p.hoofdstukNummer >= nummer)
+        .flatMap((p) => p.vragen)
       : []
 
     zetGoed((oud) => {
@@ -102,8 +107,8 @@ function SessieProvider({ children }: { children: ReactNode }) {
       return bijgewerkt
     })
 
-    zetHoofdstukState(nummer)
-  }, [hoofdstuk])
+    zetPaginaNummer(doelPagina.paginaNummer)
+  }, [paginaNummer])
 
   const waarde = useMemo<Sessie>(() => {
     const aantalGoed = Object.keys(goed).length
@@ -127,11 +132,12 @@ function SessieProvider({ children }: { children: ReactNode }) {
       voortgang: Math.round((aantalGoed / alleVragen.length) * 100),
       paginaNummer,
       zetPaginaNummer,
+      zetHoofdstuk,
       goed,
       startSessie,
       vraagGoed,
     }
-  }, [teamNaam, zetTeamNaam, hintVragen, hintGebruikt, leaderboardStatus, startTijd, timerDuur, voegTimerTijdToe, paginaNummer, goed, startSessie, vraagGoed])
+  }, [teamNaam, zetTeamNaam, hintVragen, hintGebruikt, leaderboardStatus, startTijd, timerDuur, voegTimerTijdToe, paginaNummer, zetHoofdstuk, goed, startSessie, vraagGoed])
 
   // leaderboard
   // via een ref leest de client altijd de nieuwste sessie, dan hoeft hij maar 1x te starten

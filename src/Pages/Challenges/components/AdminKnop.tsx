@@ -1,6 +1,5 @@
 import { useRef, useState, type SubmitEvent } from 'react'
 import { useSessie } from '../sessie/sessieContext'
-import { alleVragen, huidigeCase } from '../data'
 
 
 function AdminKnop() {

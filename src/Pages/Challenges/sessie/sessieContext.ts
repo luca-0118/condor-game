@@ -36,6 +36,8 @@ export type Sessie = {
   voortgang: number
   paginaNummer: number
   zetPaginaNummer: (paginaNummer: number) => void
+  // Admin: spring naar de eerste pagina van dit hoofdstuk
+  zetHoofdstuk: (hoofdstukNummer: number) => void
   // Per vraag-id het goede antwoord dat het team invulde. Staat een vraag er niet in, dan is hij nog open.
   // We bewaren de tekst zelf, zodat het antwoord blijft staan als je terugkomt (en teamgenoten het later ook zien).
   goed: Record<string, string>
