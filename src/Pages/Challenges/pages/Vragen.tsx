@@ -48,6 +48,7 @@ function Vragen() {
                 <VraagVeld key={v.id} vraag={v} nummer={startNummer + i + 1} />
               ))}
             </div>
+            
             <div className="ch-onderbalk">
               {allesGoed && volgendePagina && <p className="ch-goed">All questions on this page solved. Continue to the next page.</p>}
               <button
