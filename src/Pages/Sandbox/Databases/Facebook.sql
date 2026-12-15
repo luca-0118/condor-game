@@ -323,7 +323,17 @@ INSERT INTO "users" (
 	(285, 'hiro.tanaka', 'Hiro Tanaka', 'Bridge & koffie ☕', 'people/hiro-tanaka.jpg', NULL, NULL, 'Apeldoorn', 0, 400),
 	(286, 'ayesha.khan', 'Ayesha Khan', 'Wereldreiziger op leeftijd 🌍', 'people/ayesha-khan.jpg', NULL, NULL, 'Amsterdam', 0, 363),
 	(287, 'dirk.peters', 'Dirk Peters', 'Zwemmen 🏊', 'people/dirk-peters.jpg', NULL, NULL, 'Eindhoven', 0, 78),
-	(288, 'bertha.cole', 'Bertha Cole', 'reading books 📚', 'people/Bertha-cole.png', NULL, NULL, NULL, 0, 16)
+	(288, 'bertha.cole', 'Bertha Cole', 'reading books 📚', 'people/Bertha-cole.png', NULL, NULL, NULL, 0, 16),
+	(289, 'opa.gijs', 'Gijs Dekker', 'Opa van 5 ❤️', 'people/gijs-dekker.jpg', NULL, NULL, 'Zwolle', 0, 132),
+	(290, 'oma_betsie', 'Betsie Meulenbelt', 'Trotse oma 👵', 'people/betsie-meulenbelt.jpg', NULL, NULL, 'Apeldoorn', 0, 183),
+	(291, 'wim.dejong1948', 'Wim de Jong', NULL, 'people/wim-dejong.jpg', NULL, NULL, 'Leeuwarden', 0, 57),
+	(292, 'tonnie.kuipers', 'Tonnie Kuipers', 'Kaarten en koffie ☕', 'people/tonnie-kuipers.jpg', NULL, NULL, 'Assen', 0, 114),
+	(293, 'ger.vandenberg', 'Ger van den Berg', 'Gepensioneerd en genieten 🌞', 'people/ger-vandenberg.jpg', NULL, NULL, 'Deventer', 0, 156),
+	(294, 'mientje1952', 'Mientje Hoekstra', 'Lid van de breiclub 🧶', 'people/mientje-hoekstra.jpg', NULL, NULL, 'Gouda', 0, 81),
+	(295, 'kees_en_corrie', 'Kees & Corrie', '40 jaar getrouwd 💑', 'people/kees-corrie.jpg', NULL, NULL, 'Den Helder', 0, 249),
+	(296, 'hennie.wolters', 'Hennie Wolters', NULL, 'people/hennie-wolters.jpg', NULL, NULL, 'Venlo', 0, 36),
+	(297, 'piet.bakker.oud', 'Piet Bakker', 'Oud-voetballer ⚽ | VV Rijnsburg', 'people/piet-bakker.jpg', NULL, NULL, 'Hoorn', 0, 198),
+	(298, 'ria.smeets', 'Ria Smeets', 'Op vakantie in Spanje ☀️', 'people/ria-smeets.jpg', NULL, NULL, 'Emmen', 0, 147)
 ON CONFLICT("username") DO UPDATE SET
 	"id" = excluded."id",
 	"full_name" = excluded."full_name",

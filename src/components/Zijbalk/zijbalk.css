@@ -46,8 +46,15 @@
   transition: width 0.2s ease, flex-basis 0.2s ease, padding 0.2s ease;
 }
 
+/* in de sandbox staat het logo met de naam erin, daarvoor is hij breder */
+.zb-sandbox .zb {
+  flex-basis: 300px;
+  width: 300px;
+}
+
 /* ingeschoven */
-.zb.zb-dicht {
+.zb.zb-dicht,
+.zb-sandbox .zb.zb-dicht {
   flex-basis: 56px;
   width: 56px;
   padding: 16px 8px 24px;
@@ -265,6 +272,11 @@
 /* mobiel */
 
 @media (max-width: 760px) {
+  .zb-sandbox .zb {
+    flex-basis: auto;
+    width: auto;
+  }
+
   .zb-layout {
     flex-direction: column;
   }
