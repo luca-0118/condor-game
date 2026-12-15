@@ -2,6 +2,8 @@ CREATE TABLE IF NOT EXISTS "sites" (
 	"id" INTEGER,
 	"domain" TEXT NOT NULL UNIQUE,
 	"name" TEXT NOT NULL,
+	-- Page title shown in Google results; empty means the site name is used.
+	"title" TEXT,
 	"url" TEXT,
 	"displayurl" TEXT,
 	"description" TEXT,
@@ -15,6 +17,8 @@ CREATE TABLE IF NOT EXISTS "fillerSites" (
 	"id" INTEGER,
 	"domain" TEXT NOT NULL UNIQUE,
 	"name" TEXT NOT NULL,
+	-- Page title shown in Google results; empty means the site name is used.
+	"title" TEXT,
 	"url" TEXT,
 	"displayurl" TEXT,
 	"description" TEXT,
@@ -28,6 +32,8 @@ CREATE TABLE IF NOT EXISTS "wikiFillerSites" (
 	"id" INTEGER,
 	"domain" TEXT NOT NULL UNIQUE,
 	"name" TEXT NOT NULL,
+	-- Page title shown in Google results; empty means the site name is used.
+	"title" TEXT,
 	"url" TEXT,
 	"displayurl" TEXT,
 	"description" TEXT,

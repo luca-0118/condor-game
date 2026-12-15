@@ -1,11 +1,14 @@
 /*
-  stuurt de stand naar sync.php van het escape room platform
-  dit is basically hoe zij hun leaderboard-client.js voor de demoroom hebben gemaakt
-  stop() heb ik toegevoegd, anders stuurt react in dev mode alles 2x
+  LET OP: basically gekopieerd van het platform van Condor
+  (wolfmind spul/games/demo-room/leaderboard-client.js), alleen in typescript gezet.
+  alleen stop() is van ons, anders draaien er 2 timers in react
+
+  al dat achtergrond gedoe is omdat browsers timers op de achtergrond vertragen,
+  anders staat een team ineens offline op het leaderboard
 */
 
-// de velden voor sync.php, team is verplicht anders werkt het niet
-export type TeamStand = {
+// zonder team geeft sync.php een 400
+export type TeamState = {
   team: string
   code: string
   step: number
@@ -18,36 +21,36 @@ export type TeamStand = {
   done: boolean
 }
 
-export type LeaderboardOpties = {
+export type LeaderboardOptions = {
   url: string
   game: string
   every?: number
-  state: () => TeamStand
+  state: () => TeamState
   onStatus?: (ok: boolean, fails: number) => void
 }
 
 export type Leaderboard = {
   push: () => void
+  beacon: () => void
   stop: () => void
 }
 
-export function startLeaderboard(opties: LeaderboardOpties): Leaderboard {
-  const gap = (opties.every ?? 10) * 1000
-  let laatste = 0
-  let fouten = 0
-  let gestopt = false
+export function startLeaderboard(cfg: LeaderboardOptions): Leaderboard {
+  let last = 0
+  let fails = 0
   let lock: WakeLockSentinel | null = null
-  const herkansingen = new Set<number>()
+  let stopped = false
+  const retries = new Set<number>() // zodat stop() ze kan cancelen
 
   const body = () => {
-    const s = opties.state()
+    const s = cfg.state()
     return JSON.stringify({
-      game: opties.game,
-      team: s.team,
-      code: s.code,
+      game: cfg.game,
+      team: s.team || '',
+      code: s.code || '',
       step: s.step | 0,
       total: s.total | 0,
-      label: s.label,
+      label: s.label || '',
       solved: s.solved | 0,
       hints: s.hints | 0,
       remaining: s.remaining | 0,
@@ -56,56 +59,65 @@ export function startLeaderboard(opties: LeaderboardOpties): Leaderboard {
     })
   }
 
-  const markeer = (ok: boolean) => {
-    fouten = ok ? 0 : fouten + 1
-    opties.onStatus?.(ok, fouten)
+  const mark = (ok: boolean) => {
+    fails = ok ? 0 : fails + 1
+    cfg.onStatus?.(ok, fails)
   }
 
-  const herkans = () => {
+  // 1 herkansing na 4 sec
+  const retry = () => {
     const id = window.setTimeout(() => {
-      herkansingen.delete(id)
+      retries.delete(id)
       push()
     }, 4000)
-    herkansingen.add(id)
+    retries.add(id)
   }
 
   function push() {
-    if (gestopt || !opties.state().team) return // geen team = niks sturen
-    laatste = Date.now()
-    fetch(opties.url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: body(),
-      keepalive: true,
-      cache: 'no-store',
-    })
-      .then((r) => {
-        markeer(r.ok)
-        if (!r.ok) herkans()
-      })
-      .catch(() => {
-        markeer(false)
-        herkans()
-      })
-  }
-
-  // tab gaat dicht, sendBeacon komt dan nog wel aan (fetch niet altijd)
-  const beacon = () => {
-    if (gestopt || !opties.state().team) return
+    if (stopped) return
+    if (!cfg.state().team) return // nog niks te sturen
+    last = Date.now()
     try {
-      if (navigator.sendBeacon) navigator.sendBeacon(opties.url, new Blob([body()], { type: 'text/plain' }))
-      else push()
+      fetch(cfg.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' }, // text/plain = geen CORS gedoe
+        body: body(),
+        keepalive: true,
+        cache: 'no-store',
+      })
+        .then((r) => {
+          mark(r.ok)
+          if (!r.ok) retry()
+        })
+        .catch(() => {
+          mark(false)
+          retry()
+        })
     } catch {
-      // idk
+      mark(false)
     }
   }
 
-  // timers lopen achter in achtergrond tabs
-  const tik = () => {
-    if (Date.now() - laatste >= gap * 0.9) push()
+  // tab gaat dicht, fetch wordt dan vaak gecanceld maar sendBeacon niet
+  function beacon() {
+    if (stopped) return
+    if (!cfg.state().team) return
+    try {
+      if (navigator.sendBeacon) navigator.sendBeacon(cfg.url, new Blob([body()], { type: 'text/plain' }))
+      else push()
+    } catch {
+      // kan niks meer aan gedaan worden
+    }
   }
 
-  const wakker = () => {
+  // check de echte klok, de timer loopt achter op de achtergrond
+  const tick = () => {
+    const gap = (cfg.every || 10) * 1000
+    if (Date.now() - last >= gap * 0.9) push()
+  }
+
+  // scherm niet laten slapen tijdens het spel
+  const keepAwake = () => {
     if (!('wakeLock' in navigator) || lock) return
     navigator.wakeLock
       .request('screen')
@@ -116,31 +128,33 @@ export function startLeaderboard(opties: LeaderboardOpties): Leaderboard {
       .catch(() => {})
   }
 
-  const terug = () => {
+  const back = () => {
     if (document.visibilityState === 'visible') {
       push()
-      wakker()
+      keepAwake()
     }
   }
 
-  const timer = window.setInterval(tik, gap)
-  document.addEventListener('visibilitychange', terug)
-  window.addEventListener('focus', terug)
+  const timer = window.setInterval(tick, (cfg.every || 10) * 1000)
+  document.addEventListener('visibilitychange', back)
+  window.addEventListener('focus', back)
   window.addEventListener('online', push)
-  window.addEventListener('pageshow', terug)
+  window.addEventListener('pageshow', back) // terug/vooruit knop
   window.addEventListener('pagehide', beacon)
-  wakker()
+  keepAwake()
 
   return {
     push,
+    beacon,
+    // van ons, hun versie heeft dit niet nodig
     stop() {
-      gestopt = true
+      stopped = true
       window.clearInterval(timer)
-      herkansingen.forEach((id) => window.clearTimeout(id))
-      document.removeEventListener('visibilitychange', terug)
-      window.removeEventListener('focus', terug)
+      retries.forEach((id) => window.clearTimeout(id))
+      document.removeEventListener('visibilitychange', back)
+      window.removeEventListener('focus', back)
       window.removeEventListener('online', push)
-      window.removeEventListener('pageshow', terug)
+      window.removeEventListener('pageshow', back)
       window.removeEventListener('pagehide', beacon)
       lock?.release().catch(() => {})
       lock = null

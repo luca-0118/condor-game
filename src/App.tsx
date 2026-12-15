@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom'
-import { opPlatform } from './leaderboard/platform'
+import { onPlatform } from './leaderboard/platform'
 import DummyOmgeving from './Pages/Sandbox/dummyOmgeving'
 import GameOverlay from './Pages/Sandbox/GameOverlay'
 import Challenges from './Pages/Challenges/Challenges'
@@ -27,7 +27,7 @@ function GameLayout() {
 }
 
 // op het platform HashRouter (#/challenge/case), serve.php kent /challenge/case niet en geeft dan 404 bij refresh
-const Router = opPlatform() ? HashRouter : BrowserRouter
+const Router = onPlatform() ? HashRouter : BrowserRouter
 
 function App() {
   return (

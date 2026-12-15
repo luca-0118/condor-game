@@ -328,3 +328,51 @@ export async function loadInstagramPostComments(postId: number): Promise<SocialC
     database.close()
   }
 }
+
+export type InstagramSearchImage = {
+  /** Path inside Insta/assets, as stored in the database. */
+  filename: string
+  username: string
+  name: string
+  /** Set for post photos, missing for profile pictures. */
+  postId?: number
+  alt?: string
+}
+
+// Every profile picture and post photo, for the reverse image search.
+export async function loadInstagramSearchImages(): Promise<InstagramSearchImage[]> {
+  const database = await openDatabase()
+
+  try {
+    const [result] = database.exec(`
+      SELECT u.profile_pic_filename, u.username, u.full_name, NULL, NULL
+      FROM users u
+      WHERE u.profile_pic_filename IS NOT NULL
+      UNION ALL
+      SELECT m.filename, u.username, u.full_name, p.id, m.alt_text
+      FROM post_media m
+      JOIN posts p ON p.id = m.post_id
+      JOIN users u ON u.id = p.user_id
+      WHERE m.media_type = 'image'
+    `)
+
+    return (result?.values ?? []).map(([filename, username, name, postId, alt]) => {
+      if (
+        typeof filename !== 'string' ||
+        typeof username !== 'string' ||
+        (name !== null && typeof name !== 'string') ||
+        (postId !== null && typeof postId !== 'number') ||
+        (alt !== null && typeof alt !== 'string')
+      ) {
+        throw new Error('Instagram database contains an invalid image record.')
+      }
+
+      const image: InstagramSearchImage = { filename, username, name: name ?? username }
+      if (postId !== null) image.postId = postId
+      if (alt !== null) image.alt = alt
+      return image
+    })
+  } finally {
+    database.close()
+  }
+}

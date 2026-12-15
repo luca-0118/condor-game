@@ -100,16 +100,24 @@ function SearchNavigation() {
   )
 }
 
+// Like Google: 'https://site.com/blog/post' becomes 'https://site.com › blog › post'.
+function formatDisplayUrl(displayurl: string) {
+  const match = /^(https?:\/\/[^/?#]+)(.*)$/.exec(displayurl)
+  if (!match) return displayurl
+  const parts = match[2].split(/[/?#]/).filter(Boolean)
+  return [match[1], ...parts].join(' › ')
+}
+
 function SearchResult({ result }: { result: GoogleSearchResult }) {
   return (
     <article className="google-result">
       <div className="result-source">
         <span className="result-favicon" aria-hidden="true">
-          {result.domain.charAt(0)}
+          {result.siteName.charAt(0)}
         </span>
         <div className="result-source-text">
-          <div className="result-domain">{result.domain}</div>
-          <div className="result-url">{result.displayurl}</div>
+          <div className="result-domain">{result.siteName}</div>
+          <div className="result-url">{formatDisplayUrl(result.displayurl)}</div>
         </div>
         <button className="result-options" type="button" aria-label="Result options">
           ⋮

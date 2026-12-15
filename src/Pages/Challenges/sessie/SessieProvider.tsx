@@ -4,8 +4,8 @@ import { alleVragen, huidigeCase } from '../data'
 import { SessieContext } from './sessieContext'
 import type { Sessie } from './sessieContext'
 import { startLeaderboard } from '../../../leaderboard/leaderboardClient'
-import type { Leaderboard, TeamStand } from '../../../leaderboard/leaderboardClient'
-import { CHECK_IN_ELKE, GAME_ID, syncUrl, toegangsCode } from '../../../leaderboard/platform'
+import type { Leaderboard, TeamState } from '../../../leaderboard/leaderboardClient'
+import { CHECK_IN_EVERY, GAME_ID, accessCode, syncUrl } from '../../../leaderboard/platform'
 
 /*
   Houdt de sessie van het team bij en geeft die door aan alles wat erbinnen staat.
@@ -86,7 +86,7 @@ function SessieProvider({ children }: { children: ReactNode }) {
       hints: hintVragen.length,
       hintGebruikt,
       klaar: aantalGoed === alleVragen.length,
-      toegangsCode: toegangsCode(),
+      toegangsCode: accessCode(),
       leaderboardStatus,
       startTijd,
       timerDuur,
@@ -114,7 +114,7 @@ function SessieProvider({ children }: { children: ReactNode }) {
     const client = startLeaderboard({
       url,
       game: GAME_ID,
-      every: CHECK_IN_ELKE,
+      every: CHECK_IN_EVERY,
       state: () => standVoorLeaderboard(laatsteSessie.current),
       onStatus: (ok) => zetLeaderboardStatus(ok ? 'ok' : 'fout'),
     })
@@ -136,7 +136,7 @@ function SessieProvider({ children }: { children: ReactNode }) {
 
 // zet onze sessie om naar wat sync.php wil
 // total moet erbij, het bord rekent met solved / total
-function standVoorLeaderboard(s: Sessie): TeamStand {
+function standVoorLeaderboard(s: Sessie): TeamState {
   const total = alleVragen.length
   const solved = Object.keys(s.goed).length
   const verstreken = s.startTijd === null ? 0 : Math.floor((Date.now() - s.startTijd) / 1000)

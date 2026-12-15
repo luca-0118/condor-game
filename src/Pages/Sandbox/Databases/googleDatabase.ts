@@ -6,6 +6,8 @@ import googleWikiArticlesSql from './GoogleWikiArticles.sql?raw'
 
 export type GoogleSearchResult = {
   title: string
+  /** Name of the website, shown above the result like Google does. */
+  siteName: string
   url: string
   domain: string
   displayurl: string
@@ -56,11 +58,11 @@ function withGoogleDatabase<T>(callback: (database: initSqlJs.Database) => T): P
       //stupid way of combining the tables because idk how to do it different now. 
       database.run(`
         CREATE TEMP VIEW googleSearchSites AS
-        SELECT id, domain, name, url, displayurl, description, category, headline, content FROM sites
+        SELECT id, domain, name, title, url, displayurl, description, category, headline, content FROM sites
         UNION ALL
-        SELECT id, domain, name, url, displayurl, description, category, headline, content FROM fillerSites
+        SELECT id, domain, name, title, url, displayurl, description, category, headline, content FROM fillerSites
         UNION ALL
-        SELECT id, domain, name, url, displayurl, description, category, headline, content FROM wikiFillerSites
+        SELECT id, domain, name, title, url, displayurl, description, category, headline, content FROM wikiFillerSites
       `)
       return callback(database)
     } finally {
@@ -79,7 +81,7 @@ export function searchGoogleSites(query: string): Promise<GoogleSearchResult[]> 
 
   return withGoogleDatabase((database) => {
     const [result] = database.exec(
-      `SELECT name, url, domain, displayurl, description, category, headline, content
+      `SELECT COALESCE(title, name), name, url, domain, displayurl, description, category, headline, content
         FROM googleSearchSites`,
     )
 
@@ -126,10 +128,11 @@ function rankGoogleSearchResults(
   normalizedQuery: string,
 ): GoogleSearchResult[] {
   const searchableSites = rows.map((row, index): SearchableGoogleSite => {
-    const [title, url, domain, displayurl, description, category, headline, content] = row
+    const [title, siteName, url, domain, displayurl, description, category, headline, content] = row
 
     if (
       typeof title !== 'string' ||
+      typeof siteName !== 'string' ||
       typeof url !== 'string' ||
       typeof domain !== 'string' ||
       typeof displayurl !== 'string' ||
@@ -143,6 +146,7 @@ function rankGoogleSearchResults(
 
     return {
       title,
+      siteName,
       url,
       domain,
       displayurl,
@@ -160,6 +164,7 @@ function rankGoogleSearchResults(
       const domain = normalizeSearchText(site.domain)
       const fields = [
         { value: title, weight: 30, main: true },
+        { value: normalizeSearchText(site.siteName), weight: 24, main: true },
         { value: domain, weight: 24, main: true },
         { value: normalizeSearchText(withoutProtocol(site.displayurl)), weight: 24, main: true },
         { value: normalizeSearchText(site.headline), weight: 8, main: false },
@@ -194,6 +199,7 @@ function rankGoogleSearchResults(
       return {
         result: {
           title: site.title,
+          siteName: site.siteName,
           url: site.url,
           domain: site.domain,
           displayurl: site.displayurl,

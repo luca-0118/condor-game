@@ -32,7 +32,7 @@ function ReverseImageSearch() {
         }
       })
       .catch((searchError: unknown) => {
-        console.error('Failed to find visually similar product images.', searchError)
+        console.error('Failed to find visually similar images.', searchError)
         if (active) {
           setError('This image could not be processed. Try another image file.')
           setSearchState('error')
@@ -125,6 +125,8 @@ function ReverseImageSearch() {
               <p className="image-results-message" role="status">Comparing with available images…</p>
             ) : searchState === 'error' ? (
               <p className="image-results-message is-error" role="alert">{error}</p>
+            ) : results.length === 0 ? (
+              <p className="image-results-message" role="status">No visual matches found for this image.</p>
             ) : (
               <div className="image-results-grid">
                 {results.map((result) => <ImageResultCard key={result.id} result={result} />)}
@@ -134,7 +136,7 @@ function ReverseImageSearch() {
         )}
 
         <p className="reverse-image-disclaimer">
-          Demo search: compares visual patterns with product images in this sandbox. Your image stays on this device.
+          Demo search: compares visual patterns with images in this sandbox. Your image stays on this device.
         </p>
       </main>
     </div>

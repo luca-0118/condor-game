@@ -1,31 +1,46 @@
-# Reverse image search catalog
+# Reverse image search
 
-The search uses its own catalog in `data.ts`; it does not read the webshop's
-product data. Each record describes an image and the sandbox page where its
-result should lead.
+The player uploads an image; the page shows the sandbox images that look like it
+and links to the page each one belongs to. Everything runs in the browser.
 
-To add an image:
+## Which images can be found
 
-1. Put the image in `assets/` (supported formats: JPG, JPEG, PNG, and WEBP).
-2. Add a record to the `records` list in `data.ts`:
+The search catalog builds itself; there is no list to keep up to date.
 
-```ts
-{
-  id: 'mila-profile',
-  title: 'Mila van Dijk',
-  source: 'Instagram',
-  image: './assets/mila-profile.webp',
-  href: '/sandbox/instagram',
-  kind: 'person',
-}
-```
+| Images | Comes from | A result opens |
+|---|---|---|
+| Webshop products | `producten` in `Webshop/data.ts` | the product page |
+| Instagram profile pictures | `users` in `Databases/Instagram.sql` | the profile |
+| Instagram post photos | `post_media` in `Databases/Instagram.sql` | the post |
+| Anything else | files in `extra-images/` | the page set in `extra-images/extraImageInfo.ts` |
 
-Use a unique `id`, an `image` path relative to this folder, and an `href` for
-the sandbox page the result should open. `kind` is descriptive metadata; use
-`product`, `person`, `place`, `post`, or `other`. The initial jewelry entries reuse existing image files from `Webshop/assets/`,
-and the Instagram people entries reuse profile pictures from `Insta/assets/`;
-images are not duplicated.
+So a new webshop product or Instagram user/post is searchable as soon as it
+exists there. For an image that belongs nowhere else, put it in
+`extra-images/` and, if it should lead somewhere, describe it in
+`extra-images/extraImageInfo.ts`.
 
-The image matcher automatically compares every record in the catalog. It
-creates small visual fingerprints in the browser and ranks catalog entries by
-similarity. It does not search the internet or use filenames to match images.
+To make another platform searchable, write a source like
+`catalog/webshopImages.ts` and add it to `sources` in `catalog/index.ts`.
+
+## How matching works
+
+`fingerprint.ts` turns an image into a small fingerprint (perceptual hash,
+difference hash, aspect ratio and colours, for the whole image and for windows
+inside it). Plain borders are trimmed first, so screenshots, dark-mode
+screenshots, recompressed copies and loose crops still match. Results below
+60% similarity are hidden.
+
+## fingerprints.json
+
+Fingerprinting every image in the browser would mean downloading all of them
+(about 50 MB), so fingerprints are kept in `fingerprints.json`, together with a
+hash of each image file. **Nobody edits that file by hand.**
+
+- An image that is new or changed has no valid fingerprint there; the browser
+  computes it during the search.
+- During `npm run dev` the browser sends those new fingerprints to the dev
+  server (`scripts/reverseImageSearchFingerprints.ts`), which saves them in
+  `fingerprints.json`. Commit that file along with your new images.
+- After changing the algorithm in `fingerprint.ts`, raise
+  `FINGERPRINT_VERSION`; old fingerprints are then ignored and rebuilt by the
+  next search in dev.

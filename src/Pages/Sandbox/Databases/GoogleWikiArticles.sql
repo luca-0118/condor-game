@@ -559,3 +559,53 @@ ON CONFLICT("domain") DO UPDATE SET
 	"headline" = excluded."headline",
 	"content" = excluded."content";
 
+
+-- Realistic search results: page titles like real Google results. "title" is the page title, "name" the website.
+INSERT INTO "wikiFillerSites" ("id", "domain", "name", "title", "url", "displayurl", "description", "category", "headline", "content") VALUES
+	(351, 'mona-lisa.wiki', 'Mona Lisa', 'Mona Lisa – Wiki', '/sandbox/web/wiki-mona-lisa', 'https://mona-lisa.wiki/wiki/mona-lisa', 'A half-length portrait painting by Leonardo da Vinci, considered one of the most famous paintings in the world.', 'Encyclopedia', 'Mona Lisa', 'The Mona Lisa is a portrait painted by the Italian artist Leonardo da Vinci in the early sixteenth century. It shows a seated woman with a calm expression and a landscape in the background.\n\nThe painting is admired for its soft transitions between light and shadow. It was stolen in 1911 and returned in 1913, which made it even more famous.'),
+	(352, 'mona-name.wiki', 'Mona (name)', 'Mona (name) – Wiki', '/sandbox/web/wiki-mona-name', 'https://mona-name.wiki/wiki/mona-name', 'Mona is a given name with roots in several languages, including Irish and Arabic.', 'Encyclopedia', 'Mona (name)', 'Mona is a feminine given name. In Irish it is linked to the name Muadhnait, meaning noble; in Arabic it means wish.\n\nThe name is used in many countries, and is also a short form of Monica or Ramona.'),
+	(353, 'gold-plating.wiki', 'Gold plating', 'Gold plating – Wiki', '/sandbox/web/wiki-gold-plating', 'https://gold-plating.wiki/wiki/gold-plating', 'Gold plating is a method of putting a thin layer of gold onto the surface of another metal.', 'Encyclopedia', 'Gold plating', 'Gold plating is used to give cheap metals the look of gold. The layer is often less than a micron thick.\n\nPlated items can lose their gold colour with daily wear, especially rings and bracelets.'),
+	(354, 'instagram.wiki', 'Instagram', 'Instagram – Wiki', '/sandbox/web/wiki-instagram', 'https://instagram.wiki/wiki/instagram', 'Instagram is a photo and video sharing social networking service.', 'Encyclopedia', 'Instagram', 'Instagram allows users to upload photos and videos, add filters and captions, and share them with followers. Later versions added stories, reels, direct messages and shopping features.\n\nInstagram is popular with influencers and businesses, and it is also used by scammers who promote fake shops and giveaways.'),
+	(355, 'facebook.wiki', 'Facebook', 'Facebook – Wiki', '/sandbox/web/wiki-facebook', 'https://facebook.wiki/wiki/facebook', 'Facebook is an online social media and social networking service.', 'Encyclopedia', 'Facebook', 'Facebook lets users create profiles, add friends, share posts and photos and join groups. Marketplace allows people to buy and sell items locally.\n\nFacebook accounts are a common target for phishing, because a hacked account can be used to ask friends for money.'),
+	(356, 'phishing.wiki', 'Phishing', 'Phishing – Wiki', '/sandbox/web/wiki-phishing', 'https://phishing.wiki/wiki/phishing', 'Phishing is a type of fraud in which attackers trick people into revealing passwords or other sensitive information.', 'Encyclopedia', 'Phishing', 'Phishing messages often pretend to come from a bank, a delivery company or a social network. They create urgency and contain a link to a fake website.\n\nChecking the sender and the web address carefully is one of the best ways to avoid phishing.'),
+	(357, 'xylophone.wiki', 'Xylophone', 'Xylophone – Wiki', '/sandbox/web/wiki-xylophone', 'https://xylophone.wiki/wiki/xylophone', 'The xylophone is a musical instrument with wooden bars struck by mallets.', 'Encyclopedia', 'Xylophone', 'A xylophone has wooden bars of different lengths. Shorter bars produce higher notes.\n\nXylophones are used in orchestras, schools and many traditional music styles.'),
+	(358, 'zebra.wiki', 'Zebra', 'Zebra – Wiki', '/sandbox/web/wiki-zebra', 'https://zebra.wiki/wiki/zebra', 'Zebras are African equines with distinctive black-and-white striped coats.', 'Encyclopedia', 'Zebra', 'There are three species of zebra. They live in groups on grasslands and savannas.\n\nEach zebra has a unique pattern of stripes.'),
+	(359, 'quartz.wiki', 'Quartz', 'Quartz – Wiki', '/sandbox/web/wiki-quartz', 'https://quartz.wiki/wiki/quartz', 'Quartz is a hard, crystalline mineral made of silicon and oxygen.', 'Encyclopedia', 'Quartz', 'Quartz is one of the most common minerals on Earth. Varieties include amethyst and rose quartz.\n\nQuartz is used in jewelry, watches and electronics.'),
+	(360, 'ukulele.wiki', 'Ukulele', 'Ukulele – Wiki', '/sandbox/web/wiki-ukulele', 'https://ukulele.wiki/wiki/ukulele', 'The ukulele is a small four-stringed instrument of the lute family.', 'Encyclopedia', 'Ukulele', 'The ukulele became popular in Hawaii in the nineteenth century.\n\nIt is easy to learn and popular with beginners.'),
+	(361, 'kangaroo.wiki', 'Kangaroo', 'Kangaroo – Wiki', '/sandbox/web/wiki-kangaroo', 'https://kangaroo.wiki/wiki/kangaroo', 'Kangaroos are marsupials native to Australia.', 'Encyclopedia', 'Kangaroo', 'Kangaroos move by hopping on their strong back legs. Females carry their young in a pouch.\n\nThere are several species, from small wallabies to the large red kangaroo.'),
+	(362, 'volcano.wiki', 'Volcano', 'Volcano – Wiki', '/sandbox/web/wiki-volcano', 'https://volcano.wiki/wiki/volcano', 'A volcano is an opening in the Earth''s crust through which lava, ash and gases escape.', 'Encyclopedia', 'Volcano', 'Volcanoes form where tectonic plates move apart or collide.\n\nSome volcanoes are active, while others have not erupted for thousands of years.')
+ON CONFLICT("domain") DO UPDATE SET
+	"id" = excluded."id",
+	"name" = excluded."name",
+	"title" = excluded."title",
+	"url" = excluded."url",
+	"displayurl" = excluded."displayurl",
+	"description" = excluded."description",
+	"category" = excluded."category",
+	"headline" = excluded."headline",
+	"content" = excluded."content";
+
+-- Random search results: games, food, animals, sport, music, travel and other everyday searches.
+INSERT INTO "wikiFillerSites" ("id", "domain", "name", "title", "url", "displayurl", "description", "category", "headline", "content") VALUES
+	(363, 'hamster.wiki', 'Hamster', 'Hamster – Wiki', '/sandbox/web/wiki-hamster', 'https://hamster.wiki/wiki/hamster', 'Hamsters are small rodents that are often kept as pets.', 'Encyclopedia', 'Hamster', 'Hamsters are active at night and store food in their cheek pouches.\n\nMany species live alone and can fight when kept together.'),
+	(364, 'spider.wiki', 'Spider', 'Spider – Wiki', '/sandbox/web/wiki-spider', 'https://spider.wiki/wiki/spider', 'Spiders are eight-legged animals that produce silk.', 'Encyclopedia', 'Spider', 'Spiders are arachnids, not insects. Many species build webs to catch prey.\n\nVery few species are dangerous to humans.'),
+	(365, 'shark.wiki', 'Shark', 'Shark – Wiki', '/sandbox/web/wiki-shark', 'https://shark.wiki/wiki/shark', 'Sharks are fish with a skeleton made of cartilage.', 'Encyclopedia', 'Shark', 'Sharks have existed for more than 400 million years. There are over 500 known species.\n\nThe whale shark is the largest living fish and eats plankton.'),
+	(366, 'chess.wiki', 'Chess', 'Chess – Wiki', '/sandbox/web/wiki-chess', 'https://chess.wiki/wiki/chess', 'Chess is a strategy board game for two players.', 'Encyclopedia', 'Chess', 'Chess is played on a board of 64 squares. Each player starts with sixteen pieces.\n\nA game ends with checkmate, when a player resigns, or in a draw.'),
+	(367, 'sushi.wiki', 'Sushi', 'Sushi – Wiki', '/sandbox/web/wiki-sushi', 'https://sushi.wiki/wiki/sushi', 'Sushi is a Japanese dish of seasoned rice, often served with fish.', 'Encyclopedia', 'Sushi', 'The word sushi refers to the seasoned rice, not to raw fish.\n\nWell-known forms are maki, nigiri and temaki.'),
+	(368, 'chocolate.wiki', 'Chocolate', 'Chocolate – Wiki', '/sandbox/web/wiki-chocolate', 'https://chocolate.wiki/wiki/chocolate', 'Chocolate is a food made from roasted cacao beans.', 'Encyclopedia', 'Chocolate', 'Cacao was already used in drinks in Central America thousands of years ago.\n\nMilk chocolate was developed in Switzerland in the nineteenth century.'),
+	(369, 'bitcoin.wiki', 'Bitcoin', 'Bitcoin – Wiki', '/sandbox/web/wiki-bitcoin', 'https://bitcoin.wiki/wiki/bitcoin', 'Bitcoin is a digital currency without a central bank.', 'Encyclopedia', 'Bitcoin', 'Bitcoin was introduced in 2009. Transactions are recorded in a public ledger called the blockchain.\n\nPayments cannot be reversed, and the value changes strongly.'),
+	(370, 'mars.wiki', 'Mars', 'Mars – Wiki', '/sandbox/web/wiki-mars', 'https://mars.wiki/wiki/mars', 'Mars is the fourth planet from the Sun.', 'Encyclopedia', 'Mars', 'Mars is known as the red planet because of iron oxide on its surface.\n\nIt has two small moons, Phobos and Deimos.'),
+	(371, 'moon.wiki', 'Moon', 'Moon – Wiki', '/sandbox/web/wiki-moon', 'https://moon.wiki/wiki/moon', 'The Moon is the only natural satellite of the Earth.', 'Encyclopedia', 'Moon', 'The Moon orbits the Earth in about 27 days. Its gravity causes the tides.\n\nPeople first walked on the Moon in 1969.'),
+	(372, 'dinosaur.wiki', 'Dinosaur', 'Dinosaur – Wiki', '/sandbox/web/wiki-dinosaur', 'https://dinosaur.wiki/wiki/dinosaur', 'Dinosaurs are a group of reptiles that appeared more than 230 million years ago.', 'Encyclopedia', 'Dinosaur', 'Most dinosaurs died out about 66 million years ago.\n\nBirds descend from dinosaurs and are their living relatives.'),
+	(373, 'influencer.wiki', 'Influencer', 'Influencer – Wiki', '/sandbox/web/wiki-influencer', 'https://influencer.wiki/wiki/influencer', 'An influencer is a person who can affect the choices of followers on social media.', 'Encyclopedia', 'Influencer', 'Influencers often earn money with sponsored posts. Advertising must be recognisable as such.\n\nA paid post is not an independent opinion.'),
+	(374, 'counterfeit-goods.wiki', 'Counterfeit goods', 'Counterfeit goods – Wiki', '/sandbox/web/wiki-counterfeit-goods', 'https://counterfeit-goods.wiki/wiki/counterfeit-goods', 'Counterfeit goods are fake copies of branded products.', 'Encyclopedia', 'Counterfeit goods', 'Common examples are fake clothing, perfume, watches and jewelry.\n\nCustoms authorities may seize counterfeit goods.')
+ON CONFLICT("domain") DO UPDATE SET
+	"id" = excluded."id",
+	"name" = excluded."name",
+	"title" = excluded."title",
+	"url" = excluded."url",
+	"displayurl" = excluded."displayurl",
+	"description" = excluded."description",
+	"category" = excluded."category",
+	"headline" = excluded."headline",
+	"content" = excluded."content";

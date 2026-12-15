@@ -638,6 +638,23 @@ function setStatus(ok,msg){
   if(m){ m.classList.toggle('bad',!ok); m.title = ok ? 'Connected' : 'Not connected'; }
 }
 
+/* ---------- klok elke seconde laten aftellen ----------
+   Een team stuurt maar elke paar seconden zijn stand, dus de klok sprong
+   steeds. Nu telt het bord zelf af vanaf de laatste stand en is de fetch
+   elke 4 sec alleen nog een check of we nog gelijk lopen.
+   `ago` = hoeveel sec geleden het team voor het laatst instuurde (van de server),
+   dat trekken we er ook af, anders loopt elke klok een paar sec achter. */
+let LAST = null;   // { all, at } = laatste antwoord van sync.php + wanneer
+let ONLINE = false;
+
+function liveClocks(){
+  const elapsed = Math.floor((Date.now() - LAST.at) / 1000);
+  LAST.all.forEach(t => {
+    const loopt = t.running && !t.done;
+    t.remaining = loopt ? Math.max(0, t.base - elapsed) : t.base;
+  });
+}
+
 async function tick(){
   try{
     const r = await fetch(SYNC + '?t=' + Date.now(),
@@ -648,8 +665,33 @@ async function tick(){
     try{ d = JSON.parse(text); }
     catch(e){ throw new Error('that address did not return data. First thing it sent back: '
       + text.slice(0,90).replace(/\s+/g,' ')); }
-    const all = (d.teams||[]).map(t=>({...t, game:normGame(t.game)}));
+    const all = (d.teams||[]).map(t=>({...t, game:normGame(t.game),
+      base: (t.running && !t.done) ? t.remaining - (t.ago||0) : t.remaining}));
+    LAST = { all, at: Date.now() };
+    ONLINE = true;
     paintTabs(all);
+    setStatus(true, 'Connected');
+    paint();
+  }catch(e){
+    ONLINE = false;
+    const why = (e.name==='TimeoutError' || e.name==='AbortError')
+      ? 'no answer within seven seconds — wrong address, or the folder is blocked'
+      : e.message;
+    $('#stamp').innerHTML = '<span class="err">not connected</span>';
+    setStatus(false, `cannot reach <b>${SYNC}</b> &mdash; ${esc(why)}`);
+    if(!$('.grid')) $('#board').innerHTML = `<div class="empty"><b>No connection</b>
+      Press Setup and check the address. Opening that address straight in a browser tab
+      should show something like <b>{"now":...,"teams":[]}</b>.</div>`;
+    $('#setupbox').hidden = false;
+  }
+}
+
+/* tekent het bord met de laatste stand, wordt elke seconde aangeroepen */
+function paint(){
+  if(!LAST) return;
+  liveClocks();
+  const all = LAST.all;
+  {
     /* Rooms have different step counts (one has 21 steps, another 24), so
        compare how far along a team is, not the raw number solved. Finished
        first, then furthest, then most time left. The name is the last
@@ -665,12 +707,11 @@ async function tick(){
     teams.forEach((t,i)=>{ t.rank = i+1; });   // one honest number per team
 
     const nHidden = all.filter(t => HIDDEN.has(teamKey(t))).length;
-    $('#stamp').textContent = new Date().toLocaleTimeString() + '  ·  ' + teams.length +
+    $('#stamp').textContent = new Date(LAST.at).toLocaleTimeString() + '  ·  ' + teams.length +
       ' team' + (teams.length===1?'':'s') + ' reporting'
       + (nHidden ? '  ·  ' + nHidden + ' removed' : '');
     $('#gname').textContent = GAME==='all' ? 'All rooms' : label(GAME);
     document.title = (GAME==='all' ? 'All rooms' : label(GAME)) + ' — Leaderboard';
-    setStatus(true, 'Connected');
 
     const q = ($('#find')?.value||'').trim().toLowerCase();
     const shown = q ? teams.filter(t =>
@@ -683,16 +724,6 @@ async function tick(){
       : `<div class="empty"><b>Nothing reporting yet</b>
            Open the game on a team screen, give it a team name and press Start game.<br>
            Each screen checks in every ten seconds.</div>`;
-  }catch(e){
-    const why = (e.name==='TimeoutError' || e.name==='AbortError')
-      ? 'no answer within seven seconds — wrong address, or the folder is blocked'
-      : e.message;
-    $('#stamp').innerHTML = '<span class="err">not connected</span>';
-    setStatus(false, `cannot reach <b>${SYNC}</b> &mdash; ${esc(why)}`);
-    if(!$('.grid')) $('#board').innerHTML = `<div class="empty"><b>No connection</b>
-      Press Setup and check the address. Opening that address straight in a browser tab
-      should show something like <b>{"now":...,"teams":[]}</b>.</div>`;
-    $('#setupbox').hidden = false;
   }
 }
 
@@ -804,6 +835,8 @@ $('#reset').onclick = async () => {
 setStatus(true, 'Connecting\u2026');
 tick();
 setInterval(tick, EVERY);
+// klokken elke seconde bijwerken, maar niet als de verbinding weg is (anders verdwijnt de foutmelding)
+setInterval(() => { if(ONLINE) paint(); }, 1000);
 </script>
 </body>
 </html>
