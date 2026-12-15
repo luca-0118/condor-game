@@ -3,20 +3,17 @@
   prijzen en teksten pas je in dit bestand aan.
 
   Scam-kenmerken die er bewust in zitten (de speler moet ze kunnen ontdekken):
-  1. Prijzen zijn pas zichtbaar na registreren, de shop wil eerst je gegevens.
-  2. Elk product heeft dezelfde score: 4,9 uit 275 reviews.
-  3. Reviews lijken op elkaar en zijn dicht bij elkaar geplaatst.
-  4. Korting van rond de 70% met een aftelklok die bij herladen opnieuw begint.
-  5. Altijd "only 3 left in stock".
-  6. "5 stores in South Holland" maar nergens een adres, KvK- of btw-nummer.
-  7. Contact loopt via een gmail-adres.
-  8. "14-day cooling-off period" terwijl retour alleen op eigen kosten buiten de EU kan.
-  9. iDEAL en creditcard staan uit, alleen overboeking en crypto werken.
-  10. Betalen gaat naar een buitenlandse rekening van een onbekend bedrijf.
-  11. Een dollarteken in de bovenbalk naast euro's in de rest van de shop.
+  1. Elk product heeft dezelfde score: 4,9 uit 275 reviews.
+  2. Reviews lijken op elkaar en zijn dicht bij elkaar geplaatst.
+  3. Korting van rond de 70% met een aftelklok die bij herladen opnieuw begint.
+  4. Altijd "only 3 left in stock".
+  5. "5 stores in South Holland" maar nergens een adres, KvK- of btw-nummer.
+  6. Contact loopt via een gmail-adres.
+  7. "14-day cooling-off period" terwijl retour alleen op eigen kosten buiten de EU kan.
+  8. Een dollarteken in de bovenbalk naast euro's in de rest van de shop.
 
   Let op: de foto's komen uit het Figma-ontwerp en zijn tijdelijk. Er wordt niets
-  opgeslagen of verstuurd, en de IBAN is expres ongeldig.
+  opgeslagen of verstuurd.
 */
 
 // De waarden zijn Engels omdat de zoekbalk ook op de categorie zoekt (zoek je 'necklace', dan vind je kettingen)
@@ -36,10 +33,6 @@ export const SCORE = '4.9 (275)'
 export const VOORRAAD = 3
 export const AFTELKLOK_SECONDEN = 14 * 60 + 32
 export const CONTACT_MAIL = 'klantenservice.monajewelry@gmail.com'
-export const REKENING = {
-  iban: 'LT00 0000 0000 0000 0000',
-  naam: 'MJ Global Trading Ltd',
-}
 
 export const bovenbalk = [
   'Free shipping over 50$',

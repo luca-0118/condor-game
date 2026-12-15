@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { MERK, VOORRAAD, reviews, voordelen } from '../data'
 import { foto, zoekProduct } from '../hulp'
 import { useWinkel } from '../winkel/winkelContext'
@@ -13,17 +13,14 @@ import Score from '../components/Score'
 */
 function ProductPagina() {
   const { id } = useParams()
-  const { ontgrendeld, zetPopup, mandje, zetAantal } = useWinkel()
-  const navigate = useNavigate()
+  const { mandje, zetAantal, zetCheckoutOpen } = useWinkel()
   const item = zoekProduct(id ?? '')
 
   if (!item) return <Pagina kruimel="Not found"><p>This product no longer exists.</p></Pagina>
 
-  // Zonder registratie kun je niets kopen: dan gaat eerst de popup open.
   const toevoegen = () => {
-    if (!ontgrendeld) return zetPopup(true)
     zetAantal(item.id, (mandje[item.id] ?? 0) + 1)
-    navigate('/sandbox/monajewelry/cart')
+    zetCheckoutOpen(true)
   }
 
   return (
@@ -37,9 +34,7 @@ function ProductPagina() {
           <Prijs item={item} />
           <Aftelklok />
           <p className="ws-voorraad">Hurry, only {VOORRAAD} left in stock!</p>
-          <button type="button" className="ws-knop" onClick={toevoegen}>
-            {ontgrendeld ? 'Add to cart' : 'Unlock the wholesale price'}
-          </button>
+          <button type="button" className="ws-knop" onClick={toevoegen}>Add to cart</button>
           <ul>{voordelen.slice(0, 3).map((v) => <li key={v}>{v}</li>)}</ul>
           <p>Timeless jewelry made from high-quality materials, carefully finished. Perfect as a gift or to treat yourself.</p>
         </div>

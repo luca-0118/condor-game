@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react'
 import type { FormEvent } from 'react'
 import { useWinkel } from '../winkel/winkelContext'
 
-/* De popup die om je gegevens vraagt voordat je de prijzen ziet. Er wordt niets opgeslagen. */
+/* Account-popup voor de account- en favorietenknoppen. Er wordt niets opgeslagen. */
 function Popup() {
-  const { popupOpen, zetPopup, ontgrendel } = useWinkel()
+  const { popupOpen, zetPopup } = useWinkel()
   const eersteVeld = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -19,7 +19,6 @@ function Popup() {
 
   const klaar = (e?: FormEvent) => {
     e?.preventDefault()
-    ontgrendel()
     zetPopup(false)
   }
 
@@ -28,7 +27,7 @@ function Popup() {
       <div className="ws-popup-achter" onClick={() => zetPopup(false)}>
         <div className="ws-popup" role="dialog" aria-modal="true" aria-labelledby="ws-popup-titel" onClick={(e) => e.stopPropagation()}>
           <button type="button" className="ws-sluit" onClick={() => zetPopup(false)} aria-label="Close">×</button>
-          <h2 id="ws-popup-titel">Unlock wholesale prices</h2>
+          <h2 id="ws-popup-titel">Create an account</h2>
           <form onSubmit={klaar}>
             <label htmlFor="ws-mail">Email address</label>
             <input id="ws-mail" ref={eersteVeld} type="email" required autoComplete="off" />

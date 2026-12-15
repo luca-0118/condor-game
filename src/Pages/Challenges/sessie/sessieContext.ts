@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react'
 
 /*
-  De sessie is alles wat een team samen deelt: score, voortgang, hoofdstuk en de timer.
+  De sessie is alles wat een team samen deelt: score, voortgang, huidige pagina en de timer.
   Het idee: een groep van 30 à 40 mensen speelt tegelijk, verdeeld over teams. Iedereen in hetzelfde
   team zit in dezelfde sessie en ziet dus dezelfde score en timer, ook als ze op hun eigen laptop
   vragen beantwoorden of in de sandbox zoeken.
@@ -34,8 +34,8 @@ export type Sessie = {
   score: number
   // Percentage van 0 tot 100
   voortgang: number
-  hoofdstuk: number
-  zetHoofdstuk: (hoofdstuk: number) => void
+  paginaNummer: number
+  zetPaginaNummer: (paginaNummer: number) => void
   // Per vraag-id het goede antwoord dat het team invulde. Staat een vraag er niet in, dan is hij nog open.
   // We bewaren de tekst zelf, zodat het antwoord blijft staan als je terugkomt (en teamgenoten het later ook zien).
   goed: Record<string, string>

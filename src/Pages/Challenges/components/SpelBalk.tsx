@@ -13,22 +13,26 @@ import { useSessie } from '../sessie/sessieContext'
   Alle getallen komen uit de sessie, dus deze balk hoef je nooit per pagina aan te passen.
 */
 function SpelBalk() {
-  const { hoofdstuk } = useSessie()
-  const hoofdstukData = huidigeCase.hoofdstukken.find((h) => h.nummer === hoofdstuk)
+  const { paginaNummer } = useSessie()
+  const huidigePagina = huidigeCase.paginas.find((pagina) => pagina.paginaNummer === paginaNummer)
 
   return (
     <header className="ch-balk-boven">
-      <Link to="/challenge" aria-label="Back to the start screen">
-        <Logo />
-      </Link>
-      <div className="ch-case-label">
-        <span>CASE {hoofdstukData?.code ?? huidigeCase.code}</span>
-        <span>{hoofdstukData?.titel ?? huidigeCase.titel}</span>
+      <div className="ch-balk-identiteit">
+        <Link to="/challenge" aria-label="Back to the start screen">
+          <Logo />
+        </Link>
+        <div className="ch-case-label">
+          <span>CASE {huidigePagina?.caseCode ?? huidigeCase.caseCode}</span>
+          <span>{huidigePagina?.titel ?? huidigeCase.titel}</span>
+        </div>
       </div>
-      <Hoofdstuk />
-      <Voortgang />
-      <Score />
-      <Timer />
+      <div className="ch-balk-stats">
+        <Hoofdstuk />
+        <Voortgang />
+        <Score />
+        <Timer />
+      </div>
       <AdminKnop />
     </header>
   )

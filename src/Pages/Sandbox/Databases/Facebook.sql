@@ -323,16 +323,17 @@ INSERT INTO "users" (
 	(285, 'hiro.tanaka', 'Hiro Tanaka', 'Bridge & koffie ☕', 'people/hiro-tanaka.jpg', NULL, NULL, 'Apeldoorn', 0, 400),
 	(286, 'ayesha.khan', 'Ayesha Khan', 'Wereldreiziger op leeftijd 🌍', 'people/ayesha-khan.jpg', NULL, NULL, 'Amsterdam', 0, 363),
 	(287, 'dirk.peters', 'Dirk Peters', 'Zwemmen 🏊', 'people/dirk-peters.jpg', NULL, NULL, 'Eindhoven', 0, 78),
-	(288, 'opa.gijs', 'Gijs Dekker', 'Opa van 5 ❤️', 'people/gijs-dekker.jpg', NULL, NULL, 'Zwolle', 0, 132),
-	(289, 'oma_betsie', 'Betsie Meulenbelt', 'Trotse oma 👵', 'people/betsie-meulenbelt.jpg', NULL, NULL, 'Apeldoorn', 0, 183),
-	(290, 'wim.dejong1948', 'Wim de Jong', NULL, 'people/wim-dejong.jpg', NULL, NULL, 'Leeuwarden', 0, 57),
-	(291, 'tonnie.kuipers', 'Tonnie Kuipers', 'Kaarten en koffie ☕', 'people/tonnie-kuipers.jpg', NULL, NULL, 'Assen', 0, 114),
-	(292, 'ger.vandenberg', 'Ger van den Berg', 'Gepensioneerd en genieten 🌞', 'people/ger-vandenberg.jpg', NULL, NULL, 'Deventer', 0, 156),
-	(293, 'mientje1952', 'Mientje Hoekstra', 'Lid van de breiclub 🧶', 'people/mientje-hoekstra.jpg', NULL, NULL, 'Gouda', 0, 81),
-	(294, 'kees_en_corrie', 'Kees & Corrie', '40 jaar getrouwd 💑', 'people/kees-corrie.jpg', NULL, NULL, 'Den Helder', 0, 249),
-	(295, 'hennie.wolters', 'Hennie Wolters', NULL, 'people/hennie-wolters.jpg', NULL, NULL, 'Venlo', 0, 36),
-	(296, 'piet.bakker.oud', 'Piet Bakker', 'Oud-voetballer ⚽ | VV Rijnsburg', 'people/piet-bakker.jpg', NULL, NULL, 'Hoorn', 0, 198),
-	(297, 'ria.smeets', 'Ria Smeets', 'Op vakantie in Spanje ☀️', 'people/ria-smeets.jpg', NULL, NULL, 'Emmen', 0, 147)
+	(288, 'bertha.cole', 'Bertha Cole', 'reading books 📚', 'people/Bertha-cole.png', NULL, NULL, NULL, 0, 16),
+	(289, 'opa.gijs', 'Gijs Dekker', 'Opa van 5 ❤️', 'people/gijs-dekker.jpg', NULL, NULL, 'Zwolle', 0, 132),
+	(290, 'oma_betsie', 'Betsie Meulenbelt', 'Trotse oma 👵', 'people/betsie-meulenbelt.jpg', NULL, NULL, 'Apeldoorn', 0, 183),
+	(291, 'wim.dejong1948', 'Wim de Jong', NULL, 'people/wim-dejong.jpg', NULL, NULL, 'Leeuwarden', 0, 57),
+	(292, 'tonnie.kuipers', 'Tonnie Kuipers', 'Kaarten en koffie ☕', 'people/tonnie-kuipers.jpg', NULL, NULL, 'Assen', 0, 114),
+	(293, 'ger.vandenberg', 'Ger van den Berg', 'Gepensioneerd en genieten 🌞', 'people/ger-vandenberg.jpg', NULL, NULL, 'Deventer', 0, 156),
+	(294, 'mientje1952', 'Mientje Hoekstra', 'Lid van de breiclub 🧶', 'people/mientje-hoekstra.jpg', NULL, NULL, 'Gouda', 0, 81),
+	(295, 'kees_en_corrie', 'Kees & Corrie', '40 jaar getrouwd 💑', 'people/kees-corrie.jpg', NULL, NULL, 'Den Helder', 0, 249),
+	(296, 'hennie.wolters', 'Hennie Wolters', NULL, 'people/hennie-wolters.jpg', NULL, NULL, 'Venlo', 0, 36),
+	(297, 'piet.bakker.oud', 'Piet Bakker', 'Oud-voetballer ⚽ | VV Rijnsburg', 'people/piet-bakker.jpg', NULL, NULL, 'Hoorn', 0, 198),
+	(298, 'ria.smeets', 'Ria Smeets', 'Op vakantie in Spanje ☀️', 'people/ria-smeets.jpg', NULL, NULL, 'Emmen', 0, 147)
 ON CONFLICT("username") DO UPDATE SET
 	"id" = excluded."id",
 	"full_name" = excluded."full_name",
@@ -379,7 +380,9 @@ INSERT INTO "posts" (
 	(2, 1, 'Golden hour in Santorini 🇬🇷✨ Deze plek blijft betoverend. #santorini #goldenhour #travelphotography', 'Santorini, Greece', 'public', 1843, 38, '2025-09-28 18:42:00'),
 	(3, 1, 'Sunrise hikes in de Dolomieten ⛰️ Om 5 uur opstaan was het meer dan waard. #dolomites #hiking #sunrise', 'Dolomites, Italy', 'public', 1522, 24, '2025-09-12 07:15:00'),
 	(4, 1, 'Tram 28 door de straatjes van Lissabon 🚋💛 #lisbon #tram28 #streetphotography', 'Lisbon, Portugal', 'public', 1287, 19, '2025-08-30 16:03:00'),
-	(5, 1, 'THE ONLY JEWELRY SHOP YOU WILL EVER NEED!!! Timeless elegance, unbeatable prices, and jewelry guaranteed to make you the most stylish person on earth!!! Shop now at monajewelry.com before everyone else finds it!!! 💎✨ #monajewelry #musthave', NULL, 'public', 1884, 246, '2026-11-17 03:55:00')
+	(5, 1, 'THE ONLY JEWELRY SHOP YOU WILL EVER NEED!!! Timeless elegance, unbeatable prices, and jewelry guaranteed to make you the most stylish person on earth!!! Shop now at monajewelry.com before everyone else finds it!!! 💎✨ #monajewelry #musthave', NULL, 'public', 1884, 246, '2026-11-17 03:55:00'),
+	(6, 288, 'A quiet afternoon, a good old book.','Amsterdam', 'public', 0, 0, '2026-12-14 12:00:00'),
+	(7, 288, 'Happy birthday to my favorite grandson! 🎉','Amsterdam', 'public', 0, 0, '2026-12-13 16:30:00')
 ON CONFLICT("id") DO UPDATE SET
 	"user_id" = excluded."user_id",
 	"text" = excluded."text",
@@ -405,7 +408,9 @@ INSERT INTO "post_media" ("id", "post_id", "position", "media_type", "filename",
 	(1, 2, 1, 'image', 'posts/santorini-sunset.png', 'Sunset over the blue domes of Santorini'),
 	(2, 3, 1, 'image', 'posts/dolomites-hike.png', 'Hiking trail in the Dolomites at sunrise'),
 	(3, 4, 1, 'image', 'posts/lisbon-tram.png', 'Yellow Tram 28 on a steep street in Lisbon'),
-	(4, 5, 1, 'image', 'posts/monajewelry.png', 'Mona Jewelry ad promising timeless elegance, unbeatable prices, and secure checkout')
+	(4, 5, 1, 'image', 'posts/monajewelry.png', 'Mona Jewelry ad promising timeless elegance, unbeatable prices, and secure checkout'),
+	(5, 6, 1, 'image', 'posts/old-books.png', 'A good old book'),
+	(6, 7, 1, 'image', 'posts/happy-birthday.png', 'Birthday cake with candles and decorations')
 ON CONFLICT("id") DO UPDATE SET
 	"post_id" = excluded."post_id",
 	"position" = excluded."position",
