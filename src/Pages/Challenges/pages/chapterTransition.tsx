@@ -8,7 +8,7 @@ function ChapterTransition() {
       <div className="ch-pagina">
 
         <TerugKnop naar="/challenge/vragen">
-          Terug naar de vragen
+          Back to the questions
         </TerugKnop>
 
         <CaseKop />
@@ -17,18 +17,18 @@ function ChapterTransition() {
 
           <div className="ch-transition-label">
             <span className="ch-check">✓</span>
-            <span>CHAPTER VOLTOOID</span>
+            <span>CHAPTER COMPLETED</span>
           </div>
 
           <div className="ch-transition-heading">
-            <h2>Nieuwe context</h2>
+            <h2>New context</h2>
             <div className="ch-title-line"></div>
           </div>
 
           <p className="ch-transition-uitleg">
-            Bekijk de video's hieronder om de nieuwe
-            context te ontdekken voordat je aan de
-            volgende challenge begint.
+            Watch the videos below to discover the new
+            context before you start the next
+            challenge.
           </p>
 
           <div className="ch-transition-videos">
