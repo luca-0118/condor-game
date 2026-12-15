@@ -30,29 +30,32 @@ export type Vraag = {
   datum?: boolean
 }
 
-// Eén hoofdstuk van een case, met de vragen die erbij horen
-export type Hoofdstuk = {
-  nummer: number
-  code: string
+// Een pagina is een stap binnen een hoofdstuk. Meerdere pagina's kunnen bij hetzelfde hoofdstuk horen.
+export type ChallengePagina = {
+  paginaNummer: number
+  hoofdstukNummer: number
+  caseCode: string
   titel: string
+  toonRapport?: boolean
   vragen: Vraag[]
 }
 
 export type Case = {
-  code: string
+  caseCode: string
   titel: string
   opdracht: string
-  hoofdstukken: Hoofdstuk[]
+  paginas: ChallengePagina[]
 }
 
 export const huidigeCase: Case = {
-  code: 'CR-01',
+  caseCode: 'CR-01',
   titel: 'THE HIJACKED INFLUENCER',
   opdracht: "An influencer's account was hacked and used to promote a fraudulent webshop. Map out the entire chain.",
-  hoofdstukken: [
+  paginas: [
     {
-      nummer: 1,
-      code: 'CR-01',
+      paginaNummer: 1,
+      hoofdstukNummer: 1,
+      caseCode: 'CR-01',
       titel: 'THE CHOPPED-UP INFLUENCER',
       vragen: [
         {
@@ -81,8 +84,9 @@ export const huidigeCase: Case = {
       ]
     },
     {
-      nummer: 2,
-      code: 'CR-02',
+      paginaNummer: 2,
+      hoofdstukNummer: 2,
+      caseCode: 'CR-02',
       titel: "Faulty Dm's",
       vragen: [
         {
@@ -107,23 +111,14 @@ export const huidigeCase: Case = {
           antwoorden: ['Jamie Cole'],
           punten: 10,
         },
-        {
-          id: 'dreigende-uitspraak',
-          vraag: 'What threatening statement does Jamie make when someone threatens to reveal his identity?',
-          hint: 'Look in the conversation for the phrase containing "Jamie".',
-          antwoorden: [
-            'I’m Jamie fucking Cole',
-            "I'm Jamie fucking Cole",
-            'Jamie fucking Cole',
-            'I am Jamie fucking Cole',],
-          punten: 10,
-        },
       ]
     },
     {
-      nummer: 3, 
-      code: 'CR-03',
+      paginaNummer: 3, 
+      hoofdstukNummer: 3,
+      caseCode: 'CR-03',
       titel: 'The Hidden Trail',
+      toonRapport: false,
       vragen: [
         {
           id: 'PayPal-account',
@@ -132,10 +127,33 @@ export const huidigeCase: Case = {
           antwoorden: ['Bertha Cole', 'Bertha Cole'],
           punten: 10,
         },
+      ] 
+    },
+    {
+      paginaNummer: 4, 
+      hoofdstukNummer: 3,
+      caseCode: 'CR-03',
+      titel: 'The Hidden Trail',
+      toonRapport: false,
+      vragen: [
+        {
+          id: 'Relatie-Bertha-Jamie',
+          vraag: 'What is the relationship between Bertha Cole and Jamie Cole?',
+          hint: 'check her photos on her facebook profile',
+          antwoorden: ['grandma', 'grandmother', 'grand-mother', 'grand mother'],
+          punten: 10,
+        },
+        {
+          id: 'Instagram-account-Jamie',
+          vraag: 'What is the name of Jamie Cole\'s real Instagram account?',
+          hint: 'try using reverse image search on the fotos on Bertha Cole\'s facebook profile',
+          antwoorden: [''],
+          punten: 10,
+        },
       ]
     }
   ],
 }
 
 // Alle vragen van de case achter elkaar, handig om de voortgang uit te rekenen
-export const alleVragen = huidigeCase.hoofdstukken.flatMap((h) => h.vragen)
+export const alleVragen = huidigeCase.paginas.flatMap((pagina) => pagina.vragen)

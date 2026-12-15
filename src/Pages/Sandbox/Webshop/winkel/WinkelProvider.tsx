@@ -5,15 +5,15 @@ import type { Winkel } from './winkelContext'
 
 /* Houdt de gedeelde staat bij en geeft die door aan alles wat erbinnen staat. */
 function WinkelProvider({ children }: { children: ReactNode }) {
-  const [ontgrendeld, zetOntgrendeld] = useState(false)
   const [popupOpen, zetPopup] = useState(false)
+  const [checkoutOpen, zetCheckoutOpen] = useState(false)
   const [mandje, zetMandje] = useState<Record<string, number>>({})
 
   const winkel = useMemo<Winkel>(() => ({
-    ontgrendeld,
-    ontgrendel: () => zetOntgrendeld(true),
     popupOpen,
     zetPopup,
+    checkoutOpen,
+    zetCheckoutOpen,
     mandje,
     zetAantal: (id, aantal) => zetMandje((huidig) => {
       const nieuw = { ...huidig }
@@ -22,7 +22,7 @@ function WinkelProvider({ children }: { children: ReactNode }) {
       return nieuw
     }),
     leegMandje: () => zetMandje({}),
-  }), [ontgrendeld, popupOpen, mandje])
+  }), [popupOpen, checkoutOpen, mandje])
 
   return <WinkelContext.Provider value={winkel}>{children}</WinkelContext.Provider>
 }

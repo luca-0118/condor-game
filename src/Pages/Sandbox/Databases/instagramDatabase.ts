@@ -203,17 +203,18 @@ export function loadInstagramPosts(userId: number): Promise<SocialPost[]> {
         SELECT
           p.id, p.user_id, p.caption, p.location_name, p.posted_at,
           (SELECT COUNT(*) FROM likes l WHERE l.post_id = p.id),
-          (SELECT COUNT(*) FROM comments c WHERE c.post_id = p.id)
+          (SELECT COUNT(*) FROM comments c WHERE c.post_id = p.id),
+          p.is_pinned
         FROM posts p
         WHERE p.user_id = ?
-        ORDER BY p.posted_at DESC, p.id DESC
+        ORDER BY p.is_pinned DESC, p.posted_at DESC, p.id DESC
       `)
       postsStatement.bind([userId])
       const posts: SocialPost[] = []
       const postsById = new Map<number, SocialPost>()
 
       while (postsStatement.step()) {
-        const [id, postUserId, caption, location, postedAt, likeCount, commentCount] =
+        const [id, postUserId, caption, location, postedAt, likeCount, commentCount, isPinned] =
           postsStatement.get()
 
         if (
@@ -235,6 +236,7 @@ export function loadInstagramPosts(userId: number): Promise<SocialPost[]> {
           postedAt,
           likeCount,
           commentCount,
+          pinned: isPinned === 1,
           media: [],
         }
         if (typeof location === 'string') {

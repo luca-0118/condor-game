@@ -1,10 +1,7 @@
 /*
-  LET OP: basically gekopieerd van het platform van Condor
+  basically gekopieerd van het platform van Condor
   (wolfmind spul/games/demo-room/leaderboard-client.js), alleen in typescript gezet.
   alleen stop() is van ons, anders draaien er 2 timers in react
-
-  al dat achtergrond gedoe is omdat browsers timers op de achtergrond vertragen,
-  anders staat een team ineens offline op het leaderboard
 */
 
 // zonder team geeft sync.php een 400
@@ -80,7 +77,7 @@ export function startLeaderboard(cfg: LeaderboardOptions): Leaderboard {
     try {
       fetch(cfg.url, {
         method: 'POST',
-        headers: { 'Content-Type': 'text/plain' }, // text/plain = geen CORS gedoe
+        headers: { 'Content-Type': 'text/plain' },
         body: body(),
         keepalive: true,
         cache: 'no-store',
@@ -106,7 +103,7 @@ export function startLeaderboard(cfg: LeaderboardOptions): Leaderboard {
       if (navigator.sendBeacon) navigator.sendBeacon(cfg.url, new Blob([body()], { type: 'text/plain' }))
       else push()
     } catch {
-      // kan niks meer aan gedaan worden
+      // niks?
     }
   }
 
