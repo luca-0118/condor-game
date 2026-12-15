@@ -22,3 +22,14 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# escape room platform (wolfmind spul/)
+# config.php heeft wachtwoorden, maak je eigen kopie van config.example.php
+wolfmind spul/app/config.php
+# database, leaderboard en tijdelijke bestanden van php
+wolfmind spul/app/data/
+wolfmind spul/app/leaderboard.json
+wolfmind spul/app/leaderboard.lock
+wolfmind spul/app/*.tmp
+# build van ons spel, maak je met npm run build:platform
+wolfmind spul/games/osint-social-media/

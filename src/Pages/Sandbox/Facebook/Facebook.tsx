@@ -2,17 +2,25 @@ import { useEffect, useState } from 'react'
 import SearchBar from '../../../components/SearchBar'
 import type { SocialUser } from '../../../data/socialUser'
 import { loadFacebookUsers } from '../Databases/facebookDatabase'
+import emmaPhoto from '../Insta/assets/emma-de-vries.png'
+import liamPhoto from '../Insta/assets/liam-jansen.png'
+import sofiaPhoto from '../Insta/assets/sofia-vale.png'
+import sofiaTravelPhoto from '../Insta/assets/posts/sofia-portrait.png'
 import FacebookProfiel from './facebook-profiel'
 import FacebookTemporaryProfile from './FacebookTemporaryProfile'
+import FacebookSearch from './facebook-search'
 import './Facebook.css'
 
-type Page = 'home' | 'profile' | 'search-profile'
+type Page = 'home' | 'profile' | 'search' | 'search-profile'
 
 interface PostData {
   id: number
   author: string
+  authorAvatar: string
   time: string
   text: string
+  image: string
+  imageAlt: string
 }
 
 // Placeholder user shown in the left menu and the composer.
@@ -48,13 +56,33 @@ const FEED_TABS: { id: string; label: string }[] = [
   { id: 'following', label: 'Following' },
 ]
 
-// Placeholder posts for the feed.
 const INITIAL_POSTS: PostData[] = [
   {
     id: 1,
-    author: 'Page name',
-    time: '1h',
-    text: 'This is a placeholder post. Replace this text with your own content.',
+    author: 'Sofia Vale',
+    authorAvatar: sofiaPhoto,
+    time: '2h',
+    text: 'Chasing the last light along the Amalfi Coast 📸',
+    image: sofiaTravelPhoto,
+    imageAlt: 'Sofia photographing the sunset over the Amalfi Coast.',
+  },
+  {
+    id: 2,
+    author: 'Liam Jansen',
+    authorAvatar: liamPhoto,
+    time: '4h',
+    text: 'Back on the pitch ⚽',
+    image: liamPhoto,
+    imageAlt: 'Liam in an orange football shirt.',
+  },
+  {
+    id: 3,
+    author: 'Emma de Vries',
+    authorAvatar: emmaPhoto,
+    time: '6h',
+    text: 'A little studio time 🎨',
+    image: emmaPhoto,
+    imageAlt: 'Emma in her art studio.',
   },
 ]
 
@@ -97,6 +125,7 @@ function TopBar({
   usersLoading,
   databaseError,
   onSelectUser,
+  onSearch,
 }: {
   onNavigate: (page: Page) => void
   searchOpen: boolean
@@ -105,38 +134,52 @@ function TopBar({
   usersLoading: boolean
   databaseError: string | null
   onSelectUser: (user: SocialUser) => void
+  onSearch: (query: string) => void
 }) {
   const [activeTab, setActiveTab] = useState('home')
 
   return (
     <header className="topbar">
       <div className="topbar__left">
-        <a
-          className="logo"
-          href="#"
-          aria-label="Home"
-          onClick={(e) => {
-            e.preventDefault()
-            onNavigate('home')
+        {!searchOpen && (
+          <a
+            className="logo"
+            href="#"
+            aria-label="Home"
+            onClick={(e) => {
+              e.preventDefault()
+              onNavigate('home')
+            }}
+          >
+            f
+          </a>
+        )}
+        <div
+          className={`facebook-search${searchOpen ? ' facebook-search--open' : ''}`}
+          onClick={() => {
+            if (!searchOpen) onSearchClick()
           }}
         >
-          f
-        </a>
-        <button
-          className="icon-btn"
-          aria-label="Search"
-          aria-expanded={searchOpen}
-          onClick={onSearchClick}
-        >
-          🔍
-        </button>
-        {searchOpen && (
-          <div className="facebook-search">
-            {usersLoading && <p role="status">Loading search data…</p>}
-            {databaseError && <p role="alert">Could not load search data: {databaseError}</p>}
-            <SearchBar users={users} placeholder="Search Facebook" onSelect={onSelectUser} />
-          </div>
-        )}
+          <SearchBar
+            users={users}
+            placeholder="Search Facebook"
+            onSelect={onSelectUser}
+            onSearch={(query) => {
+              if (document.activeElement instanceof HTMLInputElement) {
+                document.activeElement.blur()
+              }
+              onSearch(query)
+            }}
+          />
+          {searchOpen && usersLoading && (
+            <p className="facebook-search__status" role="status">Loading search data…</p>
+          )}
+          {searchOpen && databaseError && (
+            <p className="facebook-search__status" role="alert">
+              Could not load search data: {databaseError}
+            </p>
+          )}
+        </div>
       </div>
 
       <nav className="topbar__nav" aria-label="Main navigation">
@@ -201,7 +244,9 @@ function Post({ post, onDismiss }: { post: PostData; onDismiss: (id: number) => 
   return (
     <article className="card post">
       <header className="post__header">
-        <span className="avatar avatar--md" />
+        <span className="avatar avatar--md post__avatar">
+          <img src={post.authorAvatar} alt="" />
+        </span>
         <div className="post__meta">
           <strong className="post__author">{post.author}</strong>
           <a className="post__follow" href="#">Follow</a>
@@ -217,7 +262,7 @@ function Post({ post, onDismiss }: { post: PostData; onDismiss: (id: number) => 
         </button>
       </header>
       <p className="post__text">{post.text}</p>
-      <div className="post__media" />
+      <img className="post__media post__media--image" src={post.image} alt={post.imageAlt} />
     </article>
   )
 }
@@ -317,6 +362,7 @@ function Facebook() {
   const [page, setPage] = useState<Page>('home')
   const [searchOpen, setSearchOpen] = useState(false)
   const [selectedUser, setSelectedUser] = useState<SocialUser | null>(null)
+  const [searchQuery, setSearchQuery] = useState('')
   const [users, setUsers] = useState<SocialUser[]>([])
   const [usersLoading, setUsersLoading] = useState(true)
   const [databaseError, setDatabaseError] = useState<string | null>(null)
@@ -345,6 +391,11 @@ function Facebook() {
         users={users}
         usersLoading={usersLoading}
         databaseError={databaseError}
+        onSearch={(query) => {
+          setSearchQuery(query)
+          setPage('search')
+          setSearchOpen(false)
+        }}
         onSelectUser={(user) => {
           setSelectedUser(user)
           setPage('search-profile')
@@ -352,10 +403,15 @@ function Facebook() {
         }}
       />
       {page === 'search-profile' && selectedUser ? (
-        <FacebookTemporaryProfile
-          key={selectedUser.id}
-          user={selectedUser}
-          onBack={() => setPage('home')}
+        <FacebookTemporaryProfile user={selectedUser} onBack={() => setPage('home')} />
+      ) : page === 'search' ? (
+        <FacebookSearch
+          query={searchQuery}
+          users={users}
+          onSelectUser={(user) => {
+            setSelectedUser(user)
+            setPage('search-profile')
+          }}
         />
       ) : page === 'profile' ? (
         <FacebookProfiel />

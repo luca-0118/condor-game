@@ -13,6 +13,18 @@ import { createContext, useContext } from 'react'
 export type Sessie = {
   sessieId: string
   teamId: string
+  // teamnaam, nodig voor het leaderboard
+  teamNaam: string
+  zetTeamNaam: (naam: string) => void
+  // hoeveel hints er gebruikt zijn
+  hints: number
+  hintGebruikt: (vraagId: string) => void
+  // alles goed = klaar
+  klaar: boolean
+  // code van play.php
+  toegangsCode: string
+  // lukt het versturen naar het leaderboard
+  leaderboardStatus: 'uit' | 'ok' | 'fout'
   // Moment waarop de case begon (Date.now()), of null als het team nog niet gestart is
   startTijd: number | null
   // Totale timerduur in seconden; kan vanuit elk component binnen de provider worden aangepast
@@ -23,6 +35,7 @@ export type Sessie = {
   // Percentage van 0 tot 100
   voortgang: number
   hoofdstuk: number
+  zetHoofdstuk: (hoofdstuk: number) => void
   // Per vraag-id het goede antwoord dat het team invulde. Staat een vraag er niet in, dan is hij nog open.
   // We bewaren de tekst zelf, zodat het antwoord blijft staan als je terugkomt (en teamgenoten het later ook zien).
   goed: Record<string, string>

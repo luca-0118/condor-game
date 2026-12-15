@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "dev:platform": "node scripts/devWithPlatform.mjs",
+    "build:platform": "node scripts/deployToPlatform.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

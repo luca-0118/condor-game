@@ -6,6 +6,7 @@
         display: grid;
         grid-template-columns: 80px minmax(320px, 400px) 1fr;
         width: 100%;
+        transition: grid-template-columns .3s cubic-bezier(.2, 0, 0, 1);
         min-height: 100vh;
     }
 
@@ -193,6 +194,53 @@
         font-size: 14px;
     }
 
+    .dm-geen {
+        padding: 16px 20px;
+        color: #a8a8a8;
+    }
+
+    /* Pin-knop rechts in een gesprek: zichtbaar bij hover/focus, altijd zichtbaar als vastgepind */
+    .dm-row {
+        position: relative;
+    }
+
+    .dm-pin {
+        position: absolute;
+        top: 50%;
+        right: 14px;
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: #a8a8a8;
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(-50%) rotate(45deg);
+
+        svg {
+            font-size: 18px;
+        }
+
+        &:hover {
+            background: #363636;
+            color: #f5f5f5;
+        }
+    }
+
+    .dm-row:hover .dm-pin,
+    .dm-pin:focus-visible,
+    .dm-row.pinned .dm-pin {
+        opacity: 1;
+    }
+
+    .dm-row .dm-conversation {
+        padding-right: 52px;
+    }
+
     .dm-info p {
         color: #a8a8a8;
         font-size: 12px;
@@ -302,6 +350,90 @@
         border-color: #3797f0;
     }
 
+    /* Doorgestuurde screenshot: licht thema zodat hij zich duidelijk onderscheidt van de chat zelf */
+    .dm-message.has-screenshot {
+        padding: 6px;
+        background: #262626;
+        border-color: #363636;
+    }
+
+    .dm-screenshot {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        width: 280px;
+        margin: 0;
+        padding: 0 10px 12px;
+        border-radius: 16px;
+        background: #fff;
+        color: #000;
+        font-size: 12px;
+
+        .dm-message {
+            max-width: 85%;
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+
+        .dm-message.contact {
+            background: #efefef;
+            border-color: #efefef;
+            color: #000;
+        }
+
+        .dm-message.self {
+            color: #fff;
+        }
+
+        .dm-attachment-icon {
+            width: 28px;
+            height: 28px;
+            font-size: 9px;
+        }
+    }
+
+    /* Dark-mode telefoon */
+    .dm-screenshot.dark {
+        background: #000;
+        color: #f5f5f5;
+        border: 1px solid #363636;
+
+        .dm-message.contact {
+            background: #262626;
+            border-color: #262626;
+            color: #f5f5f5;
+        }
+
+        .dm-screenshot-header {
+            border-bottom-color: #262626;
+        }
+
+        .dm-screenshot-date {
+            color: #a8a8a8;
+        }
+    }
+
+    .dm-screenshot-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 -10px 4px;
+        padding: 10px;
+        border-bottom: 1px solid #dbdbdb;
+
+        .dm-avatar {
+            width: 26px;
+            height: 26px;
+            font-size: 10px;
+        }
+    }
+
+    .dm-screenshot-date {
+        align-self: center;
+        color: #737373;
+        font-size: 10px;
+    }
+
     .dm-attachment {
         display: flex;
         align-items: center;
@@ -376,4 +508,9 @@
             max-width: 86%;
         }
     }
+}
+
+.dm-chat a {
+  color: inherit;
+  text-decoration: none;
 }

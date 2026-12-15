@@ -9,7 +9,7 @@ function Voortgang() {
       <span className="ch-voortgang">
         {voortgang}%
         {/* role en aria-waarden laten een schermlezer het percentage voorlezen */}
-        <span className="ch-balk" role="progressbar" aria-label="Voortgang" aria-valuenow={voortgang} aria-valuemin={0} aria-valuemax={100}>
+        <span className="ch-balk" role="progressbar" aria-label="Progress" aria-valuenow={voortgang} aria-valuemin={0} aria-valuemax={100}>
           {/* Bij 0% blijft de balk leeg, daarna loopt hij vol met het percentage */}
           <span style={{ width: `${voortgang}%` }} />
         </span>

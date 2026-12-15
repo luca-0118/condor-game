@@ -174,7 +174,14 @@ function GoogleResults() {
           ) : searchState.error ? (
             <p role="alert">{searchState.error}</p>
           ) : searchState.results.length > 0 ? (
-            searchState.results.map((result) => <SearchResult key={result.url} result={result} />)
+            <>
+              <p className="google-results-count">
+                {searchState.results.length} results
+              </p>
+              {searchState.results.map((result) => (
+                <SearchResult key={result.url} result={result} />
+              ))}
+            </>
           ) : (
             <p role="status">No results found for “{query}”.</p>
           )

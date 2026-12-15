@@ -10,8 +10,6 @@ import type {
   SocialProfile,
 } from '../../../data/socialPost'
 
-// Media referenced from the database is resolved from the Insta assets folder.
-// Files in subfolders are stored with their relative path, e.g. 'posts/photo.png'.
 const mediaAssets = import.meta.glob<string>('../Insta/assets/**/*.{png,jpg,jpeg}', {
   eager: true,
   import: 'default',
@@ -92,7 +90,7 @@ export function loadInstagramUsers(): Promise<SocialUser[]> {
   return usersPromise
 }
 
-// Profile for one user: account info, post/following counts and story highlights.
+// Profiles, gets profiles stuff, their followers 
 export function loadInstagramProfile(username: string): Promise<SocialProfile | undefined> {
   let promise = profilePromises.get(username)
 
@@ -132,9 +130,7 @@ export function loadInstagramProfile(username: string): Promise<SocialProfile | 
         throw new Error('Instagram database returned invalid profile statistics.')
       }
 
-      // Real users following this profile, for the "Gevolgd door ..." row.
-      // Synthetic follower ids (1000+) have no user row, so the join skips them.
-      const followedByStatement = database.prepare(`
+      const followers = database.prepare(`
         SELECT u.id, u.username, u.full_name, u.bio, u.profile_pic_filename, u.is_verified, u.followers_count
         FROM follows f
         JOIN users u ON u.id = f.follower_id
@@ -142,13 +138,13 @@ export function loadInstagramProfile(username: string): Promise<SocialProfile | 
         ORDER BY u.followers_count DESC
         LIMIT 2
       `)
-      followedByStatement.bind([user.id])
+      followers.bind([user.id])
       const followedBy: SocialUser[] = []
 
-      while (followedByStatement.step()) {
-        followedBy.push(mapUserRow(followedByStatement.get(), followedBy.length))
+      while (followers.step()) {
+        followedBy.push(mapUserRow(followers.get(), followedBy.length))
       }
-      followedByStatement.free()
+      followers.free()
 
       const highlightsStatement = database.prepare(`
         SELECT id, highlight_title, media_filename
@@ -195,7 +191,7 @@ export function loadInstagramProfile(username: string): Promise<SocialProfile | 
   return promise
 }
 
-// All posts of one user, newest first, including media and like/comment counts.
+// Posts of the user, new first and also the file that is connected to the post
 export function loadInstagramPosts(userId: number): Promise<SocialPost[]> {
   let promise = postsPromises.get(userId)
 
@@ -207,17 +203,18 @@ export function loadInstagramPosts(userId: number): Promise<SocialPost[]> {
         SELECT
           p.id, p.user_id, p.caption, p.location_name, p.posted_at,
           (SELECT COUNT(*) FROM likes l WHERE l.post_id = p.id),
-          (SELECT COUNT(*) FROM comments c WHERE c.post_id = p.id)
+          (SELECT COUNT(*) FROM comments c WHERE c.post_id = p.id),
+          p.is_pinned
         FROM posts p
         WHERE p.user_id = ?
-        ORDER BY p.posted_at DESC, p.id DESC
+        ORDER BY p.is_pinned DESC, p.posted_at DESC, p.id DESC
       `)
       postsStatement.bind([userId])
       const posts: SocialPost[] = []
       const postsById = new Map<number, SocialPost>()
 
       while (postsStatement.step()) {
-        const [id, postUserId, caption, location, postedAt, likeCount, commentCount] =
+        const [id, postUserId, caption, location, postedAt, likeCount, commentCount, isPinned] =
           postsStatement.get()
 
         if (
@@ -239,6 +236,7 @@ export function loadInstagramPosts(userId: number): Promise<SocialPost[]> {
           postedAt,
           likeCount,
           commentCount,
+          pinned: isPinned === 1,
           media: [],
         }
         if (typeof location === 'string') {
