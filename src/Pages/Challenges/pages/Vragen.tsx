@@ -39,6 +39,7 @@ function Vragen() {
                 <VraagVeld key={v.id} vraag={v} nummer={i + 1} />
               ))}
             </div>
+            
             <div className="ch-onderbalk">
               {allesGoed && <p className="ch-goed">Alle vragen goed. Het volgende hoofdstuk komt nog.</p>}
               {/* Het volgende scherm bestaat nog niet, daarom staat NEXT voorlopig uit */}

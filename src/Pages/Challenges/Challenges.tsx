@@ -6,7 +6,7 @@ import KiesModus from './pages/KiesModus'
 import CaseIntro from './pages/CaseIntro'
 import Vragen from './pages/Vragen'
 import './challenges.css'
-
+import ChapterTransition from './pages/chapterTransition'
 /*
   Ingang van de challenges, te vinden op /challenge.
   SessieProvider staat om alles heen, zodat score, voortgang en timer blijven staan als je
@@ -27,6 +27,7 @@ function SpelLayout() {
       <Outlet />
     </>
   )
+
 }
 
 function Challenges() {
@@ -39,6 +40,7 @@ function Challenges() {
           <Route element={<SpelLayout />}>
             <Route path="case" element={<CaseIntro />} />
             <Route path="vragen" element={<Vragen />} />
+            <Route path="hoofdstuk-volgende" element={<ChapterTransition />} />
           </Route>
         </Routes>
       </div>

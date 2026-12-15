@@ -8,14 +8,11 @@ const groepen = [
   [
     { tekst: 'OVERZICHT', naar: '/challenge/case' },
     { tekst: 'POLICE RAPPORT', naar: '/challenge/vragen' },
-  ],
-  [
     { tekst: 'PUZZELS', naar: '/challenge/vragen' },
     { tekst: 'HINTS' },
+    { tekst: 'SCOREBOARD' },
   ],
-  [{ tekst: 'SCOREBOARD' }],
 ]
-
 function ZijMenu() {
   return (
     <nav className="ch-zijmenu" aria-label="Case-menu">
@@ -25,7 +22,7 @@ function ZijMenu() {
             <li key={item.tekst}>
               {item.naar ? (
                 // NavLink geeft de link van de huidige pagina vanzelf de klasse 'active'
-                <NavLink to={item.naar} end>
+                <NavLink to={item.naar} end >
                   {item.tekst}
                 </NavLink>
               ) : (

@@ -303,8 +303,9 @@
 /* Case-scherm: menu links, inhoud rechts */
 .ch-met-menu { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 78px); }
 .ch-zijmenu { padding: 40px 24px 40px 40px; border-right: 1px solid var(--lijn); background: rgba(0, 0, 0, 0.6); }
-.ch-zijmenu ul { list-style: none; margin: 0 0 48px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ch-zijmenu ul { list-style: none; margin: 0 0 0 px; padding: 0; display: flex; flex-direction: column; gap: 35px; }
 .ch-zijmenu a,
+
 .ch-zijmenu span {
   display: block;
   padding: 8px 12px;
@@ -314,7 +315,7 @@
   letter-spacing: 0.06em;
   color: var(--tekst);
 }
-.ch-zijmenu span { opacity: 0.35; cursor: default; }
+.ch-zijmenu span { opacity: 1; cursor: default; }
 .ch-zijmenu a:hover { color: var(--rood); }
 .ch-zijmenu a.active { color: var(--rood); border-left-color: var(--rood); background: var(--rood-zacht); }
 
@@ -480,6 +481,7 @@
   .ch * { transition: none !important; animation: none !important; }
 }
 
+<<<<<<< Updated upstream
 
 /* CHAPTER TRANSITION 
 De code is met behulp van AI georganiseerd, 
@@ -487,6 +489,16 @@ opnieuw gestructureerd en aangepast.
 Ook zijn er enkele verbeteringen aangebracht om 
 de code overzichtelijker en beter
  afgestemd op de projecteisen te maken.*/
+=======
+/* ---------- Chapter Transition 
+De code is met behulp van AI georganiseerd, 
+eopnieuw gestructureerd en aangepast.
+ Ook zijn er enkele verbeteringen aangebracht 
+ om de code overzichtelijker en beter afgestemd 
+ op de projecteisen te maken.---------- */
+
+/* CHAPTER TRANSITION */
+>>>>>>> Stashed changes
 
 .ch-transition {
   position: relative;
@@ -508,7 +520,11 @@ de code overzichtelijker en beter
 }
 
 /* Animated gradient border
+<<<<<<< Updated upstream
    Inspired by Kevin Powell and Amit Tutorial */
+=======
+    Kevin Powell and Amit Tutorial */
+>>>>>>> Stashed changes
 
 .ch-transition::before {
   content: "";
@@ -516,12 +532,16 @@ de code overzichtelijker en beter
   inset: -2px;
   z-index: -2;
 
+<<<<<<< Updated upstream
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
     #60000b 60deg,
     #ff172e 120deg,
     #60000b 180deg,
+=======
+  background: conic-gradient( from 0deg, transparent 0deg, #60000b 60deg, #ff172e 120deg, #60000b 180deg,
+>>>>>>> Stashed changes
     transparent 240deg,
     #ff172e 300deg,
     transparent 360deg
@@ -723,6 +743,7 @@ de code overzichtelijker en beter
   letter-spacing: 2px;
 }
 
+<<<<<<< Updated upstream
 /* Progress bar */
 
 .ch-video-progress {
@@ -747,6 +768,11 @@ de code overzichtelijker en beter
 
 /* Next chapter button
    Inspired by Kevin Powell */
+=======
+
+/* Next chapter button
+   tutorial Kevin Powell */
+>>>>>>> Stashed changes
 
 .ch-transition-footer {
   display: flex;
@@ -802,6 +828,7 @@ de code overzichtelijker en beter
 .ch-next-chapter:hover span {
   color: white;
 }
+<<<<<<< Updated upstream
 
 /* Responsive */
 
@@ -855,3 +882,5 @@ de code overzichtelijker en beter
     transition: none;
   }
 }
+=======
+>>>>>>> Stashed changes
