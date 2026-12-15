@@ -75,24 +75,33 @@ function SessieProvider({ children }: { children: ReactNode }) {
   }, [])
   
   const zetHoofdstuk = useCallback((nummer: number) => {
-  const eerdereVragen = huidigeCase.hoofdstukken
-    .filter((h) => h.nummer < nummer)
-    .flatMap((h) => h.vragen)
+    const eerdereVragen = huidigeCase.hoofdstukken
+      .filter((h) => h.nummer < nummer)
+      .flatMap((h) => h.vragen)
+    const vragenVanafHoofdstuk = nummer < hoofdstuk
+      ? huidigeCase.hoofdstukken
+        .filter((h) => h.nummer >= nummer)
+        .flatMap((h) => h.vragen)
+      : []
 
-  zetGoed((oud) => {
-    const bijgewerkt = { ...oud }
+    zetGoed((oud) => {
+      const bijgewerkt = { ...oud }
 
-    eerdereVragen.forEach((vraag) => {
-      if (!(vraag.id in bijgewerkt)) {
-        bijgewerkt[vraag.id] = vraag.antwoorden[0] ?? ''
-      }
+      vragenVanafHoofdstuk.forEach((vraag) => {
+        delete bijgewerkt[vraag.id]
+      })
+
+      eerdereVragen.forEach((vraag) => {
+        if (!(vraag.id in bijgewerkt)) {
+          bijgewerkt[vraag.id] = vraag.antwoorden[0] ?? ''
+        }
+      })
+
+      return bijgewerkt
     })
 
-    return bijgewerkt
-  })
-
-  zetHoofdstukState(nummer)
-}, [])
+    zetHoofdstukState(nummer)
+  }, [hoofdstuk])
 
   const waarde = useMemo<Sessie>(() => {
     const aantalGoed = Object.keys(goed).length
@@ -120,7 +129,7 @@ function SessieProvider({ children }: { children: ReactNode }) {
       startSessie,
       vraagGoed,
     }
-  }, [teamNaam, zetTeamNaam, hintVragen, hintGebruikt, leaderboardStatus, startTijd, timerDuur, voegTimerTijdToe, hoofdstuk, goed, startSessie, vraagGoed])
+  }, [teamNaam, zetTeamNaam, hintVragen, hintGebruikt, leaderboardStatus, startTijd, timerDuur, voegTimerTijdToe, hoofdstuk, zetHoofdstuk, goed, startSessie, vraagGoed])
 
   // leaderboard
   // via een ref leest de client altijd de nieuwste sessie, dan hoeft hij maar 1x te starten
