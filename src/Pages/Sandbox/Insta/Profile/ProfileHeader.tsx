@@ -67,8 +67,8 @@ function ProfileHeader({ profile, isOwnProfile = false }: ProfileHeaderProps) {
       <div className="profile-info">
         <div className="profile-title">
           <h2>{profile.username}</h2>
-          {profile.verified && <VerifiedIcon className="verified" aria-label="Geverifieerd" />}
-          <button type="button" className="profile-more" aria-label="Meer opties">
+          {profile.verified && <VerifiedIcon className="verified" aria-label="Verified" />}
+          <button type="button" className="profile-more" aria-label="More options">
             <MoreHorizIcon aria-hidden="true" />
           </button>
         </div>
@@ -99,11 +99,11 @@ function ProfileHeader({ profile, isOwnProfile = false }: ProfileHeaderProps) {
               ))}
             </span>
             <span>
-              Gevolgd door <strong>{firstFollower.username}</strong>
+              Followed by <strong>{firstFollower.username}</strong>
               {secondFollower && (
                 <>
                   {' '}
-                  en <strong>{secondFollower.username}</strong>
+                  and <strong>{secondFollower.username}</strong>
                 </>
               )}
             </span>
@@ -114,8 +114,8 @@ function ProfileHeader({ profile, isOwnProfile = false }: ProfileHeaderProps) {
       <div className="profile-actions">
         {isOwnProfile ? (
           <>
-            <button type="button">Profiel bewerken</button>
-            <button type="button">Archief bekijken</button>
+            <button type="button">Edit profile</button>
+            <button type="button">View archive</button>
           </>
         ) : (
           <>
@@ -127,13 +127,13 @@ function ProfileHeader({ profile, isOwnProfile = false }: ProfileHeaderProps) {
             >
               {following ? (
                 <>
-                  Volgend <KeyboardArrowDownIcon aria-hidden="true" />
+                  Following <KeyboardArrowDownIcon aria-hidden="true" />
                 </>
               ) : (
-                'Volgen'
+                'Follow'
               )}
             </button>
-            <button type="button">Chatbericht sturen</button>
+            <button type="button">Message</button>
           </>
         )}
       </div>

@@ -16,6 +16,7 @@ export type SocialPost = {
   postedAt: string
   likeCount: number
   commentCount: number
+  pinned?: boolean
   media: SocialPostMedia[]
 }
 

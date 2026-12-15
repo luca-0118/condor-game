@@ -1,17 +1,17 @@
 import type { SocialProfile } from '../../../../data/socialPost'
 
-// The "berichten / volgers / volgend" counters on a profile page.
+// The "posts / followers / following" counters on a profile page.
 function ProfileStats({ profile }: { profile: SocialProfile }) {
   return (
     <ul className="profile-stats">
       <li>
-        <strong>{profile.postCount.toLocaleString('nl-NL')}</strong> berichten
+        <strong>{profile.postCount.toLocaleString('en-US')}</strong> posts
       </li>
       <li>
-        <strong>{profile.followers.toLocaleString('nl-NL')}</strong> volgers
+        <strong>{profile.followers.toLocaleString('en-US')}</strong> followers
       </li>
       <li>
-        <strong>{profile.following.toLocaleString('nl-NL')}</strong> volgend
+        <strong>{profile.following.toLocaleString('en-US')}</strong> following
       </li>
     </ul>
   )

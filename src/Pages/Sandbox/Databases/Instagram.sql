@@ -497,6 +497,7 @@ CREATE TABLE IF NOT EXISTS "posts" (
 	"longitude" REAL,
 	"comments_disabled" INTEGER NOT NULL DEFAULT 0,
 	"posted_at" TEXT NOT NULL,
+	"is_pinned" INTEGER NOT NULL DEFAULT 0,
 	PRIMARY KEY("id"),
 	FOREIGN KEY ("user_id") REFERENCES "users"("id")
 	ON UPDATE NO ACTION ON DELETE NO ACTION
@@ -613,6 +614,9 @@ ON CONFLICT("id") DO UPDATE SET
 	"longitude" = excluded."longitude",
 	"comments_disabled" = excluded."comments_disabled",
 	"posted_at" = excluded."posted_at";
+
+-- Vastgepinde posts staan bovenaan het profiel (de hacker pinde de MONA-reclame op Sofia's account)
+UPDATE "posts" SET "is_pinned" = 1 WHERE "id" = 10;
 
 INSERT INTO "post_media" ("id", "post_id", "position", "media_type", "filename", "alt_text") VALUES
 	(1, 1, 1, 'image', 'posts/santorini-sunset.png', 'Zonsondergang over de blauwe koepels van Santorini'),
