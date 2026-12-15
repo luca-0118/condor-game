@@ -132,14 +132,7 @@ function Instagram() {
                 className={exploreTab === 'foryou' ? 'active' : undefined}
                 onClick={() => setExploreTab('foryou')}
               >
-                Voor jou
-              </button>
-              <button
-                type="button"
-                className={exploreTab === 'unpersonalized' ? 'active' : undefined}
-                onClick={() => setExploreTab('unpersonalized')}
-              >
-                Niet gepersonaliseerd
+                For you
               </button>
             </div>
 
