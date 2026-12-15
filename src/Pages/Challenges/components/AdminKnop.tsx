@@ -72,8 +72,8 @@ function AdminKnop() {
       </dialog>
       <dialog ref={nextDialogRef} className="ch-admin-dialog" aria-labelledby="admin-panel-title">
         <h2 id="admin-panel-title">Admin panel</h2>
-        { Tijdaanpassen(5 * -60, 'Verwijder 5 minuten') }
-        { Tijdaanpassen(5 * 60, 'Voeg 5 minuten toe') }
+        { Tijdaanpassen(5 * -60, 'Remove 5 minutes') }
+        { Tijdaanpassen(5 * 60, 'Add 5 minutes') }
         <p>This is the next dialog content.</p>
         { ZetHoofdstukKnop({ hoofdstukNummer: 1, label: 'Go to Chapter 1' }) }
         { ZetHoofdstukKnop({ hoofdstukNummer: 2, label: 'Go to Chapter 2' }) }
