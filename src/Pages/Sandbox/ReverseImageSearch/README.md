@@ -24,16 +24,29 @@ To make another platform searchable, write a source like
 
 ## How matching works
 
-`fingerprint.ts` turns an image into a small fingerprint (perceptual hash,
-difference hash, aspect ratio and colours, for the whole image and for windows
-inside it). Plain borders are trimmed first, so screenshots, dark-mode
-screenshots, recompressed copies and loose crops still match. Results below
-60% similarity are hidden.
+1. **Images** (`findInside.ts`): of every sandbox image we keep six small grey
+   squares. A window of every size slides over the upload to find them back. That
+   works for the image itself, a crop, or a screenshot of a whole page with many
+   images on it. The work is split over a few web workers, so it takes 1 to 2
+   seconds.
+2. **Faces** (`faces.ts`): [face-api](https://github.com/vladmandic/face-api)
+   finds faces and turns each one into 128 numbers, which are almost the same for
+   photos of the same person. That also works when a photo is mirrored, filtered
+   or tilted. The models (12 MB) are downloaded on the first search.
+
+`imageSimilarity.ts` runs both and puts the results together.
+
+What it can not do: recognise a *different* photo of the same kind of thing
+(another gold ring), find pictures smaller than about 35 pixels, or recognise
+faces smaller than about 50 pixels. Sometimes it sees a face in a dog or a pizza.
+
+Too many wrong results, or too few? Change `MIN_MATCH_BIG` / `MIN_MATCH_SMALL` in
+`findInside.ts` for images and `MAX_FACE_DISTANCE` in `faces.ts` for faces.
 
 ## fingerprints.json
 
-Fingerprinting every image in the browser would mean downloading all of them
-(about 50 MB), so fingerprints are kept in `fingerprints.json`, together with a
+Making the squares and face numbers in the browser would mean downloading every
+image (about 50 MB), so they are kept in `fingerprints.json`, together with a
 hash of each image file. **Nobody edits that file by hand.**
 
 - An image that is new or changed has no valid fingerprint there; the browser
@@ -41,6 +54,6 @@ hash of each image file. **Nobody edits that file by hand.**
 - During `npm run dev` the browser sends those new fingerprints to the dev
   server (`scripts/reverseImageSearchFingerprints.ts`), which saves them in
   `fingerprints.json`. Commit that file along with your new images.
-- After changing the algorithm in `fingerprint.ts`, raise
-  `FINGERPRINT_VERSION`; old fingerprints are then ignored and rebuilt by the
-  next search in dev.
+- After changing how the squares or face numbers are made, raise
+  `FINGERPRINT_VERSION` in `fingerprint.ts`; old fingerprints are then ignored and
+  made again by the next search in dev (takes about a minute).

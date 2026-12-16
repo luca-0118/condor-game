@@ -1,39 +1,115 @@
 import { loadSearchCatalog, type SearchImage } from './catalog'
-import {
-  compareFingerprints,
-  createCatalogFingerprint,
-  createQueryFingerprint,
-  parseCatalogFingerprint,
-  type ImageFingerprint,
-} from './fingerprint'
+import { faceDistance, findFaces, MAX_FACE_DISTANCE } from './faces'
+import { createCores, type InsideMatch, type Pixels } from './findInside'
+import type { FindInsideRequest } from './findInside.worker'
+import { encodeFingerprint, parseFingerprint, type Fingerprint } from './fingerprint'
 
-export type ImageMatch = SearchImage & { similarity: number }
+/** match: the image itself is in the upload, or someone with a similar face. */
+export type ImageMatch = SearchImage & { match: 'image' | 'face'; similarity: number }
 
-const MAX_RESULTS = 8
-// Tested on all sandbox images: real matches (screenshots, crops of ~10%,
-// recompressed copies) score above this; unrelated images almost never do.
-const MIN_SIMILARITY = 60
-// Images are shrunk to at most this size before fingerprinting.
-const MAX_PIXELS_SIDE = 160
+const MAX_IMAGE_RESULTS = 24
+const MAX_FACE_RESULTS = 8
+const MAX_RESULTS_PER_FACE = 3
+// Images are shrunk to at most these sizes. An upload can be a whole page, so it needs more detail.
+const MAX_UPLOAD_SIDE = 1400
+const MAX_CATALOG_SIDE = 640
+const MAX_WORKERS = 8
 const PARALLEL_DOWNLOADS = 6
 
-const fingerprintCache = new Map<string, ImageFingerprint>()
+const fingerprintCache = new Map<string, Fingerprint>()
 
-export async function findSimilarImages(file: Blob): Promise<ImageMatch[]> {
-  const pixels = await readPixels(file)
-  const query = createQueryFingerprint(pixels.data, pixels.width, pixels.height)
-
+/**
+ * Finds the sandbox images that are in the upload, then people with a similar
+ * face. Faces take longer, so onImagesFound already gets the images.
+ */
+export async function findSimilarImages(
+  file: Blob,
+  onImagesFound?: (matches: ImageMatch[]) => void,
+): Promise<ImageMatch[]> {
+  const upload = await readImage(file, MAX_UPLOAD_SIDE)
   const catalog = await loadSearchCatalog()
   await loadFingerprints(catalog)
+  const searchable = catalog.filter((image) => fingerprintCache.has(image.imagePath))
+
+  const images = await findImages(upload, searchable)
+  onImagesFound?.(images)
+
+  try {
+    const found = new Set(images.map((image) => image.id))
+    const people = await findPeople(
+      upload,
+      searchable.filter((image) => !found.has(image.id) && image.kind !== 'product'),
+    )
+    return [...images, ...people]
+  } catch (error) {
+    // Without faces (e.g. the models did not load) the images are still useful.
+    console.warn('Reverse image search: could not search for faces.', error)
+    return images
+  }
+}
+
+async function findImages(upload: HTMLCanvasElement, catalog: SearchImage[]): Promise<ImageMatch[]> {
+  const cores = catalog.map((image) => cachedFingerprint(image).cores)
+  const matches = await findInsideWithWorkers(readPixels(upload), cores)
 
   return catalog
-    .flatMap((image) => {
-      const fingerprint = fingerprintCache.get(image.imagePath)
-      return fingerprint ? [{ ...image, similarity: compareFingerprints(query, fingerprint) }] : []
+    .flatMap((image, index) => {
+      const match = matches[index]
+      return match ? [{ image, match }] : []
     })
-    .filter((match) => match.similarity >= MIN_SIMILARITY)
-    .sort((left, right) => right.similarity - left.similarity)
-    .slice(0, MAX_RESULTS)
+    // The biggest picture on a page is most likely the one someone is looking for.
+    .sort((left, right) => right.match.size - left.match.size)
+    .slice(0, MAX_IMAGE_RESULTS)
+    .map(({ image, match }) => ({ ...image, match: 'image', similarity: Math.round(match.score * 100) }))
+}
+
+async function findInsideWithWorkers(upload: Pixels, cores: Uint8Array[]): Promise<(InsideMatch | undefined)[]> {
+  const parts = Math.max(1, Math.min(MAX_WORKERS, (navigator.hardwareConcurrency || 2) - 1))
+  const results = await Promise.all(
+    Array.from({ length: parts }, (_, part) => {
+      const worker = new Worker(new URL('./findInside.worker.ts', import.meta.url), { type: 'module' })
+      return new Promise<(InsideMatch | undefined)[]>((resolve, reject) => {
+        worker.onmessage = ({ data }: MessageEvent<(InsideMatch | undefined)[]>) => resolve(data)
+        worker.onerror = (event) => reject(new Error(event.message || 'The image search could not start.'))
+        worker.postMessage({ upload, cores, part, parts } satisfies FindInsideRequest)
+      }).finally(() => worker.terminate())
+    }),
+  )
+  // Every worker searched a part of the upload: keep the best match per image.
+  return cores.map((_, index) =>
+    results
+      .map((matches) => matches[index])
+      .reduce((best, match) => (match && match.score > (best?.score ?? 0) ? match : best), undefined),
+  )
+}
+
+async function findPeople(upload: HTMLCanvasElement, catalog: SearchImage[]): Promise<ImageMatch[]> {
+  const distances = new Map<SearchImage, number>()
+  for (const face of await findFaces(upload)) {
+    catalog
+      .map((image) => ({
+        image,
+        distance: Math.min(...cachedFingerprint(image).faces.map((other) => faceDistance(face, other))),
+      }))
+      .filter(({ distance }) => distance <= MAX_FACE_DISTANCE)
+      .sort((left, right) => left.distance - right.distance)
+      .slice(0, MAX_RESULTS_PER_FACE)
+      .forEach(({ image, distance }) => distances.set(image, Math.min(distance, distances.get(image) ?? Infinity)))
+  }
+
+  return [...distances]
+    .sort(([, left], [, right]) => left - right)
+    .slice(0, MAX_FACE_RESULTS)
+    .map(([image, distance]) => ({
+      ...image,
+      match: 'face',
+      // The same face is 100%, the furthest we still accept 60%.
+      similarity: Math.round(100 - (distance / MAX_FACE_DISTANCE) * 40),
+    }))
+}
+
+function cachedFingerprint(image: SearchImage) {
+  return fingerprintCache.get(image.imagePath) as Fingerprint
 }
 
 /**
@@ -45,7 +121,7 @@ async function loadFingerprints(catalog: SearchImage[]) {
   if (fingerprintCache.size === 0) {
     const { default: stored } = await import('virtual:reverse-image-search-fingerprints')
     for (const [imagePath, value] of Object.entries(stored)) {
-      const fingerprint = parseCatalogFingerprint(value)
+      const fingerprint = parseFingerprint(value)
       if (fingerprint) fingerprintCache.set(imagePath, fingerprint)
     }
   }
@@ -58,9 +134,9 @@ async function loadFingerprints(catalog: SearchImage[]) {
     try {
       const response = await fetch(image.imageUrl)
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
-      const pixels = await readPixels(await response.blob())
-      const value = createCatalogFingerprint(pixels.data, pixels.width, pixels.height)
-      fingerprintCache.set(image.imagePath, parseCatalogFingerprint(value) as ImageFingerprint)
+      const picture = await readImage(await response.blob(), MAX_CATALOG_SIDE)
+      const value = encodeFingerprint({ cores: createCores(readPixels(picture)), faces: await findFaces(picture) })
+      fingerprintCache.set(image.imagePath, parseFingerprint(value) as Fingerprint)
       computed[image.imagePath] = value
     } catch (error) {
       // Skip this image; the search still works for the others.
@@ -79,14 +155,14 @@ async function loadFingerprints(catalog: SearchImage[]) {
   }
 }
 
-/** Decodes an image and shrinks it so its longest side is at most MAX_PIXELS_SIDE. */
-async function readPixels(source: Blob) {
+/** Decodes an image and shrinks it so its longest side is at most maxSide. */
+async function readImage(source: Blob, maxSide: number): Promise<HTMLCanvasElement> {
   const bitmap = await createImageBitmap(source)
   try {
     let current: CanvasImageSource = bitmap
     let width = bitmap.width
     let height = bitmap.height
-    const scale = Math.min(1, MAX_PIXELS_SIDE / Math.max(width, height))
+    const scale = Math.min(1, maxSide / Math.max(width, height))
     const targetWidth = Math.max(1, Math.round(width * scale))
     const targetHeight = Math.max(1, Math.round(height * scale))
 
@@ -98,8 +174,10 @@ async function readPixels(source: Blob) {
       const canvas = document.createElement('canvas')
       canvas.width = nextWidth
       canvas.height = nextHeight
-      const context = canvas.getContext('2d', { willReadFrequently: true })
-      if (!context) throw new Error('The browser could not prepare the image for comparison.')
+      const context = canvasContext(canvas)
+      // Transparent images get a white background, like on a web page.
+      context.fillStyle = 'white'
+      context.fillRect(0, 0, nextWidth, nextHeight)
       context.imageSmoothingQuality = 'high'
       context.drawImage(current, 0, 0, nextWidth, nextHeight)
       current = canvas
@@ -107,12 +185,21 @@ async function readPixels(source: Blob) {
       height = nextHeight
     } while (width > targetWidth || height > targetHeight)
 
-    const context = (current as HTMLCanvasElement).getContext('2d', { willReadFrequently: true })
-    if (!context) throw new Error('The browser could not prepare the image for comparison.')
-    return context.getImageData(0, 0, width, height)
+    return current as HTMLCanvasElement
   } finally {
     bitmap.close()
   }
+}
+
+function readPixels(canvas: HTMLCanvasElement): Pixels {
+  const { data, width, height } = canvasContext(canvas).getImageData(0, 0, canvas.width, canvas.height)
+  return { data, width, height }
+}
+
+function canvasContext(canvas: HTMLCanvasElement) {
+  const context = canvas.getContext('2d', { willReadFrequently: true })
+  if (!context) throw new Error('The browser could not prepare the image for comparison.')
+  return context
 }
 
 async function forEachInParallel<T>(items: T[], limit: number, task: (item: T) => Promise<void>) {

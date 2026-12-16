@@ -23,7 +23,7 @@ function ImageResultCard({ result }: { result: ImageMatch }) {
       ) : (
         <div className="image-result-link">{content}</div>
       )}
-      <span className="image-result-similarity">{result.similarity}% visual match</span>
+      <span className="image-result-similarity">{result.similarity}% {result.match === 'face' ? 'similar face' : 'visual match'}</span>
     </article>
   )
 }

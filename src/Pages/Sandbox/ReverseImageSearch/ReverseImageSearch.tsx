@@ -9,7 +9,7 @@ import './reverseImageSearch.css'
 function ReverseImageSearch() {
   const [selectedImage, setSelectedImage] = useState<{ file: File; previewUrl: string } | null>(null)
   const [results, setResults] = useState<ImageMatch[]>([])
-  const [searchState, setSearchState] = useState<'idle' | 'searching' | 'complete' | 'error'>('idle')
+  const [searchState, setSearchState] = useState<'idle' | 'searching' | 'searching-faces' | 'complete' | 'error'>('idle')
   const [error, setError] = useState<string | null>(null)
   const previewUrlRef = useRef<string | null>(null)
 
@@ -24,7 +24,12 @@ function ReverseImageSearch() {
     if (!file) return
     let active = true
 
-    findSimilarImages(file)
+    findSimilarImages(file, (images) => {
+      if (active) {
+        setResults(images)
+        setSearchState('searching-faces')
+      }
+    })
       .then((matches) => {
         if (active) {
           setResults(matches)
@@ -62,6 +67,11 @@ function ReverseImageSearch() {
     setError(null)
     setSearchState('idle')
   }
+
+  const groups = [
+    { title: 'Visual matches', results: results.filter((result) => result.match === 'image') },
+    { title: 'Similar faces', results: results.filter((result) => result.match === 'face') },
+  ].filter((group) => group.results.length > 0)
 
   return (
     <div className="reverse-image-page">
@@ -117,26 +127,31 @@ function ReverseImageSearch() {
 
         {selectedImage && (
           <section className="image-search-results" aria-live="polite">
-            <div className="image-results-heading">
-              <h2>Visual matches</h2>
-              {results.length > 0 && <span>{results.length} results</span>}
-            </div>
+            {groups.map((group) => (
+              <div className="image-results-group" key={group.title}>
+                <div className="image-results-heading">
+                  <h2>{group.title}</h2>
+                  <span>{group.results.length === 1 ? '1 result' : `${group.results.length} results`}</span>
+                </div>
+                <div className="image-results-grid">
+                  {group.results.map((result) => <ImageResultCard key={result.id} result={result} />)}
+                </div>
+              </div>
+            ))}
             {searchState === 'searching' ? (
               <p className="image-results-message" role="status">Comparing with available images…</p>
+            ) : searchState === 'searching-faces' ? (
+              <p className="image-results-message" role="status">Looking for similar faces…</p>
             ) : searchState === 'error' ? (
               <p className="image-results-message is-error" role="alert">{error}</p>
             ) : results.length === 0 ? (
               <p className="image-results-message" role="status">No visual matches found for this image.</p>
-            ) : (
-              <div className="image-results-grid">
-                {results.map((result) => <ImageResultCard key={result.id} result={result} />)}
-              </div>
-            )}
+            ) : null}
           </section>
         )}
 
         <p className="reverse-image-disclaimer">
-          Demo search: compares visual patterns with images in this sandbox. Your image stays on this device.
+          Demo search: compares pictures and faces with images in this sandbox. Your image stays on this device.
         </p>
       </main>
     </div>

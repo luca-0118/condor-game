@@ -287,6 +287,10 @@
   margin-top: 40px;
 }
 
+.image-results-group {
+  margin-bottom: 36px;
+}
+
 .image-results-heading {
   display: flex;
   align-items: baseline;

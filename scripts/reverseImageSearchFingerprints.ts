@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { extname, isAbsolute, relative, resolve } from 'node:path'
 import type { IncomingMessage } from 'node:http'
 import type { Plugin } from 'vite'
-import { parseCatalogFingerprint } from '../src/Pages/Sandbox/ReverseImageSearch/fingerprint.ts'
+import { parseFingerprint } from '../src/Pages/Sandbox/ReverseImageSearch/fingerprint.ts'
 
 /*
   Serves the saved image fingerprints of the reverse image search as the module
@@ -44,7 +44,7 @@ export default function reverseImageSearchFingerprints(): Plugin {
       const valid: Record<string, string> = {}
       await Promise.all(
         Object.entries(stored).map(async ([imagePath, entry]) => {
-          if (!parseCatalogFingerprint(entry.fingerprint)) return
+          if (!parseFingerprint(entry.fingerprint)) return
           if ((await hashImage(imagePath)) === entry.file) valid[imagePath] = entry.fingerprint
         }),
       )
@@ -90,7 +90,7 @@ async function saveFingerprints(received: Record<string, unknown>): Promise<numb
   let saved = 0
 
   for (const [imagePath, fingerprint] of Object.entries(received)) {
-    if (!parseCatalogFingerprint(fingerprint) || typeof fingerprint !== 'string') continue
+    if (!parseFingerprint(fingerprint) || typeof fingerprint !== 'string') continue
     const file = await hashImage(imagePath)
     if (!file) continue
     stored[imagePath] = { file, fingerprint }
@@ -99,7 +99,7 @@ async function saveFingerprints(received: Record<string, unknown>): Promise<numb
 
   // Drop entries for deleted images and fingerprints of an older algorithm.
   for (const [imagePath, entry] of Object.entries(stored)) {
-    if (!parseCatalogFingerprint(entry.fingerprint) || !(await hashImage(imagePath))) {
+    if (!parseFingerprint(entry.fingerprint) || !(await hashImage(imagePath))) {
       delete stored[imagePath]
     }
   }
